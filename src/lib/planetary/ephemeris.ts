@@ -272,7 +272,7 @@ async function fetchSinglePlanetFromEdgeFunction(
     // Convert to sign (recalculate based on zodiac system)
     const signIndex = Math.floor(longitude / 30);
     const signDegree = Math.floor(longitude % 30);
-    const signMinute = Math.round((longitude % 1) * 60);
+    const signMinute = Math.floor((longitude % 1) * 60);
     const sign = ZODIAC_SIGNS[signIndex];
     const zodiacInfo = ZODIAC_DATA[sign];
     const planetDisplay = PLANET_DISPLAY[planetKey];
@@ -529,7 +529,7 @@ function getFallbackEphemeris(zodiacSystem: ZodiacSystem): AllPlanetEphemeris {
 
     const signIndex = Math.floor(longitude / 30);
     const signDegree = Math.floor(longitude % 30);
-    const signMinute = Math.round((longitude % 1) * 60);
+    const signMinute = Math.floor((longitude % 1) * 60);
     const sign = ZODIAC_SIGNS[signIndex];
     const zodiacInfo = ZODIAC_DATA[sign];
     const planetDisplay = PLANET_DISPLAY[planetKey];

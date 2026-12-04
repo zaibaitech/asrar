@@ -3,6 +3,7 @@
  * Extracted from asrar-mobile for web app integration
  */
 
+import { getPlanetaryDayFrame } from './planetaryHours';
 import { 
   Planet, 
   Element, 
@@ -23,7 +24,27 @@ import {
  * Get complete day ruler info for a given date
  */
 export function getDayRulerInfo(date: Date): DayRulerInfo {
-  const dayOfWeek = date.getDay();
+  return getDayRulerInfoForWeekday(date.getDay());
+}
+
+/**
+ * Day ruler info for the planetary day that contains `now` at a location.
+ * The planetary day begins at sunrise (before sunrise it is still yesterday's
+ * day) and its weekday is the local solar weekday, not the device's.
+ * Falls back to the civil weekday where the Sun does not rise (polar regions).
+ */
+export function getDayRulerInfoAtLocation(
+  latitude: number,
+  longitude: number,
+  now: Date = new Date()
+): DayRulerInfo & { sunrise: Date | null } {
+  const frame = getPlanetaryDayFrame(latitude, longitude, now);
+  if (!frame) return { ...getDayRulerInfo(now), sunrise: null };
+  const solar = new Date(frame.sunrise.getTime() + (longitude / 15) * 3600 * 1000);
+  return { ...getDayRulerInfoForWeekday(solar.getUTCDay()), sunrise: frame.sunrise };
+}
+
+function getDayRulerInfoForWeekday(dayOfWeek: number): DayRulerInfo {
   const dayName = DAY_NAMES[dayOfWeek];
   const planet = DAY_RULERS[dayOfWeek];
   const planetInfo = PLANET_INFO[planet];
