@@ -31,7 +31,7 @@
 import { ElectionRulesConfig, Rule, RuleContext, RuleResult, TierInfo } from '../types';
 import { isInFall, isInDetriment } from '../../planetary/dignities';
 import { computeMaxAchievable } from '../engine';
-import { getSeparation } from '../aspects';
+import { getSeparation, isCombustNotCazimi } from '../aspects';
 
 function rule(
   id: string,
@@ -237,7 +237,7 @@ function makeMedicalPlanetaryHourBonus(strict: boolean): Rule {
 
       if (strict) {
         const pos = ctx.positions[planet!];
-        const isCombust = getSeparation(pos, ctx.positions.Sun) <= 8.5;
+        const isCombust = isCombustNotCazimi(pos, ctx.positions.Sun);
         const isRetro = pos.isRetrograde;
         const isFallOrDetriment = isInFall(planet!, pos.sign) || isInDetriment(planet!, pos.sign);
         if (isCombust || isRetro || isFallOrDetriment) {

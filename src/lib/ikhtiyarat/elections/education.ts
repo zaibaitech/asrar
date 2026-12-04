@@ -29,7 +29,7 @@
 import { ElectionRulesConfig, Rule, RuleContext, RuleResult, TierInfo } from '../types';
 import { isInFall, isInDetriment } from '../../planetary/dignities';
 import { computeMaxAchievable } from '../engine';
-import { getSeparation } from '../aspects';
+import { getSeparation, isCombustNotCazimi, isCazimi, getAngularDistance } from '../aspects';
 
 function rule(
   id: string,
@@ -96,6 +96,15 @@ const mercuryCombust = rule(
   (ctx) => {
     const sep = getSeparation(ctx.positions.Mercury, ctx.positions.Sun);
     const sepStr = sep.toFixed(1);
+    if (isCazimi(ctx.positions.Mercury, ctx.positions.Sun)) {
+      const deg = (getAngularDistance(ctx.positions.Mercury, ctx.positions.Sun) ?? 0).toFixed(2);
+      return {
+        status: 'pass',
+        points: 0,
+        detail_en: `Mercury is ${deg}° from the Sun — cazimi; in the heart of the Sun, classically strengthened rather than combust.`,
+        detail_fr: `Mercure est à ${deg}° du Soleil — cazimi ; au cœur du Soleil, classiquement renforcé plutôt que combuste.`,
+      };
+    }
     const combust = sep <= 8.5;
     return {
       status: combust ? 'hardfail' : 'pass',
@@ -239,7 +248,7 @@ function makeEducationPlanetaryHourBonus(strict: boolean): Rule {
 
       if (strict) {
         const pos = ctx.positions[planet!];
-        const isCombust = getSeparation(pos, ctx.positions.Sun) <= 8.5;
+        const isCombust = isCombustNotCazimi(pos, ctx.positions.Sun);
         const isRetro = pos.isRetrograde;
         const isFallOrDetriment = isInFall(planet!, pos.sign) || isInDetriment(planet!, pos.sign);
         if (isCombust || isRetro || isFallOrDetriment) {

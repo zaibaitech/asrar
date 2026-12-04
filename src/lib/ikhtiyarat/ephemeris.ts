@@ -42,6 +42,8 @@ export interface PlanetPosition {
   /** True instantaneous ecliptic longitude speed in deg/day (negative = retrograde). */
   speedDegPerDay: number;
   isRetrograde: boolean;
+  /** Apparent geocentric ecliptic latitude in degrees (Sun = 0). Needed for the true angular distance used by cazimi. */
+  latitude?: number;
 }
 
 function normalizeDegrees(deg: number): number {
@@ -66,6 +68,13 @@ function eclipticLongitudeOf(planet: Planet, date: Date): number {
   const body = planet as Astronomy.Body;
   const eq = Astronomy.GeoVector(body, date, true);
   return normalizeDegrees(Astronomy.Ecliptic(eq).elon);
+}
+
+function eclipticLatitudeOf(planet: Planet, date: Date): number {
+  if (planet === 'Sun') return 0;
+  if (planet === 'Moon') return Astronomy.EclipticGeoMoon(date).lat;
+  const eq = Astronomy.GeoVector(planet as Astronomy.Body, date, true);
+  return Astronomy.Ecliptic(eq).elat;
 }
 
 function signOf(longitude: number): { sign: ZodiacSign; degreeInSign: number } {
@@ -114,6 +123,7 @@ export function getPlanetPosition(planet: Planet, date: Date): PlanetPosition {
     degreeInSign,
     speedDegPerDay: speed,
     isRetrograde: speed < 0,
+    latitude: eclipticLatitudeOf(planet, date),
   };
 
   if (positionCache.size >= POSITION_CACHE_MAX_ENTRIES) {
