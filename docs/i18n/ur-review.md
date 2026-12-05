@@ -34,12 +34,14 @@ Sources (edit there, then regenerate this file with `python3 scripts/i18n/ur/bui
 14. Glossary audit (Phase 2): “conflict” is «جھگڑا» (label “Conflict”, “Unnecessary conflict”) but «تنازع» in compounds (“low-conflict”, “conflict resolution”). Intentional register split (quarrel vs state), or unify?
 15. Glossary audit (Phase 2): “auspicious” is «موافق» in some strings but «مناسب» / «موزوں» in the Ikhtiyārāt and Sadaqah page copy (“Choose an auspicious date…”). «موافق» is the glossary term for favourable; should “auspicious” always follow it?
 
-### New strings for the Language Reviewer (0 pending)
+### New strings for the Language Reviewer (2 pending)
 
 Added after the native review; please check these.
 
 | Where | English | Urdu | Note |
 |---|---|---|---|
+| Ikhtiyārāt rule detail (Mercury/Venus within 16′ of the Sun) | `<Planet> is <n>° from the Sun — cazimi; …` | `<planet> شمس سے <n>° کے فاصلے پر ہے — کازیمی؛ …` | AI draft, pending native review. «کازیمی» is a transliteration of cazimi (Arabic «في قلب الشمس»); please confirm the term or give a native one. /ur stays noindex. |
+| Ikhtiyārāt rule detail tail | in the heart of the Sun, classically strengthened rather than combust. | شمس کے قلب میں، روایتی طور پر محترق ہونے کے بجائے تقویت یافتہ۔ | AI draft, pending native review. |
 
 
 

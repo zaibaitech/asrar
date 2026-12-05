@@ -3800,6 +3800,8 @@
   "re:^(\\w+) in (\\w+) — (domicile|exaltation|detriment|fall)\\.$": "$1 برجِ $2 میں — $3۔",
   "re:^(\\w+) in (\\w+) — domicile; (.+)$": "$1 برجِ $2 میں — بیت؛ $3",
   "re:^(\\w+) is ([\\d.]+)° from the Sun — (combust|not combust|under the beams)(?: \\(muḥtaraq\\))?\\.$": "$1 شمس سے $p2° کے فاصلے پر ہے — $3۔",
+  "re:^(\\w+) is ([\\d.]+)° from the Sun — cazimi; (.+)$": "$1 شمس سے $p2° کے فاصلے پر ہے — کازیمی؛ $3",
+  "in the heart of the Sun, classically strengthened rather than combust.": "شمس کے قلب میں، روایتی طور پر محترق ہونے کے بجائے تقویت یافتہ۔",
   "re:^(\\w+) is ([\\d.]+)° from the Sun — combust(?: \\(muḥtaraq\\))?; (.+)$": "$1 شمس سے $p2° کے فاصلے پر ہے — محترق؛ $3",
   "re:^(\\w+) is at home in (\\w+)$": "$1 برجِ $2 میں اپنے گھر میں (بیت) ہے",
   "re:^(\\w+) is comfortable in (\\w+)$": "$1 برجِ $2 میں موافق حالت میں ہے",
