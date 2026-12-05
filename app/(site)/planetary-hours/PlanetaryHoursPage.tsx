@@ -13,6 +13,7 @@ import { useLanguage } from '@/src/contexts/LanguageContext';
 import { PlanetaryHourCard, ManzilOfTodayCard } from '@/src/components/planetary';
 import { getUserLocation, loadLocation } from '@/src/utils/location';
 import { useTrackResult } from '@/src/lib/useAnalytics';
+import { GetTheAppBanner } from '@/src/components/GetTheAppBanner';
 
 // ─── Planet data for the guide ────────────────────────────────────────────────
 
@@ -264,6 +265,8 @@ export function PlanetaryHoursPage() {
           </h2>
           <ManzilOfTodayCard language={isEn ? 'en' : 'fr'} />
         </div>
+
+        <GetTheAppBanner variant="inline" page="planetary_hours" />
 
         {/* ─── How to Use ─── */}
         <div className="bg-white/70 dark:bg-slate-800/60 rounded-2xl border border-slate-200/60 dark:border-slate-700/30 p-5 shadow-sm">
