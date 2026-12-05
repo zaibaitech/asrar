@@ -16,6 +16,7 @@ describe('Get the app banner localisation and placement', () => {
       "ur: {",
       'حمّل تطبيق أسراريّة',
       'اسراریہ ایپ حاصل کریں',
+      'حسابِ جمل · نام اور والدہ کے نام سے برج · ساعاتِ کواکب · ذکر',
       "dir={isRtl ? 'rtl' : 'ltr'}",
       'data-install-lang={lang}',
       'data-install-page={resolvedPage}',
