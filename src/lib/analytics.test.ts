@@ -7,7 +7,7 @@ describe('analytics allow-list', () => {
     expect(sanitizeEventParams('share_click', { tool: 'burj', method: 'whatsapp' })).toEqual({ tool: 'burj', method: 'whatsapp' });
     expect(sanitizeEventParams('language_switch', { from: 'en', to: 'fr' })).toEqual({ from: 'en', to: 'fr' });
     expect(sanitizeEventParams('related_tool_click', { from_tool: 'burj', to_tool: 'abjad' })).toEqual({ from_tool: 'burj', to_tool: 'abjad' });
-    expect(sanitizeEventParams('install_app_click', { store: 'google_play' })).toEqual({ store: 'google_play' });
+    expect(sanitizeEventParams('install_app_click', { store: 'google_play', lang: 'ar', page: 'burj' })).toEqual({ store: 'google_play', lang: 'ar', page: 'burj' });
     expect(sanitizeEventParams('donation_click', { location: 'sadaqa', locale: 'ar' })).toEqual({ location: 'sadaqa', locale: 'ar' });
     expect(sanitizeEventParams('donation_click', { location: 'dashboard', locale: 'ur' })).toEqual({ location: 'dashboard', locale: 'ur' });
   });
@@ -26,6 +26,16 @@ describe('analytics allow-list', () => {
       page_location: 'https://www.asrar.app/?name=x',
     };
     expect(sanitizeEventParams('calculation_complete', leaky)).toEqual({ tool: 'burj', lang: 'en' });
+    expect(
+      sanitizeEventParams('install_app_click', {
+        store: 'google_play',
+        lang: 'ur',
+        page: 'abjad',
+        name: 'محمد',
+        mother_name: 'فاطمة',
+        href: 'https://play.google.com/store/apps/details?id=com.zaibaitech.asrariya&name=x',
+      }),
+    ).toEqual({ store: 'google_play', lang: 'ur', page: 'abjad' });
   });
 
   it('strips allow-listed keys whose value is not one of the fixed enums', () => {

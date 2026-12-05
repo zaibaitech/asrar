@@ -2,6 +2,7 @@
 
 import { IstikharaPanel } from '@/src/features/istikhara';
 import { AbjadSystemSelector } from '@/src/components/AbjadSystemSelector';
+import { GetTheAppBanner } from '@/src/components/GetTheAppBanner';
 
 /**
  * The home app's "Who Am I?" (Istikhārat al-Asmāʾ) panel, rendered unchanged.
@@ -19,6 +20,9 @@ export function BurjCalculator() {
             <AbjadSystemSelector compact />
           </div>
           <IstikharaPanel />
+          <div className="mt-4">
+            <GetTheAppBanner variant="inline" page="burj" />
+          </div>
         </div>
       </div>
     </div>

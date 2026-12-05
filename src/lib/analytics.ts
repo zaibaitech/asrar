@@ -40,6 +40,10 @@ export type ShareMethod = (typeof SHARE_METHODS)[number];
 export const STORES = ['google_play'] as const;
 export type Store = (typeof STORES)[number];
 
+/** Page ids for install_app_click and the Play campaign. Same length rule as TOOLS. */
+export const APP_PAGES = [...TOOLS, 'home', 'other'] as const;
+export type AppPage = (typeof APP_PAGES)[number];
+
 /** Fixed UI placements for donation_click — never a URL or free text. */
 export const DONATION_LOCATIONS = ['sadaqa', 'dashboard'] as const;
 export type DonationLocationParam = (typeof DONATION_LOCATIONS)[number];
@@ -52,7 +56,7 @@ export const EVENT_SCHEMA = {
   share_click: { tool: TOOLS, method: SHARE_METHODS },
   language_switch: { from: LANGS, to: LANGS },
   related_tool_click: { from_tool: TOOLS, to_tool: TOOLS },
-  install_app_click: { store: STORES },
+  install_app_click: { store: STORES, lang: LANGS, page: APP_PAGES },
   /** External GoFundMe card. Only placement + locale enums — never the URL or typed text. */
   donation_click: { location: DONATION_LOCATIONS, locale: LANGS },
 } as const satisfies Record<string, Record<string, readonly string[]>>;

@@ -5,6 +5,7 @@ import { AuthProvider } from '../../contexts/AuthContext'
 import { RamadanChallengesProvider } from '../../features/ramadanChallenges'
 import ClarityScript from '../analytics/ClarityScript'
 import AnalyticsClickTracker from '../analytics/AnalyticsClickTracker'
+import { SiteAppBanner } from '../SiteAppBanner'
 import { arabicUi } from '../../lib/rootFonts'
 
 // Web fonts that used to be a render-blocking @import at the top of globals.css (it delayed
@@ -71,6 +72,7 @@ export default function RootShell({
             <AbjadProvider>
               <RamadanChallengesProvider>
                 {children}
+                <SiteAppBanner />
               </RamadanChallengesProvider>
             </AbjadProvider>
           </LanguageProvider>

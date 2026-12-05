@@ -6,6 +6,7 @@ import { CalculatorDisclaimerBanner } from '@/src/components/CalculatorDisclaime
 import { AbjadSystemSelector } from '@/src/components/AbjadSystemSelector';
 import { useLanguage } from '@/src/contexts/LanguageContext';
 import { useServerText } from '@/src/features/calculator/i18n/CalculatorTextContext';
+import { GetTheAppBanner } from '@/src/components/GetTheAppBanner';
 
 /** Client-side Abjad calculator — the same CalculatorScreen the home app's calculator tab uses. */
 export function AbjadCalculator() {
@@ -20,6 +21,7 @@ export function AbjadCalculator() {
       </div>
       {showDisclaimer && <CalculatorDisclaimerBanner onDismiss={() => setShowDisclaimer(false)} />}
       <CalculatorScreen appLanguage={language === 'fr' ? 'fr' : 'en'} headingAs="h2" />
+      <GetTheAppBanner variant="inline" page="abjad" />
     </section>
   );
 }
