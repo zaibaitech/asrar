@@ -7,7 +7,8 @@
 'use client';
 
 import React from 'react';
-import { getDayRulerInfo, getAllPlanetEphemeris } from '@/src/lib/planetary';
+import { getDayRulerInfoAtLocation, getAllPlanetEphemeris } from '@/src/lib/planetary';
+import { loadLocation } from '@/src/utils/location';
 import type { DayRulerInfo, PlanetEphemerisData, Planet, ZodiacSign } from '@/src/lib/planetary';
 import { SimplifiedStatusBadge } from './SimplifiedStatusBadge';
 import { CompactIncenseHint } from './CompactIncenseHint';
@@ -89,11 +90,20 @@ export function PlanetOfTheDay({ language = 'en' }: PlanetOfTheDayProps) {
   const [hasError, setHasError] = React.useState(false);
 
   React.useEffect(() => {
+    let lastPlanet: string | null = null;
+    // The planetary day starts at sunrise at the user's location (saved
+    // location, else Makkah — the same default as the planetary-hour card),
+    // not at midnight and not in the device's timezone.
     const updateDayInfo = async () => {
       try {
-        const info = getDayRulerInfo(new Date());
+        const cached = loadLocation();
+        const lat = cached?.latitude ?? 21.4225;
+        const lon = cached?.longitude ?? 39.8262;
+        const info = getDayRulerInfoAtLocation(lat, lon, new Date());
+        if (info.planet === lastPlanet) return;
+        lastPlanet = info.planet;
         setDayInfo(info);
-        
+
         // Fetch live planetary position
         try {
           const ephemeris = await getAllPlanetEphemeris('tropical');
@@ -113,13 +123,9 @@ export function PlanetOfTheDay({ language = 'en' }: PlanetOfTheDayProps) {
     };
 
     updateDayInfo();
-    // Update at midnight
-    const midnight = new Date();
-    midnight.setHours(24, 0, 0, 0);
-    const msUntilMidnight = midnight.getTime() - Date.now();
-    const timeout = setTimeout(updateDayInfo, msUntilMidnight);
-
-    return () => clearTimeout(timeout);
+    // Re-check every minute; state only changes when sunrise flips the ruler.
+    const interval = setInterval(updateDayInfo, 60_000);
+    return () => clearInterval(interval);
   }, []);
 
   // ── Loading State ──

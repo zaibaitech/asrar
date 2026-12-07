@@ -1,4 +1,4 @@
-import SunCalc from 'suncalc';
+import { getPlanetaryDayFrame } from '../lib/planetary/planetaryHours';
 import { AccuratePlanetaryHour } from '../types/planetary';
 import { PLANET_INFO, PLANETARY_SEQUENCES } from '../constants/planets';
 
@@ -8,64 +8,28 @@ export function calculateAccuratePlanetaryHours(
   longitude: number
 ): AccuratePlanetaryHour[] {
   
-  // Get sunrise and sunset for this location and date
-  const times = SunCalc.getTimes(date, latitude, longitude);
-  let sunrise = times.sunrise;
-  let sunset = times.sunset;
-  
-  console.log('Initial SunCalc times:', { sunrise: sunrise?.toISOString(), sunset: sunset?.toISOString(), latitude, longitude });
+  // The planetary day (sunrise to next sunrise) that contains `date`, at this
+  // location. Before sunrise this is yesterday's day, so the night spans
+  // yesterday's sunset to *today's* sunrise.
+  const frame = getPlanetaryDayFrame(latitude, longitude, date);
   
   // Handle edge cases (polar regions, invalid times)
-  if (!sunrise || !sunset || isNaN(sunrise.getTime()) || isNaN(sunset.getTime())) {
-    console.warn('Invalid sunrise/sunset times, using fallback');
+  if (!frame) {
     return generateFallbackHours(date);
   }
   
-  const now = Date.now();
-  
-  // If current time is before sunrise, use yesterday's sunrise/sunset for night hours
-  // and today's sunrise for day hours boundary
-  if (now < sunrise.getTime()) {
-    console.log('Current time is before sunrise, adjusting calculations...');
-    
-    const yesterday = new Date(date);
-    yesterday.setDate(yesterday.getDate() - 1);
-    const yesterdayTimes = SunCalc.getTimes(yesterday, latitude, longitude);
-    
-    // Shift everything: yesterday's sunset to yesterday's next sunrise (which is today's sunrise)
-    sunset = yesterdayTimes.sunset;
-    // Get yesterday's sunrise
-    sunrise = yesterdayTimes.sunrise;
-    
-    console.log('Adjusted times (using yesterday):', { sunrise: sunrise?.toISOString(), sunset: sunset?.toISOString() });
-  }
-  
-  // Calculate day and night durations in milliseconds
-  const dayStart = sunrise.getTime();
-  const dayEnd = sunset.getTime();
+  const dayStart = frame.sunrise.getTime();
+  const dayEnd = frame.sunset.getTime();
   const dayDuration = dayEnd - dayStart;
-  
-  // Night starts at sunset and ends at next sunrise
-  const nextDay = new Date(date);
-  nextDay.setDate(nextDay.getDate() + 1);
-  const nextSunrise = SunCalc.getTimes(nextDay, latitude, longitude).sunrise;
-  const nightDuration = nextSunrise.getTime() - dayEnd;
-  
-  console.log('Day/Night durations:', { dayDuration, nightDuration });
+  const nightDuration = frame.nextSunrise.getTime() - dayEnd;
   
   // Each planetary hour is 1/12 of day or night
   const dayHourLength = dayDuration / 12;
   const nightHourLength = nightDuration / 12;
   
-  // Get planetary sequence for this day of week
-  // If we're in night hours before dawn, use yesterday's day of week
-  let dayOfWeek = date.getDay();
-  if (now < SunCalc.getTimes(date, latitude, longitude).sunrise?.getTime()) {
-    dayOfWeek = new Date(date.getTime() - 24 * 60 * 60 * 1000).getDay();
-  }
+  // Weekday of the frame's sunrise in local solar time (device timezone independent)
+  const dayOfWeek = new Date(dayStart + (longitude / 15) * 3600 * 1000).getUTCDay();
   const sequence = PLANETARY_SEQUENCES[dayOfWeek];
-  
-  console.log('Day of week:', dayOfWeek, 'Sequence length:', sequence.length);
   
   const hours: AccuratePlanetaryHour[] = [];
   

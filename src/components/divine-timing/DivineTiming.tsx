@@ -184,7 +184,7 @@ export function DivineTiming({ userElement, userName, birthDate, nameTotal }: Di
       // Use selected date if different from today, otherwise use current time
       const calculationDate = selectedDate.toDateString() === now.toDateString() 
         ? now 
-        : selectedDate;
+        : new Date(new Date(selectedDate).setHours(12, 0, 0, 0)); // midday: the picked day's own planetary day
       
       const hours = calculateAccuratePlanetaryHours(
         calculationDate,

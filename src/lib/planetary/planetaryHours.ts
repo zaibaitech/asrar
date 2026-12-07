@@ -53,6 +53,47 @@ export function getDayRuler(date: Date): Planet {
 }
 
 /**
+ * Weekday ruler for an instant at a given longitude, independent of the
+ * device timezone. The planetary day belongs to the *local solar* calendar
+ * date of the sunrise that opens it (local solar time = UTC + lon/15 h), so a
+ * London device looking at Makkah and a Makkah device agree.
+ */
+export function getDayRulerAtLongitude(sunrise: Date, longitude: number): Planet {
+  const solar = new Date(sunrise.getTime() + (longitude / 15) * 3600 * 1000);
+  return DAY_RULERS[solar.getUTCDay()];
+}
+
+/**
+ * Find the sunrise-to-sunrise frame (the "planetary day") that contains `now`.
+ * Before today's sunrise the frame is yesterday's, so the hour grid, the hour
+ * card and the day ruler all describe the same planetary day.
+ * Returns null where the Sun does not rise/set (polar day or night).
+ */
+export function getPlanetaryDayFrame(
+  latitude: number,
+  longitude: number,
+  now: Date
+): { sunrise: Date; sunset: Date; nextSunrise: Date } | null {
+  const offsetMs = (longitude / 15) * 3600 * 1000;
+  const solarNow = new Date(now.getTime() + offsetMs);
+  // Local solar noon (UTC instant) for local solar date + k days.
+  const noonFor = (k: number) =>
+    new Date(
+      Date.UTC(solarNow.getUTCFullYear(), solarNow.getUTCMonth(), solarNow.getUTCDate() + k, 12) - offsetMs
+    );
+  const days = [-1, 0, 1, 2].map((k) => SunCalc.getTimes(noonFor(k), latitude, longitude));
+  for (const d of days) {
+    if (!d.sunrise || !d.sunset || isNaN(d.sunrise.getTime()) || isNaN(d.sunset.getTime())) return null;
+  }
+  for (let i = 0; i < 3; i++) {
+    if (now >= days[i].sunrise && now < days[i + 1].sunrise) {
+      return { sunrise: days[i].sunrise, sunset: days[i].sunset, nextSunrise: days[i + 1].sunrise };
+    }
+  }
+  return null;
+}
+
+/**
  * Get day of week name
  */
 export function getDayOfWeek(date: Date): DayOfWeek {
@@ -102,7 +143,8 @@ export function calculatePlanetaryHours(
   sunrise: Date,
   sunset: Date,
   nextSunrise: Date,
-  now: Date = new Date()
+  now: Date = new Date(),
+  longitude?: number
 ): PlanetaryHourData {
   // Guardrail: if called with "today" sunrise/sunset but `now` is before sunrise,
   // shift the whole frame back one day
@@ -117,7 +159,7 @@ export function calculatePlanetaryHours(
     nextSunrise = addDays(nextSunrise, 1);
   }
 
-  const dayRuler = getDayRuler(sunrise);
+  const dayRuler = longitude === undefined ? getDayRuler(sunrise) : getDayRulerAtLongitude(sunrise, longitude);
   
   // Calculate hour durations
   const dayDuration = sunset.getTime() - sunrise.getTime();
@@ -240,9 +282,10 @@ export function getAllPlanetaryHoursForDay(
   sunrise: Date,
   sunset: Date,
   nextSunrise: Date,
-  now: Date = new Date()
+  now: Date = new Date(),
+  longitude?: number
 ): { hours: PlanetaryHour[]; currentHourIndex: number; dayRuler: Planet } {
-  const dayRuler = getDayRuler(sunrise);
+  const dayRuler = longitude === undefined ? getDayRuler(sunrise) : getDayRulerAtLongitude(sunrise, longitude);
   
   // Calculate hour durations
   const dayDuration = sunset.getTime() - sunrise.getTime();
@@ -289,7 +332,8 @@ export function getAllPlanetaryHoursForDay(
 }
 
 /**
- * Get all planetary hours for today using location
+ * Get all planetary hours of the planetary day that contains `now`
+ * (before sunrise this is yesterday's day, matching the hour card).
  */
 export async function getAllPlanetaryHoursForToday(
   latitude: number,
@@ -297,27 +341,10 @@ export async function getAllPlanetaryHoursForToday(
   now: Date = new Date()
 ): Promise<{ hours: PlanetaryHour[]; currentHourIndex: number; dayRuler: Planet; sunrise: Date; sunset: Date } | null> {
   try {
-    const todayTimes = SunCalc.getTimes(now, latitude, longitude);
-    
-    if (!todayTimes.sunrise || !todayTimes.sunset) {
-      return null;
-    }
-    
-    const todaySunrise = todayTimes.sunrise;
-    const todaySunset = todayTimes.sunset;
-    
-    // Get tomorrow's sunrise for night hour calculations
-    const tomorrow = addDays(now, 1);
-    const tomorrowTimes = SunCalc.getTimes(tomorrow, latitude, longitude);
-    const tomorrowSunrise = tomorrowTimes.sunrise || addDays(todaySunrise, 1);
-    
-    const result = getAllPlanetaryHoursForDay(todaySunrise, todaySunset, tomorrowSunrise, now);
-    
-    return {
-      ...result,
-      sunrise: todaySunrise,
-      sunset: todaySunset,
-    };
+    const frame = getPlanetaryDayFrame(latitude, longitude, now);
+    if (!frame) return null;
+    const result = getAllPlanetaryHoursForDay(frame.sunrise, frame.sunset, frame.nextSunrise, now, longitude);
+    return { ...result, sunrise: frame.sunrise, sunset: frame.sunset };
   } catch (error) {
     console.error('[Planetary Hours] Error calculating all hours:', error);
     return null;
@@ -333,45 +360,9 @@ export async function getPlanetaryHourDataForNow(
   now: Date = new Date()
 ): Promise<PlanetaryHourData | null> {
   try {
-    // SunCalc.getTimes() extracts the date from the Date object
-    // Pass `now` directly - it will calculate sunrise/sunset for that day
-    const todayTimes = SunCalc.getTimes(now, latitude, longitude);
-    
-    if (!todayTimes.sunrise || !todayTimes.sunset) {
-      return null;
-    }
-    
-    const todaySunrise = todayTimes.sunrise;
-    const todaySunset = todayTimes.sunset;
-    
-    // If before today's sunrise, use yesterday's data
-    if (now < todaySunrise) {
-      const yesterday = addDays(now, -1);
-      const yesterdayTimes = SunCalc.getTimes(yesterday, latitude, longitude);
-      
-      if (!yesterdayTimes.sunrise || !yesterdayTimes.sunset) {
-        return null;
-      }
-      
-      return calculatePlanetaryHours(
-        yesterdayTimes.sunrise,
-        yesterdayTimes.sunset,
-        todaySunrise,
-        now
-      );
-    }
-    
-    // Otherwise use today's data
-    const tomorrow = addDays(now, 1);
-    const tomorrowTimes = SunCalc.getTimes(tomorrow, latitude, longitude);
-    const tomorrowSunrise = tomorrowTimes.sunrise || addDays(todaySunrise, 1);
-    
-    return calculatePlanetaryHours(
-      todaySunrise,
-      todaySunset,
-      tomorrowSunrise,
-      now
-    );
+    const frame = getPlanetaryDayFrame(latitude, longitude, now);
+    if (!frame) return null;
+    return calculatePlanetaryHours(frame.sunrise, frame.sunset, frame.nextSunrise, now, longitude);
   } catch (error) {
     console.error('[Planetary Hours] Error calculating:', error);
     return null;
