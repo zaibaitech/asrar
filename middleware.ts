@@ -143,6 +143,8 @@ export function middleware(request: NextRequest) {
     path: '/',
     maxAge: 60 * 60 * 24 * 365, // 1 year
     sameSite: 'lax',
+    // Secure outside local http dev. Not HttpOnly: LanguageContext rewrites it from the browser.
+    secure: process.env.NODE_ENV === 'production',
   });
 
   // Region default for the Abjad switch (system only; never the country).
