@@ -17,7 +17,7 @@
  * RuleRow.tsx, which renders whichever one matches the active UI language.
  */
 
-import { isMoonVoidOfCourse, getSeparation, APPLYING_ORBS } from '../aspects';
+import { isMoonVoidOfCourse, getSeparation, APPLYING_ORBS, isCombustNotCazimi, isCazimi, getAngularDistance } from '../aspects';
 import { angleDiff } from '../ephemeris';
 import { ElectionRulesConfig, Rule, RuleContext, RuleResult, TierInfo, Tier } from '../types';
 import { getMansionMarriageFavorability, getMansionNumberFromLongitude } from '../manzil-favorability';
@@ -205,6 +205,14 @@ const venusCombust = rule(
   (ctx) => {
     const sep = getSeparation(ctx.positions.Venus, ctx.positions.Sun);
     const sepStr = sep.toFixed(1);
+    if (isCazimi(ctx.positions.Venus, ctx.positions.Sun)) {
+      const deg = (getAngularDistance(ctx.positions.Venus, ctx.positions.Sun) ?? 0).toFixed(2);
+      return {
+        status: 'pass', points: 0,
+        detail_en: `Venus is ${deg}° from the Sun — cazimi; in the heart of the Sun, classically strengthened rather than combust.`,
+        detail_fr: `Vénus est à ${deg}° du Soleil — cazimi ; au cœur du Soleil, classiquement renforcée plutôt que combuste.`,
+      };
+    }
     return sep <= 8.5
       ? { status: 'penalty', points: -10, detail_en: `Venus is ${sepStr}° from the Sun — combust.`, detail_fr: `Vénus est à ${sepStr}° du Soleil — combuste.` }
       : { status: 'pass', points: 0, detail_en: 'Venus is not combust.', detail_fr: "Vénus n'est pas combuste." };
@@ -381,7 +389,7 @@ function makePlanetaryHourBonus(strict: boolean): Rule {
 
       if (strict) {
         const pos = ctx.positions[planet!];
-        const isCombust = getSeparation(pos, ctx.positions.Sun) <= 8.5;
+        const isCombust = isCombustNotCazimi(pos, ctx.positions.Sun);
         const isRetro = pos.isRetrograde;
         // Direct fall/detriment table lookup (not the net isDebilitated()
         // dignity score) — a planet in its classical fall disqualifies the

@@ -2069,6 +2069,9 @@ AI_UI_ENTRIES = [  # (section, en, ur)
     ('ikhtiyarat-detail', 're:^No applying hard aspect to Saturn or Mars within ([\\d.]+)°\\.$', '$p1° کے اندر زحل یا مریخ سے کوئی سخت اتصالی نظر نہیں۔'),
     ('ikhtiyarat-detail', 're:^Moon elongation ([\\d.]+)° — (.+)$', 'قمر کا شمس سے زاویائی فاصلہ $p1° — $2'),
     ('ikhtiyarat-detail', 're:^(\\w+) is ([\\d.]+)° from the Sun — (combust|not combust|under the beams)(?: \\(muḥtaraq\\))?\\.$', '$1 شمس سے $p2° کے فاصلے پر ہے — $3۔'),
+    # Cazimi (within 16' of the Sun): AI draft, pending native review (docs/i18n/ur-review.md, "Cazimi").
+    ('ikhtiyarat-detail', 're:^(\\w+) is ([\\d.]+)° from the Sun — cazimi; (.+)$', '$1 شمس سے $p2° کے فاصلے پر ہے — کازیمی؛ $3'),
+    ('ikhtiyarat-detail', 'in the heart of the Sun, classically strengthened rather than combust.', 'شمس کے قلب میں، روایتی طور پر محترق ہونے کے بجائے تقویت یافتہ۔'),
     ('ikhtiyarat-detail', 're:^(\\w+) is ([\\d.]+)° from the Sun — combust(?: \\(muḥtaraq\\))?; (.+)$', '$1 شمس سے $p2° کے فاصلے پر ہے — محترق؛ $3'),
     ('ikhtiyarat-detail', 're:^Moon at ([\\d.]+)° ecliptic — within via combusta \\(15° Libra–15° Scorpio\\)\\.$', 'قمر دائرۃ البروج پر $p1° پر ہے — الطریقۃ المحترقۃ (میزان 15° تا عقرب 15°) کے اندر۔'),
     ('ikhtiyarat-detail', 're:^(\\w+) is in (\\w+) — free of fall or detriment\\.$', '$1 برجِ $2 میں ہے — ہبوط یا وبال میں نہیں۔'),
