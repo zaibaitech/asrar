@@ -31,6 +31,17 @@ const nextConfig = {
         destination: '/',
         permanent: true,
       },
+      {
+        // Apex -> www canonicalisation, handled in the app so that the Android
+        // App Links / iOS association files can be served from the apex host
+        // WITHOUT a redirect (Google's verifier fails on any redirect). This only
+        // takes effect once the Vercel domain-level asrar.app -> www redirect is
+        // removed; until then Vercel redirects first and this rule is never hit.
+        source: '/:path((?!\\.well-known/(?:assetlinks\\.json|apple-app-site-association)$).*)',
+        has: [{ type: 'host', value: 'asrar.app' }],
+        destination: 'https://www.asrar.app/:path',
+        permanent: true,
+      },
     ];
   },
 
