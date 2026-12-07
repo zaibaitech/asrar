@@ -84,7 +84,7 @@ const nextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self' https://www.asrar.app https://asrar.app",
-              "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://vercel.live https://*.vercel.live https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://www.asrar.app https://asrar.app", // Next.js requires unsafe-eval and unsafe-inline, allow Vercel Live
+              `script-src 'self' ${process.env.NODE_ENV === 'production' ? '' : "'unsafe-eval' "}'unsafe-inline' https://vercel.live https://*.vercel.live https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://www.asrar.app https://asrar.app`, // 'unsafe-eval' only in dev (HMR); production needs none. 'unsafe-inline' stays: Next inline bootstrap scripts, no nonce yet
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.asrar.app https://asrar.app", // Allow Google Fonts
               "img-src 'self' data: https: https://www.asrar.app https://asrar.app",
               "font-src 'self' data: https://fonts.gstatic.com https://www.asrar.app https://asrar.app", // Allow Google Fonts
