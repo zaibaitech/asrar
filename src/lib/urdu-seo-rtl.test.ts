@@ -78,7 +78,8 @@ describe('/ur layout default stays noindex; middleware honors the allow-list', (
   it('every page file under app/(ur)/ur declares metadata through urduMetadata()', () => {
     const files = pages(path.join(root, 'app/(ur)/ur'));
     // Dynamic /ur/best-day-for/[purpose] covers four mapped paths with one file.
-    expect(files.length).toBe(Object.keys(UR_PATHS).length - 3);
+    // /ur/auth is a noindex sign-in mirror outside UR_PATHS.
+    expect(files.length).toBe(Object.keys(UR_PATHS).length - 3 + 1);
     for (const f of files) expect(readFileSync(f, 'utf8'), path.relative(root, f)).toMatch(/urduMetadata\(|export const metadata/);
   });
 

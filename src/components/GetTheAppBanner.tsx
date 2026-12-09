@@ -118,15 +118,19 @@ export function GetTheAppBanner({
 
   // Homepage sits above MobileBottomNav (bottom-20); SEO pages have no nav, so dock to the bottom.
   const lifted = !isInline && isHomePath(pathname ?? '/');
+  // MobileBottomNav adds env(safe-area-inset-bottom) below its tabs (iPhone home indicator),
+  // so lift the bar by the same inset; otherwise it slides down over the nav on those phones.
+  const liftedStyle = lifted ? ({ '--app-banner-bottom': 'calc(5rem + env(safe-area-inset-bottom, 0px))' } as React.CSSProperties) : undefined;
   const shellClass = isInline
     ? 'relative rounded-xl overflow-hidden border border-amber-400/30 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 shadow-2xl'
-    : `fixed ${lifted ? 'bottom-20 md:bottom-0' : 'bottom-0'} left-0 right-0 z-[45] border-t border-amber-400/30 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 shadow-2xl`;
+    : `fixed ${lifted ? 'bottom-[var(--app-banner-bottom,5rem)] md:bottom-0' : 'bottom-0'} left-0 right-0 z-[45] border-t border-amber-400/30 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 shadow-2xl`;
 
   // ── iOS Safari: show "Add to Home Screen" instructions ──
   if (isIOS) {
     return (
       <div
         className={shellClass}
+        style={liftedStyle}
         lang={lang}
         dir={isRtl ? 'rtl' : 'ltr'}
       >
@@ -173,6 +177,7 @@ export function GetTheAppBanner({
   return (
     <div
       className={shellClass}
+      style={liftedStyle}
       lang={lang}
       dir={isRtl ? 'rtl' : 'ltr'}
     >

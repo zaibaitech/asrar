@@ -39,6 +39,8 @@ export const LOCALIZED_PATHS: readonly string[] = [
   '/best-day-for/business',
   '/about',
   '/methodology',
+  // Sign-in page (noindex): /fr/auth is rewritten to it so the French URL works.
+  '/auth',
 ];
 
 const LOCALIZED_SET = new Set(LOCALIZED_PATHS);
