@@ -76,7 +76,7 @@ export const ur: DeepPartial<typeof en> = {
 
   // Sign-in page (/auth). Pending Language Reviewer.
   auth: {
-    backToHome: "ہوم پر واپس",
+    backToHome: "ہوم پر واپس جائیں",
     welcomeBack: "واپسی پر خوش آمدید",
     createAccount: "اکاؤنٹ بنائیں",
     resetPassword: "پاس ورڈ ری سیٹ کریں",
@@ -94,7 +94,7 @@ export const ur: DeepPartial<typeof en> = {
     noAccount: "کیا آپ کا اکاؤنٹ نہیں ہے؟",
     signUp: "سائن اپ",
     forgotPassword: "پاس ورڈ بھول گئے؟",
-    haveAccount: "کیا آپ کا اکاؤنٹ پہلے سے ہے؟",
+    haveAccount: "کیا آپ کا پہلے سے اکاؤنٹ ہے؟",
     signInLink: "سائن ان",
     rememberPassword: "کیا آپ کو اپنا پاس ورڈ یاد ہے؟",
     optionalBefore: "سائن ان اختیاری ہے۔ آپ بغیر اکاؤنٹ کے",
@@ -109,10 +109,10 @@ export const ur: DeepPartial<typeof en> = {
     passwordTooShort: "پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔",
     resetSent: "پاس ورڈ ری سیٹ کی ای میل بھیج دی گئی! اپنا ان باکس دیکھیں۔",
     accountCreated: "اکاؤنٹ بن گیا! آپ کا پروفائل تیار کیا جا رہا ہے…",
-    signedIn: "کامیابی سے سائن ان ہو گئے!",
-    resetFailed: "پاس ورڈ ری سیٹ کی ای میل بھیجنے میں ناکامی",
-    signUpFailed: "اکاؤنٹ بنانے میں ناکامی",
-    signInFailed: "سائن ان کرنے میں ناکامی",
+    signedIn: "آپ کامیابی سے سائن ان ہو گئے!",
+    resetFailed: "پاس ورڈ ری سیٹ کی ای میل نہیں بھیجی جا سکی",
+    signUpFailed: "اکاؤنٹ نہیں بن سکا",
+    signInFailed: "سائن ان نہیں ہو سکا",
     unexpectedError: "ایک غیر متوقع خرابی پیش آئی۔ براہِ کرم دوبارہ کوشش کریں۔",
   },
 };
