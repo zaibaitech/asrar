@@ -27,6 +27,12 @@ import {
   type DivineNameIntentionCompatibility,
 } from '../../constants/divineNameCompatibilityData';
 import { useTrackResult } from '@/src/lib/useAnalytics';
+import { ShareCardActions } from '../shareCard/ShareCardActions';
+import { mapCompatibilityCard } from '../shareCard/mappers';
+import type { CardContext, NameOption } from '../shareCard/mappers';
+import type { ShareCardData } from '../shareCard/types';
+import { SaveProfileButton } from '../../components/savedProfiles/SaveProfileButton';
+import type { ProfileCandidate } from '../../components/savedProfiles/SaveProfileDialog';
 
 /** Top-level: comparing two people, a person against a Divine Name, or an intention against a Divine Name. */
 type CompatibilityCategory = 'person-to-person' | 'person-to-divine' | 'divine-to-intention';
@@ -310,7 +316,7 @@ export function CompatibilityPanel({ onBack }: CompatibilityPanelProps) {
             <div className="inline-flex flex-wrap justify-center p-1 rounded-xl gap-1" style={{ background: COMPAT_THEME.cardBg, border: `1px solid ${COMPAT_THEME.cardBorder}` }}>
               <button
                 onClick={() => setCategory('person-to-person')}
-                className="px-5 py-2 rounded-lg font-technical text-sm font-semibold transition-all"
+                className="tap-target px-5 py-2 rounded-lg font-technical text-sm font-semibold transition-all"
                 style={category === 'person-to-person'
                   ? { background: COMPAT_THEME.ctaGradient, color: '#fff' }
                   : { color: COMPAT_THEME.muted }}
@@ -319,7 +325,7 @@ export function CompatibilityPanel({ onBack }: CompatibilityPanelProps) {
               </button>
               <button
                 onClick={() => setCategory('person-to-divine')}
-                className="px-5 py-2 rounded-lg font-technical text-sm font-semibold transition-all"
+                className="tap-target px-5 py-2 rounded-lg font-technical text-sm font-semibold transition-all"
                 style={category === 'person-to-divine'
                   ? { background: COMPAT_THEME.ctaGradient, color: '#fff' }
                   : { color: COMPAT_THEME.muted }}
@@ -328,7 +334,7 @@ export function CompatibilityPanel({ onBack }: CompatibilityPanelProps) {
               </button>
               <button
                 onClick={() => setCategory('divine-to-intention')}
-                className="px-5 py-2 rounded-lg font-technical text-sm font-semibold transition-all"
+                className="tap-target px-5 py-2 rounded-lg font-technical text-sm font-semibold transition-all"
                 style={category === 'divine-to-intention'
                   ? { background: COMPAT_THEME.ctaGradient, color: '#fff' }
                   : { color: COMPAT_THEME.muted }}
@@ -345,7 +351,7 @@ export function CompatibilityPanel({ onBack }: CompatibilityPanelProps) {
             <div className="inline-flex p-1 rounded-xl" style={{ background: COMPAT_THEME.cardBg, border: `1px solid ${COMPAT_THEME.cardBorder}` }}>
               <button
                 onClick={() => setInputMode('names')}
-                className="px-5 py-2 rounded-lg font-technical text-sm font-semibold transition-all"
+                className="tap-target px-5 py-2 rounded-lg font-technical text-sm font-semibold transition-all"
                 style={inputMode === 'names'
                   ? { background: COMPAT_THEME.indigo, color: '#fff' }
                   : { color: COMPAT_THEME.muted }}
@@ -354,7 +360,7 @@ export function CompatibilityPanel({ onBack }: CompatibilityPanelProps) {
               </button>
               <button
                 onClick={() => setInputMode('dob')}
-                className="px-5 py-2 rounded-lg font-technical text-sm font-semibold transition-all"
+                className="tap-target px-5 py-2 rounded-lg font-technical text-sm font-semibold transition-all"
                 style={inputMode === 'dob'
                   ? { background: COMPAT_THEME.indigo, color: '#fff' }
                   : { color: COMPAT_THEME.muted }}
@@ -411,6 +417,15 @@ export function CompatibilityPanel({ onBack }: CompatibilityPanelProps) {
                 initialContext={selectedContext}
               />
 
+              {/* Reflection card + save. Never a mother's name; first name only if the user turns it on (person 1 only). */}
+              <ResultShareActions
+                build={(ctx, opts) => mapCompatibilityCard(soulConnectionResult, ctx, opts)}
+                candidates={[
+                  { key: 'person1', person_name: soulConnectionResult.person1.name },
+                  { key: 'person2', person_name: soulConnectionResult.person2.name },
+                ]}
+              />
+
               {/* Calculate Again Button */}
               <CalculateAgainButton onClick={handleReset} language={language} />
             </div>
@@ -419,6 +434,14 @@ export function CompatibilityPanel({ onBack }: CompatibilityPanelProps) {
               <AstrologicalCompatibilityView
                 compatibility={astrologicalResult}
                 language={astroLang}
+              />
+
+              {/* Save only: no reflection card for the birth-date (sun-sign) comparison (Islamic Scholar, Dec 2026). */}
+              <ResultShareActions
+                candidates={[
+                  { key: 'person1', person_name: astrologicalResult.person1.name, date_of_birth: isoDate(astrologicalResult.person1.dob) },
+                  { key: 'person2', person_name: astrologicalResult.person2.name, date_of_birth: isoDate(astrologicalResult.person2.dob) },
+                ]}
               />
 
               {/* Calculate Again Button */}
@@ -473,6 +496,24 @@ export function CompatibilityPanel({ onBack }: CompatibilityPanelProps) {
         </div>
 
       </div>
+    </div>
+  );
+}
+
+const isoDate = (d: string | undefined) => (d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null);
+
+function ResultShareActions({
+  build,
+  candidates,
+}: {
+  /** Omitted for the birth-date comparison, which has no share card. */
+  build?: (ctx: CardContext, opts: NameOption) => ShareCardData;
+  candidates: ProfileCandidate[];
+}) {
+  return (
+    <div className="flex flex-col sm:flex-row flex-wrap gap-2 sm:justify-center">
+      {build && <ShareCardActions tool="compatibility" allowFirstName build={build} />}
+      <SaveProfileButton tool="compatibility" candidates={candidates} />
     </div>
   );
 }

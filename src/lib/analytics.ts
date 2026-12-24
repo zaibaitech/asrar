@@ -34,7 +34,7 @@ export type Tool = (typeof TOOLS)[number];
 export const LANGS = ['en', 'fr', 'ar', 'ur'] as const;
 export type Lang = (typeof LANGS)[number];
 
-export const SHARE_METHODS = ['native', 'copy_link', 'whatsapp', 'telegram', 'twitter', 'facebook'] as const;
+export const SHARE_METHODS = ['native', 'copy_link', 'whatsapp', 'telegram', 'twitter', 'facebook', 'save_image'] as const;
 export type ShareMethod = (typeof SHARE_METHODS)[number];
 
 export const STORES = ['google_play'] as const;
@@ -59,6 +59,10 @@ export const EVENT_SCHEMA = {
   install_app_click: { store: STORES, lang: LANGS, page: APP_PAGES },
   /** External GoFundMe card. Only placement + locale enums — never the URL or typed text. */
   donation_click: { location: DONATION_LOCATIONS, locale: LANGS },
+  /** A reflection card image was generated (tool + language only; never names or results). */
+  share_card_created: { tool: TOOLS, lang: LANGS },
+  /** A signed-in user saved a family profile (tool it was saved from + language only). */
+  saved_profile_created: { tool: TOOLS, lang: LANGS },
 } as const satisfies Record<string, Record<string, readonly string[]>>;
 
 export type EventName = keyof typeof EVENT_SCHEMA;

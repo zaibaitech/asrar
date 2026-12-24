@@ -27,6 +27,7 @@ Evidence kinds: **Impl** = code or catalog change; **Tests** = automated Vitest 
 | Social-preview image strings | 8 | `app/og/ikhtiyarat/[date]/route.tsx` ×6, `app/og/quran/…/route.tsx` ×1, `app/opengraph-image.tsx` ×1 | technical limitation, section 4 |
 | Metadata title | 1 | «Ikhtiyārāt Result» (`ikhtiyarat/r/[date]` generateMetadata) | metadata decision, Phase 8 part B |
 | Religious / scholarly | 12 | `SpiritualPracticeTab` ×10, `DhikrCounter` ×2 (angel, jinn) | awaits qualified review; deliberately not translated |
+| Sign-in modal (Sprint 1, Dec 2026) | 5 | `AuthModal.tsx`: "Email" label and the four "Authentication Not Configured" diagnostics | not new text: the scanner now reaches `AuthModal` because the "Save this profile" button opens it from the Burj and Compatibility results. The diagnostics show only when Supabase is not configured (never in production). Translate "Email" with the sign-in labels in the next review batch |
 
 These are deliberate holds and limits, **not** evidence that localization is complete. The scan sees only certain literal shapes; text in data files (burujData: 59 held strings and others, see "How these were counted") and text it cannot see is not in the 21.
 

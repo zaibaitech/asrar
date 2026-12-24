@@ -29,7 +29,7 @@ export function AbjadSystemSelector({ compact = false, showNote = true }: { comp
           type="button"
           aria-pressed={system === 'Maghribi'}
           onClick={() => setSystem('Maghribi')}
-          className={`px-3 py-1 rounded text-xs font-medium transition-all ${
+          className={`tap-target px-3 py-1 rounded text-xs font-medium transition-all ${
             system === 'Maghribi'
               ? 'bg-indigo-600 text-white'
               : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
@@ -41,7 +41,7 @@ export function AbjadSystemSelector({ compact = false, showNote = true }: { comp
           type="button"
           aria-pressed={system === 'Mashriqi'}
           onClick={() => setSystem('Mashriqi')}
-          className={`px-3 py-1 rounded text-xs font-medium transition-all ${
+          className={`tap-target px-3 py-1 rounded text-xs font-medium transition-all ${
             system === 'Mashriqi'
               ? 'bg-indigo-600 text-white'
               : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'

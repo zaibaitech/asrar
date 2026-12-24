@@ -12,6 +12,9 @@ import { ArrowLeft, Sun } from 'lucide-react';
 import { useLanguage } from '@/src/contexts/LanguageContext';
 import { PlanetOfTheDay, ManzilOfTodayCard } from '@/src/components/planetary';
 import { useTrackResult } from '@/src/lib/useAnalytics';
+import type { DayRulerInfo } from '@/src/lib/planetary/types';
+import { ShareCardActions } from '@/src/features/shareCard/ShareCardActions';
+import { mapPlanetOfTheDayCard } from '@/src/features/shareCard/mappers';
 
 // ─── All 7 planets with their day, qualities, and detailed guidance ───────────
 
@@ -199,6 +202,7 @@ export function PlanetOfTheDayPage() {
   const router = useRouter();
   const { language, uiLanguage } = useLanguage();
   const isEn = language === 'en';
+  const [dayInfo, setDayInfo] = React.useState<DayRulerInfo | null>(null);
 
   // Compute today's ruling planet (Sun=0, Mon=1...Sat=6)
   const dayOfWeek = new Date().getDay(); // 0=Sun
@@ -261,7 +265,12 @@ export function PlanetOfTheDayPage() {
             </span>
             {isEn ? 'Today\'s Ruling Planet' : 'Planète Gouvernante d\'Aujourd\'hui'}
           </h2>
-          <PlanetOfTheDay language={language} />
+          <PlanetOfTheDay language={language} onInfo={setDayInfo} />
+          {dayInfo && (
+            <div className="mt-3 flex justify-center">
+              <ShareCardActions tool="planet_of_the_day" build={(ctx) => mapPlanetOfTheDayCard(dayInfo, ctx)} />
+            </div>
+          )}
         </div>
 
         {/* Phase C: Manzil same Live tier as planet of the day */}

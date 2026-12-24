@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowLeft, Home } from 'lucide-react';
 import { useLanguage } from '@/src/contexts/LanguageContext';
 import ProfileView from '@/src/components/ProfileView';
+import SavedProfilesSection from '@/src/components/savedProfiles/SavedProfilesSection';
 import AsrarLogo from '@/src/components/AsrarLogo';
 
 export default function ProfilePage() {
@@ -29,6 +30,7 @@ export default function ProfilePage() {
         </div>
         
         <ProfileView />
+        <SavedProfilesSection />
       </div>
     </div>
   );

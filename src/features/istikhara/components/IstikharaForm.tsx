@@ -681,7 +681,7 @@ export function IstikharaForm({ onCalculate }: IstikharaFormProps) {
               <button
                 type="button"
                 onClick={() => setShowPersonKeyboard(!showPersonKeyboard)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                className={`tap-target flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                   showPersonKeyboard
                     ? 'bg-purple-600 text-white shadow-lg'
                     : 'bg-white/10 text-gray-300 hover:bg-white/20'
@@ -782,7 +782,7 @@ export function IstikharaForm({ onCalculate }: IstikharaFormProps) {
               <button
                 type="button"
                 onClick={() => setShowMotherKeyboard(!showMotherKeyboard)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                className={`tap-target flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                   showMotherKeyboard
                     ? 'bg-indigo-600 text-white shadow-lg'
                     : 'bg-white/10 text-gray-300 hover:bg-white/20'

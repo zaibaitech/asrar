@@ -42,6 +42,75 @@ Added after the native review; please check these.
 |---|---|---|---|
 
 
+### Sprint 1 strings (reviewed, Dec 2026)
+
+Reflection cards and saved family profiles: all reviewed by the Language Reviewer.
+
+| Where | English | Urdu | Status |
+|---|---|---|---|
+| src/lib/i18n/ur.ts shareCard.cardLabel | Reflection card | غور و فکر کارڈ | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.sendWhatsApp | Send to WhatsApp | واٹس ایپ پر بھیجیں | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.shareImage | Share image | تصویر شیئر کریں | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.saveImage | Save image | تصویر محفوظ کریں | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.previewTitle | Your reflection card | آپ کا غور و فکر کارڈ | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.previewAlt | Preview of the reflection card | غور و فکر کارڈ کا پیش منظر | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.showFirstName | Show my first name on the card | کارڈ پر میرا پہلا نام دکھائیں | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.privacyNote | The card and its link never include your mother's name, birth date or location. | کارڈ اور اس کے لنک میں آپ کی والدہ کا نام، تاریخِ پیدائش یا مقام کبھی شامل نہیں ہوتا۔ | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.preparing | Preparing your card… | کارڈ تیار ہو رہا ہے… | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.error | Could not create the image. Please try again. | تصویر نہیں بن سکی۔ براہِ کرم دوبارہ کوشش کریں۔ | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.savedHint | Image saved. Attach it in WhatsApp with the link. | تصویر محفوظ ہو گئی۔ اسے لنک کے ساتھ واٹس ایپ میں منسلک کریں۔ | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.close | Close | بند کریں | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.disclaimer | For reflection, not prediction. | غور و فکر کے لیے، پیش گوئی نہیں۔ | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.scanToTry | Scan to try it | آزمانے کے لیے اسکین کریں | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.whatsappText | A reflection from Asrār. Try it here: | اسرار کی جانب سے غور و فکر۔ یہاں آزمائیں: | ✅ reviewed (Language Reviewer / Islamic Scholar wording, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.elementLabel | Element | عنصر | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.soulNumber | Abjad comparison number {n} | ابجدی موازنے کا عدد {n} | ✅ reviewed (Language Reviewer / Islamic Scholar wording, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.mansionOf28 | Mansion {n} of 28 | 28 میں سے منزل {n} | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.tools.burj | Burj of the Name | نام کا برج | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.tools.compatibility | Name Comparison | ناموں کا ابجدی موازنہ | ✅ reviewed (Language Reviewer / Islamic Scholar wording, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.tools.planetOfTheDay | Planet of the Day (Heritage) | آج کا سیارہ (روایتی) | ✅ reviewed (Language Reviewer / Islamic Scholar wording, Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.tools.manazil | Lunar Mansion of Today | آج کی قمری منزل | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.sectionTitle | Saved profiles | محفوظ پروفائلز | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.sectionIntro | Save yourself and family members so you do not have to retype names. Every calculation still works without an account. | اپنی اور اہلِ خانہ کی معلومات محفوظ کریں تاکہ نام دوبارہ نہ لکھنے پڑیں۔ ہر حساب اکاؤنٹ کے بغیر بھی چلتا ہے۔ | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.saveThis | Save this profile | یہ پروفائل محفوظ کریں | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.dialogTitle | Save to my account | میرے اکاؤنٹ میں محفوظ کریں | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.whichPerson | Which person? | کون سا فرد؟ | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.person1 | First person | پہلا فرد | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.person2 | Second person | دوسرا فرد | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.label | Label | عنوان | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.labelPlaceholder | e.g. Mother, Spouse | مثلاً والدہ، شریکِ حیات | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.relationship | Relationship | تعلق | ✅ reviewed (Language Reviewer / Islamic Scholar wording, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.personName | Name | نام | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.motherName | Mother's name | والدہ کا نام | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.dateOfBirth | Date of birth | تاریخِ پیدائش | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.whatIsStored | What is stored: only the label, name, mother's name and birth date shown here, linked to your account. Nothing else from the calculation is saved. | کیا محفوظ ہوگا: صرف یہاں دکھایا گیا عنوان، نام، والدہ کا نام اور تاریخِ پیدائش، آپ کے اکاؤنٹ سے منسلک۔ حساب کی کوئی اور چیز محفوظ نہیں ہوتی۔ | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.consent | I confirm I have permission to save this person's details in my Asrār account, and I can delete them at any time. | میں تصدیق کرتا/کرتی ہوں کہ مجھے اس فرد کی معلومات اپنے اسرار اکاؤنٹ میں محفوظ کرنے کی اجازت ہے، اور میں انہیں کسی بھی وقت حذف کر سکتا/سکتی ہوں۔ | ✅ reviewed (Language Reviewer / Islamic Scholar wording, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.save | Save | محفوظ کریں | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.saving | Saving… | محفوظ ہو رہا ہے… | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.saved | Saved to your account. | آپ کے اکاؤنٹ میں محفوظ ہو گیا۔ | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.limitReached | You have reached the free limit of 1 saved profile. Asrār Plus, coming soon, will allow up to 10. | آپ مفت حد یعنی ایک محفوظ پروفائل تک پہنچ گئے ہیں۔ اسرار پلس جلد آ رہا ہے، جس میں 10 پروفائلز تک محفوظ کیے جا سکیں گے۔ | ✅ reviewed (Language Reviewer / Islamic Scholar wording, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.signInToSave | Sign in to save profiles. Your calculation stays on this device. | پروفائلز محفوظ کرنے کے لیے سائن ان کریں۔ آپ کا حساب اسی ڈیوائس پر رہتا ہے۔ | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.notConfigured | Saving profiles is not available right now. | پروفائلز محفوظ کرنا ابھی دستیاب نہیں۔ | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.empty | No saved profiles yet. | ابھی کوئی محفوظ پروفائل نہیں۔ | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.delete | Delete | حذف کریں | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.deleteConfirm | Delete this saved profile? | یہ محفوظ پروفائل حذف کریں؟ | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.deleteAll | Delete all | سب حذف کریں | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.deleteAllConfirm | Delete all saved profiles? This cannot be undone. | تمام محفوظ پروفائلز حذف کریں؟ یہ عمل واپس نہیں ہو سکتا۔ | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.exportJson | Export (JSON) | JSON میں ایکسپورٹ کریں | ✅ reviewed (Language Reviewer / Islamic Scholar wording, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.usage | {used} of {limit} used | {limit} میں سے {used} استعمال شدہ | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.error | Something went wrong. Please try again. | کچھ غلط ہو گیا۔ براہِ کرم دوبارہ کوشش کریں۔ | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.cancel | Cancel | منسوخ کریں | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.relationships.self | Me | میں | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.relationships.mother | Mother | والدہ | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.relationships.father | Father | والد | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.relationships.spouse | Spouse | شریکِ حیات | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.relationships.child | Child | بیٹا یا بیٹی | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.relationships.sibling | Brother or sister | بھائی یا بہن | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.relationships.relative | Relative | رشتہ دار | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.relationships.friend | Friend | دوست | ✅ reviewed (Language Reviewer, Dec 2026) |
+| src/lib/i18n/ur.ts savedProfiles.relationships.other | Other | دیگر | ✅ reviewed (Language Reviewer, Dec 2026) |
+
+
 
 ### Reviewer answers (native review, Oct 2026)
 
