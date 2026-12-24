@@ -2731,7 +2731,7 @@ export const ar: DeepPartial<typeof en> = {
       avoid: ["التغييرات السريعة", "القرارات المتهوّرة", "التنظير المجرّد"], // TODO review (hand draft, not from mobile)
     },
   },
-  // Sprint 1 (Dec 2026): new strings, pending Language Reviewer + Islamic Scholar review.
+  // Sprint 1 (Dec 2026): reviewed by the Language Reviewer (14 keys with reviewer / Islamic Scholar wording, the rest passed unchanged).
   shareCard: {
     cardLabel: "بطاقة تأمّل",
     sendWhatsApp: "إرسال عبر واتساب",
