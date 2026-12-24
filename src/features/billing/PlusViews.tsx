@@ -184,6 +184,7 @@ export function PlusPage() {
                   </div>
                 ))}
               </div>
+              <p className="text-sm text-gray-700 dark:text-gray-200">{p.autoRenewNote}</p>
               <p className="text-xs text-gray-500 dark:text-gray-400">{p.securePayment}</p>
             </div>
           ) : (
@@ -196,7 +197,7 @@ export function PlusPage() {
           )}
         </div>
 
-        {/* Compatibility Deep PDF */}
+        {/* Name Comparison Dossier (PDF) */}
         <div className={card}>
           <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-1">{t.dossier.shortName}</h2>
           <p className="text-sm text-gray-600 dark:text-gray-300 mb-1">{t.dossier.title}</p>

@@ -32,7 +32,7 @@ export const LETTER_ELEMENTS: Record<string, ElementType> = {
   // 🌍 Earth (Turāb/تراب) - Cold & Dry - 7 letters
   'د': 'Earth', 'ح': 'Earth', 'ل': 'Earth', 'ع': 'Earth', 'ر': 'Earth', 'ص': 'Earth', 'ت': 'Earth',
   // Special forms
-  'ة': 'Earth' // Tā' marbūṭa (feminine ending) = same as ت
+  'ة': 'Fire' // Tā' marbūṭa counts as hāʾ (ه = 5, Fire), as it is pronounced when stopping (Islamic Scholar, Dec 2026)
 };
 
 // ============================================================================

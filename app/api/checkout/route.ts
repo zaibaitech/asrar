@@ -1,4 +1,4 @@
-/** POST /api/checkout — Stripe Checkout for the Compatibility Deep PDF or Asrār Plus. See src/lib/billing/checkout.ts. */
+/** POST /api/checkout — Stripe Checkout for the Name Comparison Dossier (PDF) or Asrār Plus. See src/lib/billing/checkout.ts. */
 import { handleCheckout } from '@/src/lib/billing/checkout';
 import { clientIp, createRateLimiter, fail } from '@/src/lib/billing/http';
 import { getBillingDeps } from '@/src/lib/billing/server';

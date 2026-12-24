@@ -516,7 +516,7 @@ function ResultShareActions({
 }: {
   /** Omitted for the birth-date comparison, which has no share card. */
   build?: (ctx: CardContext, opts: NameOption) => ShareCardData;
-  /** Name Comparison (Abjad) only: the Compatibility Deep PDF offer. Never on the birth-date result. */
+  /** Name Comparison (Abjad) only: the Name Comparison Dossier (PDF) offer. Never on the birth-date result. */
   dossier?: DossierInput;
   candidates: ProfileCandidate[];
 }) {

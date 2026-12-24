@@ -188,14 +188,14 @@ export const UR_META: Readonly<Record<string, UrMeta>> = {
       ur: 'کلاسیکی علمِ اختیارات کے مطابق کاروبار شروع کرنے یا معاہدہ کرنے کے لیے مناسب ایامِ ہفتہ اور ساعات۔ استخارے اور توکل کے ساتھ غور و فکر کے لیے۔',
     },
   },
-  // Sprint 2 (Dec 2026), noindex: Asrār Plus, Checkout return and dossier download. DRAFT, pending Language Reviewer.
+  // Sprint 2 (Dec 2026), noindex: Asrār Plus, Checkout return and dossier download. Reviewed by the Language Reviewer, Dec 2026.
   "/plus": {
     title: {
-      en: "Asrār Plus: support Asrār, more saved profiles and the Compatibility Deep PDF",
+      en: "Asrār Plus: support Asrār, more saved profiles and the Name Comparison Dossier (PDF)",
       ur: "اسرار پلس",
     },
     description: {
-      en: "Asrār Plus: up to 10 saved family profiles, WhatsApp reflection cards without the watermark and 50% off the Compatibility Deep PDF. Every calculator stays free.",
+      en: "Asrār Plus: up to 10 saved family profiles, WhatsApp reflection cards without the watermark and 50% off the Name Comparison Dossier (PDF). Every calculator stays free.",
       ur: "اسرار پلس: 10 تک محفوظ خاندانی پروفائلز، واٹر مارک کے بغیر واٹس ایپ کارڈ اور تفصیلی موازنہ PDF پر 50٪ رعایت۔ تمام کیلکولیٹر مفت رہتے ہیں۔",
     },
   },
@@ -221,7 +221,7 @@ export const UR_META: Readonly<Record<string, UrMeta>> = {
   },
   "/plus/dossier": {
     title: {
-      en: "Compatibility Deep PDF: download your dossier",
+      en: "Name Comparison Dossier (PDF): download your dossier",
       ur: "تفصیلی موازنہ PDF: اپنی دستاویز ڈاؤن لوڈ کریں",
     },
     description: {

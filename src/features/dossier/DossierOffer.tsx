@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * "Preview the full dossier" button + preview dialog (Compatibility Deep PDF).
+ * "Preview the full dossier" button + preview dialog (Name Comparison Dossier (PDF)).
  * Shown on the Name Comparison (Abjad) result only, never on the
  * birth-date result, and on /plus.
  *

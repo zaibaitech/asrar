@@ -1,5 +1,5 @@
 /**
- * Paid text of the Compatibility Deep PDF ("Classical Abjad Name Comparison
+ * Paid text of the Name Comparison Dossier (PDF) ("Classical Abjad Name Comparison
  * & Reflection Dossier"). SERVER ONLY: imported by app/api/pdf/content
  * alone (a test checks that no client file imports it), so the paid wording
  * is not shipped in the site's JavaScript. The route sends it to the
@@ -10,8 +10,8 @@
  * neutral virtue to reflect on (adapted from the `keyToSuccess` themes of
  * SOUL_CONNECTION_ARCHETYPES, never its marriage-context or severity text).
  *
- * EN and FR: new copy, pending Islamic Scholar review.
- * AR and UR: drafts, pending Language Reviewer and Islamic Scholar review.
+ * EN and FR: reviewed by the Islamic Scholar, Dec 2026.
+ * AR and UR: reviewed by the Language Reviewer and the Islamic Scholar, Dec 2026.
  */
 import type { ElementKey } from './compute';
 

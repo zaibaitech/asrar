@@ -1,5 +1,5 @@
 /**
- * Sprint 2: Compatibility Deep PDF (dossier), Plus routing and the Plus
+ * Sprint 2: Name Comparison Dossier (PDF), Plus routing and the Plus
  * share-card watermark.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -248,5 +248,35 @@ describe('/plus pages: four languages, all noindex', () => {
       expect(read(`app/(ar)/ar${p}/page.tsx`)).toMatch(/robots:\s*\{\s*index:\s*false/);
       expect(read(`app/(ur)/ur${p}/page.tsx`)).toMatch(new RegExp(`urduMetadata\\('${p}'\\)`));
     }
+  });
+});
+
+describe('Islamic Scholar pass (Dec 2026)', () => {
+  it('tāʾ marbūṭa counts as hāʾ (5, Fire) in the dossier, the shared table and the calculator', async () => {
+    const d = computeDossier({ person1: { name: 'Fāṭima', arabicName: 'فاطمة' }, person2: { name: 'Maryam', arabicName: 'مريم' }, system: 'Maghribi' });
+    expect(d.person1.letters.at(-1)).toMatchObject({ value: 5, element: 'fire' });
+    const { LETTER_ELEMENTS } = await import('../../components/hadad-summary/hadad-core');
+    expect(LETTER_ELEMENTS['ة']).toBe(LETTER_ELEMENTS['ه']);
+    const { analyzeText } = await import('../calculator/lib/textAnalysis');
+    expect(analyzeText('فاطمة')!.elemental.counts).toEqual({ fire: 5, water: 0, air: 0, earth: 0 });
+    for (const l of LANGS) expect((rawTranslations[l] as { dossier: { conventionNote: string } }).dossier.conventionNote, l).toMatch(/\(ة\)/);
+  });
+
+  it('shows the auto-renewal disclosure under the Plus Subscribe buttons, in all four languages', () => {
+    for (const l of LANGS) expect((rawTranslations[l] as { plus: { autoRenewNote?: string } }).plus.autoRenewNote, l).toBeTruthy();
+    expect(rawTranslations.en.plus.autoRenewNote).toMatch(/renews automatically .* until you cancel/);
+    const views = read('src/features/billing/PlusViews.tsx');
+    const buttons = views.indexOf('onClick={() => subscribe(k)}');
+    const note = views.indexOf('{p.autoRenewNote}');
+    expect(buttons).toBeGreaterThan(0);
+    expect(note).toBeGreaterThan(buttons);
+    expect(note - buttons).toBeLessThan(600);
+  });
+
+  it('names the product "Name Comparison Dossier (PDF)" in EN and FR', () => {
+    expect(rawTranslations.en.plus.featurePdf).toBe('Name Comparison Dossier (PDF)');
+    expect(rawTranslations.en.dossier.shortName).toBe('Name Comparison Dossier (PDF)');
+    expect(rawTranslations.fr.plus?.featurePdf).toBe('Dossier de comparaison des noms (PDF)');
+    expect(rawTranslations.fr.dossier?.shortName).toBe('Dossier de comparaison des noms (PDF)');
   });
 });

@@ -70,7 +70,6 @@ describe('ABJAD and LETTER_ELEMENTS', () => {
       const el = LETTER_ELEMENTS[letter];
       if (el) counts[el]++;
     }
-    // ة is an extra special form mapped to Earth, so Earth has 8, others 7
     expect(counts.Fire).toBe(7);
     expect(counts.Water).toBe(7);
     expect(counts.Air).toBe(7);
@@ -98,8 +97,9 @@ describe('elementOfLetter', () => {
     expect(elementOfLetter('')).toBe('Earth');
   });
 
-  it('treats ta marbuta as Earth, same as ت', () => {
-    expect(elementOfLetter('ة')).toBe('Earth');
+  it('treats tāʾ marbūṭa as hāʾ (ه = 5, Fire), as it is pronounced when stopping', () => {
+    expect(elementOfLetter('ة')).toBe('Fire');
+    expect(elementOfLetter('ة')).toBe(elementOfLetter('ه'));
   });
 });
 
