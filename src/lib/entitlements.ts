@@ -13,6 +13,9 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { supabase } from './supabase';
 
 export const FREE_SAVED_PROFILE_LIMIT = 1;
+
+/** Window event: entitlements may have changed (e.g. after Stripe Checkout); useEntitlements refetches. */
+export const ENTITLEMENTS_CHANGED_EVENT = 'asrar:entitlements-changed';
 export const PLUS_SAVED_PROFILE_LIMIT = 10;
 
 export interface Entitlements {

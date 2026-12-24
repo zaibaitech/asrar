@@ -47,6 +47,25 @@ export function isLocalizedPath(enPath: string): boolean {
   return LOCALIZED_SET.has(enPath);
 }
 
+/**
+ * Pages with a /fr mirror that must stay out of search: Asrār Plus pricing,
+ * the Checkout return pages and the dossier download (Sprint 2). Unlike
+ * LOCALIZED_PATHS they get no hreflang, no sitemap entry and no Arabic SEO
+ * metadata; middleware rewrites /fr/<path> to them with X-Robots-Tag: noindex.
+ * Their /ar mirrors are on AR_MIRROR_EXTRA and their /ur pages on UR_PATHS
+ * (not INDEXABLE_UR_PATHS), so every language is noindex.
+ */
+export const FR_NOINDEX_PATHS: readonly string[] = ['/plus', '/plus/success', '/plus/cancel', '/plus/dossier'];
+
+export function isFrNoindexPath(enPath: string): boolean {
+  return FR_NOINDEX_PATHS.includes(enPath);
+}
+
+/** True when the EN path has a /fr mirror (indexable localized page or a noindex one). */
+export function hasFrMirror(enPath: string): boolean {
+  return isLocalizedPath(enPath) || isFrNoindexPath(enPath);
+}
+
 /** '/fr/abjad' -> '/abjad', '/fr' -> '/'; null if the path is not under /fr. */
 export function stripFrPrefix(pathname: string): string | null {
   if (pathname === FR_PREFIX || pathname === `${FR_PREFIX}/`) return '/';
@@ -68,7 +87,7 @@ export function localizeHref(href: string, lang: RouteLang): string {
   const m = href.match(/^([^?#]*)(.*)$/);
   const path = m?.[1] || '/';
   const rest = m?.[2] ?? '';
-  return isLocalizedPath(path) ? `${frPath(path)}${rest}` : href;
+  return hasFrMirror(path) ? `${frPath(path)}${rest}` : href;
 }
 
 /** Absolute URL of a localized page in the given language. */
@@ -149,7 +168,16 @@ export function stripArPrefix(pathname: string): string | null {
 
 /** Localized EN paths served through the /ar app mirror (everything except the dedicated landing pages). */
 /** EN-only pages (no /fr mirror) that also get an /ar app mirror (noindex: personal or not yet localized). */
-export const AR_MIRROR_EXTRA: readonly string[] = ['/99-names-of-allah', '/planet-transit', '/birth-profile'];
+export const AR_MIRROR_EXTRA: readonly string[] = [
+  '/99-names-of-allah',
+  '/planet-transit',
+  '/birth-profile',
+  // Asrār Plus, Checkout return and dossier download pages (Sprint 2), see FR_NOINDEX_PATHS.
+  '/plus',
+  '/plus/success',
+  '/plus/cancel',
+  '/plus/dossier',
+];
 
 /** /ar app mirrors that are indexable: the localized pages (not AR_MIRROR_EXTRA). */
 export function isIndexableArAppPath(enPath: string): boolean {
@@ -198,6 +226,11 @@ export const UR_PATHS: Readonly<Record<string, string>> = {
   '/best-day-for/travel': '/ur/best-day-for/travel',
   '/best-day-for/moving-home': '/ur/best-day-for/moving-home',
   '/best-day-for/business': '/ur/best-day-for/business',
+  // Sprint 2, noindex (not on INDEXABLE_UR_PATHS): Asrār Plus, Checkout return and dossier download.
+  '/plus': '/ur/plus',
+  '/plus/success': '/ur/plus/success',
+  '/plus/cancel': '/ur/plus/cancel',
+  '/plus/dossier': '/ur/plus/dossier',
 };
 
 /** '/ur/abjad' -> '/abjad', '/ur' -> '/'; null if the path is not under /ur. */
@@ -272,7 +305,7 @@ export function equivalentLocalePath(pathname: string, lang: 'en' | 'fr' | 'ar' 
   const enPath = stripFrPrefix(raw) ?? stripArPrefix(raw) ?? stripUrPrefix(raw) ?? raw;
 
   if (lang === 'en') return enPath;
-  if (lang === 'fr') return isLocalizedPath(enPath) ? frPath(enPath) : null;
+  if (lang === 'fr') return hasFrMirror(enPath) ? frPath(enPath) : null;
   if (lang === 'ar') {
     if (enPath in AR_PATHS || isArAppPath(enPath)) return arAppPath(enPath);
     return null;

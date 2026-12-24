@@ -188,6 +188,47 @@ export const UR_META: Readonly<Record<string, UrMeta>> = {
       ur: 'کلاسیکی علمِ اختیارات کے مطابق کاروبار شروع کرنے یا معاہدہ کرنے کے لیے مناسب ایامِ ہفتہ اور ساعات۔ استخارے اور توکل کے ساتھ غور و فکر کے لیے۔',
     },
   },
+  // Sprint 2 (Dec 2026), noindex: Asrār Plus, Checkout return and dossier download. Reviewed by the Language Reviewer, Dec 2026.
+  "/plus": {
+    title: {
+      en: "Asrār Plus: support Asrār, more saved profiles and the Name Comparison Dossier (PDF)",
+      ur: "اسرار پلس",
+    },
+    description: {
+      en: "Asrār Plus: up to 10 saved family profiles, WhatsApp reflection cards without the watermark and 50% off the Name Comparison Dossier (PDF). Every calculator stays free.",
+      ur: "اسرار پلس: 10 تک محفوظ خاندانی پروفائلز، واٹر مارک کے بغیر واٹس ایپ کارڈ اور تفصیلی موازنہ PDF پر 50٪ رعایت۔ تمام کیلکولیٹر مفت رہتے ہیں۔",
+    },
+  },
+  "/plus/success": {
+    title: {
+      en: "Asrār Plus: thank you",
+      ur: "اسرار پلس: شکریہ",
+    },
+    description: {
+      en: "Your payment went through. Asrār Plus is being activated on your account; this page shows when it is active.",
+      ur: "آپ کی ادائیگی ہو گئی۔ آپ کے اکاؤنٹ پر اسرار پلس فعال کیا جا رہا ہے؛ فعال ہونے پر یہ صفحہ بتا دے گا۔",
+    },
+  },
+  "/plus/cancel": {
+    title: {
+      en: "Asrār Plus: checkout cancelled",
+      ur: "اسرار پلس: ادائیگی منسوخ",
+    },
+    description: {
+      en: "Checkout was cancelled and no payment was taken. You can come back to Asrār Plus at any time.",
+      ur: "ادائیگی منسوخ ہو گئی اور کوئی رقم نہیں لی گئی۔ آپ کسی بھی وقت اسرار پلس پر واپس آ سکتے ہیں۔",
+    },
+  },
+  "/plus/dossier": {
+    title: {
+      en: "Name Comparison Dossier (PDF): download your dossier",
+      ur: "تفصیلی موازنہ PDF: اپنی دستاویز ڈاؤن لوڈ کریں",
+    },
+    description: {
+      en: "Download your Classical Abjad Name Comparison and Reflection Dossier. It is made on your device; the names are not sent anywhere.",
+      ur: "ناموں کے کلاسیکی ابجدی موازنے اور غور و فکر کی اپنی دستاویز ڈاؤن لوڈ کریں۔ یہ آپ کی ڈیوائس پر بنتی ہے؛ نام کہیں نہیں بھیجے جاتے۔",
+    },
+  },
 };
 
 /**

@@ -22,12 +22,15 @@ export const ELEMENT_EMOJI: Record<ElementType, string> = {
   earth: '🌍',
 };
 
-/** Maghribi elemental classification — 7 letters per element (ʿIlm al-Ḥurūf). */
+/**
+ * Maghribi elemental classification — 7 letters per element (ʿIlm al-Ḥurūf).
+ * Tāʾ marbūṭa (ة) counts as hāʾ (ه = 5, Fire), as it is pronounced when stopping (Islamic Scholar, Dec 2026).
+ */
 const LETTER_ELEMENTS: Record<string, ElementType> = {
-  ا: 'fire', أ: 'fire', إ: 'fire', آ: 'fire', ه: 'fire', ط: 'fire', م: 'fire', ف: 'fire', ش: 'fire', ذ: 'fire',
+  ا: 'fire', أ: 'fire', إ: 'fire', آ: 'fire', ه: 'fire', ة: 'fire', ط: 'fire', م: 'fire', ف: 'fire', ش: 'fire', ذ: 'fire',
   ب: 'air', و: 'air', ؤ: 'air', ي: 'air', ى: 'air', ئ: 'air', ن: 'air', ض: 'air', ظ: 'air', غ: 'air',
   ج: 'water', ز: 'water', ك: 'water', س: 'water', ق: 'water', ث: 'water', خ: 'water',
-  د: 'earth', ح: 'earth', ل: 'earth', ع: 'earth', ر: 'earth', ص: 'earth', ت: 'earth', ة: 'earth',
+  د: 'earth', ح: 'earth', ل: 'earth', ع: 'earth', ر: 'earth', ص: 'earth', ت: 'earth',
 };
 
 function elementOfLetter(ch: string): ElementType {

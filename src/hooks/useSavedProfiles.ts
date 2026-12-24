@@ -10,7 +10,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { isSupabaseConfigured } from '../lib/supabase';
-import { FREE_ENTITLEMENTS, fetchEntitlements, type Entitlements } from '../lib/entitlements';
+import { ENTITLEMENTS_CHANGED_EVENT, FREE_ENTITLEMENTS, fetchEntitlements, type Entitlements } from '../lib/entitlements';
 import {
   createSavedProfile,
   deleteAllSavedProfiles,
@@ -33,9 +33,13 @@ export function useEntitlements(): Entitlements {
       setEnt(FREE_ENTITLEMENTS);
       return;
     }
-    fetchEntitlements(user.id).then((e) => alive && setEnt(e));
+    const load = () => fetchEntitlements(user.id).then((e) => alive && setEnt(e));
+    load();
+    // Fired after returning from Stripe Checkout (src/features/billing/client.ts), so Plus shows without a reload.
+    window.addEventListener(ENTITLEMENTS_CHANGED_EVENT, load);
     return () => {
       alive = false;
+      window.removeEventListener(ENTITLEMENTS_CHANGED_EVENT, load);
     };
   }, [user]);
   return ent;

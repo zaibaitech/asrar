@@ -7,6 +7,7 @@
 import React, { useState } from 'react';
 import { Download, Plus, Trash2 } from 'lucide-react';
 import { useLanguage } from '@/src/contexts/LanguageContext';
+import { LimitReachedMessage } from './LimitReachedMessage';
 import { useSavedProfiles } from '@/src/hooks/useSavedProfiles';
 import { SaveProfileDialog } from './SaveProfileDialog';
 
@@ -104,7 +105,7 @@ export default function SavedProfilesSection() {
 
           {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400 mb-3">{s.error}</p>}
           {saved.atLimit && saved.profiles.length > 0 && (
-            <p className="text-sm text-amber-700 dark:text-amber-300 mb-3">{s.limitReached}</p>
+            <LimitReachedMessage isPlus={saved.entitlements.isPlus} className="text-sm text-amber-700 dark:text-amber-300 mb-3" />
           )}
 
           <div className="flex flex-wrap gap-2">
