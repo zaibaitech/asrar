@@ -49,7 +49,9 @@ describe('SEO audit quick wins', () => {
   it('demotes the app-shell brand title off <h1>', () => {
     const src = read('asrar-everyday-app.tsx');
     expect(src).not.toMatch(/<h1[^>]*>Asrār<\/h1>/);
-    expect(src).toMatch(/<p className="text-base font-bold text-slate-900 dark:text-slate-100 truncate">Asrār<\/p>/);
+    // Mobile brand: a <p> that never truncates (mobile UI polish, Dec 2026).
+    expect(src).toMatch(/<p className="text-base font-bold[^"]*whitespace-nowrap[^"]*">Asrār<\/p>/);
+    expect(src).not.toMatch(/<p className="[^"]*truncate[^"]*">Asrār<\/p>/);
     expect(src).toMatch(/<p className="text-2xl font-bold text-slate-900 dark:text-slate-100">Asrār<\/p>/);
   });
 });

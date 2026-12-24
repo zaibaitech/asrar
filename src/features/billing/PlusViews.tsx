@@ -49,16 +49,16 @@ function Shell({ title, children }: { title: string; children: React.ReactNode }
   const { t } = useLanguage();
   const { lang, dir } = useUiLang();
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 py-8 px-4" dir={dir}>
+    <div className="min-h-screen bg-gradient-to-b from-indigo-50/50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900 py-6 sm:py-10 px-4" dir={dir}>
       <div className="max-w-3xl mx-auto">
-        <div className="mb-6 flex items-center justify-between gap-3">
+        <div className="mb-6 sm:mb-8 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <AsrarLogo size={40} variant="icon" element="aether" mono={true} />
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">{title}</h1>
+            <AsrarLogo size={40} variant="icon" element="aether" />
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{title}</h1>
           </div>
           <Link
             href={lang === 'en' ? '/' : `/${lang}`}
-            className="flex items-center gap-2 px-4 py-2 min-h-[44px] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700"
+            className="flex shrink-0 items-center gap-2 px-3 sm:px-4 py-2 min-h-[44px] min-w-[44px] justify-center rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"
           >
             <Home className="w-5 h-5" aria-hidden="true" />
             <span className="hidden sm:inline">{t.plus.home}</span>
@@ -70,9 +70,9 @@ function Shell({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-const card = 'bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-5 sm:p-6';
+const card = 'rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 sm:p-6';
 const primaryBtn =
-  'inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 disabled:opacity-60 text-white font-semibold shadow-lg transition-colors text-sm sm:text-base';
+  'inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 disabled:opacity-60 text-white font-semibold shadow-sm shadow-indigo-500/20 transition active:scale-[0.99] text-sm sm:text-base';
 const secondaryBtn =
   'inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-100 hover:bg-gray-50 dark:hover:bg-gray-700 font-semibold text-sm sm:text-base';
 
@@ -127,28 +127,30 @@ export function PlusPage() {
         <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{p.intro}</p>
 
         {/* Free vs Plus */}
-        <div className={card}>
-          <table className="w-full text-sm sm:text-base">
+        <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+          <table className="w-full text-sm">
             <thead>
-              <tr className="text-start">
-                <th className="py-2 pe-2 text-start font-semibold text-gray-500 dark:text-gray-400" />
-                <th className="py-2 px-2 text-start font-bold text-gray-900 dark:text-white">{p.free}</th>
-                <th className="py-2 ps-2 text-start font-bold text-purple-700 dark:text-purple-300">
-                  <span className="inline-flex items-center gap-1">
-                    <Crown className="w-4 h-4" aria-hidden="true" />
+              <tr className="border-b border-slate-100 dark:border-slate-800">
+                <th className="py-3.5 px-3 sm:px-5 text-start font-semibold text-slate-500 dark:text-slate-400" />
+                <th className="py-3.5 px-3 sm:px-5 text-start font-bold text-slate-900 dark:text-white">{p.free}</th>
+                <th className="py-3.5 px-3 sm:px-5 text-start font-bold text-purple-700 dark:text-purple-300 bg-purple-50/45 dark:bg-purple-950/20">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Crown className="w-4 h-4 shrink-0" aria-hidden="true" />
                     {p.plus}
                   </span>
                 </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {rows.map(([f, a, b]) => (
-                <tr key={f} className="border-t border-gray-100 dark:border-gray-700 align-top">
-                  <th scope="row" className="py-3 pe-2 text-start font-semibold text-gray-900 dark:text-white">{f}</th>
-                  <td className="py-3 px-2 text-gray-600 dark:text-gray-300">{a}</td>
-                  <td className="py-3 ps-2 text-gray-900 dark:text-white">
-                    <span className="inline-flex items-start gap-1">
-                      <Check className="w-4 h-4 mt-1 text-emerald-600 shrink-0" aria-hidden="true" />
+                <tr key={f} className="align-top">
+                  <th scope="row" className="py-3.5 px-3 sm:px-5 text-start font-semibold text-slate-900 dark:text-white">{f}</th>
+                  <td className="py-3.5 px-3 sm:px-5 text-slate-600 dark:text-slate-300">{a}</td>
+                  <td className="py-3.5 px-3 sm:px-5 text-slate-900 dark:text-white bg-purple-50/45 dark:bg-purple-950/20">
+                    <span className="inline-flex items-start gap-2">
+                      <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-purple-100/80 dark:bg-purple-900/40 shrink-0">
+                        <Check className="w-3.5 h-3.5 text-indigo-600 dark:text-purple-400" aria-hidden="true" />
+                      </span>
                       {b}
                     </span>
                   </td>
@@ -158,8 +160,8 @@ export function PlusPage() {
           </table>
         </div>
 
-        {/* Subscribe / manage */}
-        <div className={card}>
+        {/* Subscribe / manage: the plan cards stand on their own, the other states sit in a card */}
+        <div className={!isPlus && !loading && prices && isSupabaseConfigured() ? 'space-y-3' : card}>
           {isPlus ? (
             <div className="space-y-3">
               <p className="font-semibold text-emerald-700 dark:text-emerald-300">{p.youArePlus}</p>
@@ -169,12 +171,12 @@ export function PlusPage() {
             </div>
           ) : loading ? null : prices && isSupabaseConfigured() ? (
             <div className="space-y-3">
-              <div className="grid sm:grid-cols-2 gap-3">
+              <div className="grid sm:grid-cols-2 gap-4">
                 {(['plus_monthly', 'plus_annual'] as const).map((k) => (
-                  <div key={k} className="rounded-xl border border-purple-200 dark:border-purple-800 p-4 flex flex-col gap-3">
-                    <div>
+                  <div key={k} className="rounded-2xl border border-purple-200/80 dark:border-purple-800/60 bg-white dark:bg-slate-900 p-5 shadow-sm flex flex-col gap-4">
+                    <div className="space-y-1.5">
                       <div className="text-sm font-semibold text-purple-700 dark:text-purple-300">{k === 'plus_monthly' ? p.monthly : p.annual}</div>
-                      <div className="text-xl font-bold text-gray-900 dark:text-white">
+                      <div className="text-2xl font-bold tracking-tight tabular-nums text-slate-900 dark:text-white">
                         {(k === 'plus_monthly' ? p.perMonth : p.perYear).replace('{price}', formatPrice(prices[k], lang))}
                       </div>
                     </div>
@@ -184,8 +186,8 @@ export function PlusPage() {
                   </div>
                 ))}
               </div>
-              <p className="text-sm text-gray-700 dark:text-gray-200">{p.autoRenewNote}</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400">{p.securePayment}</p>
+              <p className="px-1 pt-1 text-sm leading-relaxed text-slate-700 dark:text-slate-200">{p.autoRenewNote}</p>
+              <p className="px-1 text-xs text-slate-500 dark:text-slate-400">{p.securePayment}</p>
             </div>
           ) : (
             <p className="text-sm text-gray-600 dark:text-gray-300">{p.unavailable}</p>
@@ -199,12 +201,12 @@ export function PlusPage() {
 
         {/* Name Comparison Dossier (PDF) */}
         <div className={card}>
-          <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-1">{t.dossier.shortName}</h2>
-          <p className="text-sm text-gray-600 dark:text-gray-300 mb-1">{t.dossier.title}</p>
-          <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">{p.pdfSectionBody}</p>
+          <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white mb-1">{t.dossier.shortName}</h2>
+          <p className="text-sm font-medium text-slate-700 dark:text-slate-200 mb-1">{t.dossier.title}</p>
+          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300 mb-4">{p.pdfSectionBody}</p>
           <DossierOffer className="!bg-indigo-50 dark:!bg-white/10" />
           {prices && (
-            <p className="mt-3 text-sm text-gray-700 dark:text-gray-200">
+            <p className="mt-3 text-sm tabular-nums text-slate-700 dark:text-slate-200">
               {formatPrice(isPlus ? prices.pdf_compat_plus : prices.pdf_compat, lang)} · {isPlus ? t.dossier.plusPriceNote : t.dossier.plusDiscountHint}
             </p>
           )}
@@ -213,7 +215,7 @@ export function PlusPage() {
               <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-2">{p.yourDossiers}</h3>
               <ul className="space-y-2">
                 {orders.map((o) => (
-                  <li key={o.id} className="flex items-center justify-between gap-3 p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                  <li key={o.id} className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200/60 dark:border-slate-700/60 bg-slate-50 dark:bg-slate-800/60">
                     <span className="text-sm text-gray-700 dark:text-gray-200">{dateFmt.format(new Date(o.created_at))}</span>
                     {o.status === 'paid' ? (
                       <Link href={`${plusHref(lang, '/dossier')}?order=${o.id}`} className={secondaryBtn}>

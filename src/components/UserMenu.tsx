@@ -21,10 +21,11 @@ export function UserMenu() {
     return (
       <Link
         href="/auth"
-        className="flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-lg transition-all text-xs sm:text-sm font-medium shadow-lg shadow-indigo-500/30"
+        aria-label="Sign In"
+        className="inline-flex items-center justify-center gap-2 h-9 w-9 md:w-auto md:px-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-lg transition-all text-sm font-medium shadow-sm shadow-indigo-500/30 touch-manipulation"
       >
-        <User className="w-4 h-4 sm:w-5 sm:h-5" />
-        <span className="hidden xs:inline">Sign In</span>
+        <User className="w-4 h-4 md:w-5 md:h-5" aria-hidden="true" />
+        <span className="hidden md:inline">Sign In</span>
       </Link>
     );
   }
@@ -38,10 +39,11 @@ export function UserMenu() {
     return (
       <Link
         href="/auth"
-        className="flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-lg transition-all text-xs sm:text-sm font-medium shadow-lg shadow-indigo-500/30"
+        aria-label="Sign In"
+        className="inline-flex items-center justify-center gap-2 h-9 w-9 md:w-auto md:px-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-lg transition-all text-sm font-medium shadow-sm shadow-indigo-500/30 touch-manipulation"
       >
-        <User className="w-4 h-4 sm:w-5 sm:h-5" />
-        <span className="hidden xs:inline">Sign In</span>
+        <User className="w-4 h-4 md:w-5 md:h-5" aria-hidden="true" />
+        <span className="hidden md:inline">Sign In</span>
       </Link>
     );
   }
@@ -50,10 +52,12 @@ export function UserMenu() {
     <div className="relative">
       <button
         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-        className="flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-2 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-lg transition-colors min-h-[40px] touch-manipulation"
+        aria-haspopup="menu"
+        aria-expanded={isDropdownOpen}
+        className="inline-flex items-center justify-center gap-2 h-9 w-9 md:w-auto md:px-3 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-lg transition-colors touch-manipulation"
       >
-        <UserCircle className="w-5 h-5 text-slate-700 dark:text-slate-300" />
-        <span className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 hidden sm:inline truncate max-w-[80px] md:max-w-[120px]">
+        <UserCircle className="w-5 h-5 text-slate-700 dark:text-slate-300" aria-hidden="true" />
+        <span className="text-sm text-slate-700 dark:text-slate-300 hidden md:inline truncate max-w-[120px]">
           {user.email?.split('@')[0]}
         </span>
       </button>
