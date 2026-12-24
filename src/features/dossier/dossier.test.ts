@@ -262,6 +262,21 @@ describe('Islamic Scholar pass (Dec 2026)', () => {
     for (const l of LANGS) expect((rawTranslations[l] as { dossier: { conventionNote: string } }).dossier.conventionNote, l).toMatch(/\(ة\)/);
   });
 
+  it('every letter-element table in the codebase maps ة to Fire (one rule on every screen)', () => {
+    const entry = /['"]?ة['"]?\s*:\s*['"](fire|air|water|earth)['"]/gi;
+    const found = [...files(path.join(root, 'src')), ...files(path.join(root, 'app'))].flatMap((f) =>
+      [...readFileSync(f, 'utf8').matchAll(entry)].map((m) => [path.relative(root, f), m[1].toLowerCase()] as const),
+    );
+    expect(found.map(([f]) => f).sort()).toEqual([
+      'src/components/hadad-summary/hadad-core.ts',
+      'src/features/calculator/lib/textAnalysis.ts',
+      'src/features/ilm-huruf/IlmHurufPanel.tsx',
+      'src/features/ilm-huruf/core.ts',
+      'src/utils/relationshipCompatibility.ts',
+    ]);
+    expect(found.filter(([, el]) => el !== 'fire')).toEqual([]);
+  });
+
   it('shows the auto-renewal disclosure under the Plus Subscribe buttons, in all four languages', () => {
     for (const l of LANGS) expect((rawTranslations[l] as { plus: { autoRenewNote?: string } }).plus.autoRenewNote, l).toBeTruthy();
     expect(rawTranslations.en.plus.autoRenewNote).toMatch(/renews automatically .* until you cancel/);
