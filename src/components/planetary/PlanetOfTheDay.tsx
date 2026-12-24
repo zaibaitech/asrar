@@ -16,6 +16,8 @@ import { translations } from '@/src/lib/translations';
 
 interface PlanetOfTheDayProps {
   language?: 'en' | 'fr';
+  /** Called with the day ruler shown on the card (e.g. for the reflection-card button). */
+  onInfo?: (info: DayRulerInfo) => void;
 }
 
 // ──────────────────────────────────────────────────────────────
@@ -82,17 +84,20 @@ function DataSourceBadge({ source }: { source: 'ephemeris' | 'fallback' }) {
   );
 }
 
-export function PlanetOfTheDay({ language = 'en' }: PlanetOfTheDayProps) {
+export function PlanetOfTheDay({ language = 'en', onInfo }: PlanetOfTheDayProps) {
   const [dayInfo, setDayInfo] = React.useState<DayRulerInfo | null>(null);
   const [livePosition, setLivePosition] = React.useState<PlanetEphemerisData | null>(null);
   const [dataSource, setDataSource] = React.useState<'ephemeris' | 'fallback'>('fallback');
   const [hasError, setHasError] = React.useState(false);
+  const onInfoRef = React.useRef(onInfo);
+  onInfoRef.current = onInfo;
 
   React.useEffect(() => {
     const updateDayInfo = async () => {
       try {
         const info = getDayRulerInfo(new Date());
         setDayInfo(info);
+        onInfoRef.current?.(info);
         
         // Fetch live planetary position
         try {

@@ -128,6 +128,10 @@ function arabicDate(key: string): string | undefined {
 }
 
 const catalogPromises: Partial<Record<DomLang, Promise<Catalog>>> = {};
+/** Same catalog the translator uses (cached), for code that needs a translated string outside the DOM (share cards). */
+export function loadUiCatalog(lang: 'ar' | 'ur'): Promise<Catalog> {
+  return loadCatalog(lang);
+}
 function loadCatalog(lang: DomLang): Promise<Catalog> {
   if (!catalogPromises[lang]) {
     catalogPromises[lang] = fetch(`/i18n/${lang}-ui.json`, { cache: 'force-cache' })

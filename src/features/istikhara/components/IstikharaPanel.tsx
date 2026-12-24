@@ -38,6 +38,9 @@ import { IstikharaEducation } from "./IstikharaEducation";
 import { nativeOrCopy, trackEvent } from '@/src/lib/analytics';
 import { useTrackCalculation } from '@/src/lib/useAnalytics';
 import { nativeOrCopySource, withShareUtm } from '@/src/lib/shareUrl';
+import { ShareCardActions } from '@/src/features/shareCard/ShareCardActions';
+import { mapBurjCard } from '@/src/features/shareCard/mappers';
+import { SaveProfileButton } from '@/src/components/savedProfiles/SaveProfileButton';
 
 interface SavedCalculation {
   id: string;
@@ -330,7 +333,7 @@ export function IstikharaPanel() {
           {/* Quick Tips Button */}
           <button
             onClick={() => setShowQuickTips(true)}
-            className="group flex items-center gap-2 px-3 py-2 md:px-4 md:py-3 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 text-sm md:text-base"
+            className="tap-target group flex items-center gap-2 px-3 py-2 md:px-4 md:py-3 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 text-sm md:text-base"
             title={language === 'en' ? 'Quick Tips' : 'Conseils Rapides'}
           >
             <Zap className="w-4 h-4 md:w-5 md:h-5" />
@@ -343,7 +346,7 @@ export function IstikharaPanel() {
           {savedCalculations.length > 0 && (
             <button
               onClick={() => setShowHistory(true)}
-              className="group flex items-center gap-2 px-3 py-2 md:px-4 md:py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 relative text-sm md:text-base"
+              className="tap-target group flex items-center gap-2 px-3 py-2 md:px-4 md:py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 relative text-sm md:text-base"
               title={language === 'en' ? 'View History' : 'Voir l\'Historique'}
             >
               <History className="w-4 h-4 md:w-5 md:h-5" />
@@ -359,7 +362,7 @@ export function IstikharaPanel() {
           {/* Learning Center Button */}
           <button
             onClick={() => setShowEducation(true)}
-            className="group flex items-center gap-2 px-3 py-2 md:px-4 md:py-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 text-sm md:text-base"
+            className="tap-target group flex items-center gap-2 px-3 py-2 md:px-4 md:py-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 text-sm md:text-base"
             title={language === 'en' ? 'Learning Center' : 'Centre d\'Apprentissage'}
           >
             <BookOpen className="w-4 h-4 md:w-5 md:h-5" />
@@ -611,10 +614,29 @@ export function IstikharaPanel() {
         {!showResults ? (
           <IstikharaForm onCalculate={handleCalculate} />
         ) : calculationResult ? (
-          <IstikharaResults 
-            result={calculationResult} 
-            onReset={handleReset}
-          />
+          <>
+            <IstikharaResults 
+              result={calculationResult} 
+              onReset={handleReset}
+            />
+            {/* Reflection card (image for WhatsApp) + save to account. The card never shows the mother's name. */}
+            <div className="mt-4 flex flex-col sm:flex-row flex-wrap gap-2 sm:justify-center">
+              <ShareCardActions
+                tool="burj"
+                allowFirstName={calculationResult.calculationMethod !== 'birth-date'}
+                build={(ctx, opts) => mapBurjCard(calculationResult, ctx, opts)}
+              />
+              <SaveProfileButton
+                tool="burj"
+                candidates={[{
+                  key: 'self',
+                  person_name: calculationResult.calculationMethod === 'birth-date' ? null : calculationResult.personName,
+                  mother_name: calculationResult.calculationMethod === 'birth-date' ? null : calculationResult.motherName,
+                  date_of_birth: calculationResult.dateFormat === 'full' && /^\d{4}-\d{2}-\d{2}$/.test(calculationResult.birthDate ?? '') ? calculationResult.birthDate : null,
+                }]}
+              />
+            </div>
+          </>
         ) : null}
       </div>
 
@@ -656,7 +678,7 @@ export function IstikharaPanel() {
               {/* WhatsApp */}
               <button
                 onClick={handleInviteWhatsApp}
-                className="flex items-center gap-1.5 px-3 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg text-xs sm:text-sm font-medium transition-colors"
+                className="tap-target flex items-center gap-1.5 px-3 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg text-xs sm:text-sm font-medium transition-colors"
                 title="WhatsApp"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
@@ -667,7 +689,7 @@ export function IstikharaPanel() {
               {/* Telegram */}
               <button
                 onClick={handleInviteTelegram}
-                className="flex items-center gap-1.5 px-3 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-xs sm:text-sm font-medium transition-colors"
+                className="tap-target flex items-center gap-1.5 px-3 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-xs sm:text-sm font-medium transition-colors"
                 title="Telegram"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
@@ -678,7 +700,7 @@ export function IstikharaPanel() {
               {/* General Share */}
               <button
                 onClick={handleInvite}
-                className="flex items-center gap-1.5 px-3 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs sm:text-sm font-medium transition-colors"
+                className="tap-target flex items-center gap-1.5 px-3 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs sm:text-sm font-medium transition-colors"
                 title={language === 'fr' ? 'Partager' : 'Share'}
               >
                 <Share2 className="w-4 h-4" />

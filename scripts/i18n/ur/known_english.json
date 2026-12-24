@@ -20,6 +20,13 @@
   "app/og/quran/[surahNumber]/[ayahNumber].png/route.tsx": [
    "Share Ayah"
   ],
+  "src/components/AuthModal.tsx": [
+   "Authentication Not Configured",
+   "Authentication is optional. You can use this app without an account.",
+   "Email",
+   "Supabase authentication is not configured for this application.",
+   "To enable authentication, please set up Supabase and add your credentials to the environment variables."
+  ],
   "src/features/istikhara/components/DhikrCounter.tsx": [
    "Associated Angel",
    "Associated Jinn King"
