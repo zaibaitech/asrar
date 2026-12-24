@@ -145,7 +145,6 @@ export function mapCompatibilityCard(result: SoulCardInput | AstroCardInput, ctx
   return {
     ...common,
     headline: `${sign(i1)} · ${sign(i2)}`,
-    subline: ctx.strings.sunSigns,
     symbol: `${i1 >= 0 ? ZODIAC_GLYPHS[i1] : ''}${i2 >= 0 ? ZODIAC_GLYPHS[i2] : ''}` || '✨',
     firstName,
   };

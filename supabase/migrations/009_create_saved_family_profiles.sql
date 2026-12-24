@@ -135,6 +135,8 @@ USING (auth.uid() = user_id);
 
 REVOKE ALL ON public.saved_family_profiles FROM anon;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.saved_family_profiles TO authenticated;
+-- Supabase's default privileges also give authenticated TRUNCATE, which ignores RLS.
+REVOKE TRUNCATE ON public.saved_family_profiles FROM authenticated;
 
 DROP TRIGGER IF EXISTS set_updated_at ON public.saved_family_profiles;
 CREATE TRIGGER set_updated_at

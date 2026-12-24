@@ -198,6 +198,25 @@ describe('share card direction and content', () => {
   });
 });
 
+describe('scholar review (Dec 2026)', () => {
+  it('no sun-sign label on any compatibility card, and no sunSigns string in any locale', () => {
+    for (const lang of LANGS) {
+      expect((strings(lang) as Record<string, unknown>).sunSigns).toBeUndefined();
+      const c = mapCompatibilityCard(astro as never, ctxFor(lang));
+      expect(c.subline).toBeUndefined();
+      for (const bad of ['Sun signs', 'Signes solaires', 'برجا الشمس', 'شمسی برج']) expect(cardText(c)).not.toContain(bad);
+    }
+  });
+
+  it('Abjad-based wording for the compatibility number and the tool names', () => {
+    expect(mapCompatibilityCard({ ...soul, soulNumber: 99 } as never, ctxFor('en')).headline).toBe('Abjad comparison number 99');
+    expect(strings('en').tools.compatibility).toBe('Name Comparison');
+    expect(strings('ar').tools.compatibility).toBe('مقارنة الأسماء');
+    expect(strings('ur').tools.planetOfTheDay).toBe('آج کا سیارہ (روایتی)');
+    expect(strings('fr').tools.planetOfTheDay).toBe('Planète du jour (Patrimoine)');
+  });
+});
+
 describe('wrapLines', () => {
   const measure = (s: string) => s.length * 10;
   it('wraps on words and ellipsizes overflow', () => {

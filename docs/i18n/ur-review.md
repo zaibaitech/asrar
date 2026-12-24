@@ -34,7 +34,7 @@ Sources (edit there, then regenerate this file with `python3 scripts/i18n/ur/bui
 14. Glossary audit (Phase 2): “conflict” is «جھگڑا» (label “Conflict”, “Unnecessary conflict”) but «تنازع» in compounds (“low-conflict”, “conflict resolution”). Intentional register split (quarrel vs state), or unify?
 15. Glossary audit (Phase 2): “auspicious” is «موافق» in some strings but «مناسب» / «موزوں» in the Ikhtiyārāt and Sadaqah page copy (“Choose an auspicious date…”). «موافق» is the glossary term for favourable; should “auspicious” always follow it?
 
-### New strings for the Language Reviewer (62 pending)
+### New strings for the Language Reviewer (61 pending)
 
 Added after the native review; please check these.
 
@@ -54,14 +54,13 @@ Added after the native review; please check these.
 | src/lib/i18n/ur.ts shareCard.close | Close | بند کریں | Sprint 1 (Dec 2026), AI draft: pending review |
 | src/lib/i18n/ur.ts shareCard.disclaimer | For reflection, not prediction. | غور و فکر کے لیے، پیش گوئی نہیں۔ | Sprint 1 (Dec 2026), AI draft: pending review |
 | src/lib/i18n/ur.ts shareCard.scanToTry | Scan to try it | آزمانے کے لیے اسکین کریں | Sprint 1 (Dec 2026), AI draft: pending review |
-| src/lib/i18n/ur.ts shareCard.whatsappText | A reflection from Asrār. Try it here: | اسرار سے ایک غور و فکر۔ یہاں آزمائیں: | Sprint 1 (Dec 2026), AI draft: pending review |
+| src/lib/i18n/ur.ts shareCard.whatsappText | A reflection from Asrār. Try it here: | اسرار کی جانب سے غور و فکر۔ یہاں آزمائیں: | Sprint 1: wording from Language Reviewer / Islamic Scholar fixes (Dec 2026) |
 | src/lib/i18n/ur.ts shareCard.elementLabel | Element | عنصر | Sprint 1 (Dec 2026), AI draft: pending review |
-| src/lib/i18n/ur.ts shareCard.soulNumber | Soul connection number {n} | روحانی ربط کا عدد {n} | Sprint 1 (Dec 2026), AI draft: pending review |
-| src/lib/i18n/ur.ts shareCard.sunSigns | Sun signs | شمسی برج | Sprint 1 (Dec 2026), AI draft: pending review |
+| src/lib/i18n/ur.ts shareCard.soulNumber | Abjad comparison number {n} | ابجدی موازنے کا عدد {n} | Sprint 1: wording from Language Reviewer / Islamic Scholar fixes (Dec 2026) |
 | src/lib/i18n/ur.ts shareCard.mansionOf28 | Mansion {n} of 28 | 28 میں سے منزل {n} | Sprint 1 (Dec 2026), AI draft: pending review |
 | src/lib/i18n/ur.ts shareCard.tools.burj | Burj of the Name | نام کا برج | Sprint 1 (Dec 2026), AI draft: pending review |
-| src/lib/i18n/ur.ts shareCard.tools.compatibility | Compatibility | مطابقت | Sprint 1 (Dec 2026), AI draft: pending review |
-| src/lib/i18n/ur.ts shareCard.tools.planetOfTheDay | Planet of the Day | آج کا سیارہ | Sprint 1 (Dec 2026), AI draft: pending review |
+| src/lib/i18n/ur.ts shareCard.tools.compatibility | Name Comparison | ناموں کا ابجدی موازنہ | Sprint 1: wording from Language Reviewer / Islamic Scholar fixes (Dec 2026) |
+| src/lib/i18n/ur.ts shareCard.tools.planetOfTheDay | Planet of the Day (Heritage) | آج کا سیارہ (روایتی) | Sprint 1: wording from Language Reviewer / Islamic Scholar fixes (Dec 2026) |
 | src/lib/i18n/ur.ts shareCard.tools.manazil | Lunar Mansion of Today | آج کی قمری منزل | Sprint 1 (Dec 2026), AI draft: pending review |
 | src/lib/i18n/ur.ts savedProfiles.sectionTitle | Saved profiles | محفوظ پروفائلز | Sprint 1 (Dec 2026), AI draft: pending review |
 | src/lib/i18n/ur.ts savedProfiles.sectionIntro | Save yourself and family members so you do not have to retype names. Every calculation still works without an account. | اپنی اور اہلِ خانہ کی معلومات محفوظ کریں تاکہ نام دوبارہ نہ لکھنے پڑیں۔ ہر حساب اکاؤنٹ کے بغیر بھی چلتا ہے۔ | Sprint 1 (Dec 2026), AI draft: pending review |
@@ -72,16 +71,16 @@ Added after the native review; please check these.
 | src/lib/i18n/ur.ts savedProfiles.person2 | Second person | دوسرا فرد | Sprint 1 (Dec 2026), AI draft: pending review |
 | src/lib/i18n/ur.ts savedProfiles.label | Label | عنوان | Sprint 1 (Dec 2026), AI draft: pending review |
 | src/lib/i18n/ur.ts savedProfiles.labelPlaceholder | e.g. Mother, Spouse | مثلاً والدہ، شریکِ حیات | Sprint 1 (Dec 2026), AI draft: pending review |
-| src/lib/i18n/ur.ts savedProfiles.relationship | Relationship | رشتہ | Sprint 1 (Dec 2026), AI draft: pending review |
+| src/lib/i18n/ur.ts savedProfiles.relationship | Relationship | تعلق | Sprint 1: wording from Language Reviewer / Islamic Scholar fixes (Dec 2026) |
 | src/lib/i18n/ur.ts savedProfiles.personName | Name | نام | Sprint 1 (Dec 2026), AI draft: pending review |
 | src/lib/i18n/ur.ts savedProfiles.motherName | Mother's name | والدہ کا نام | Sprint 1 (Dec 2026), AI draft: pending review |
 | src/lib/i18n/ur.ts savedProfiles.dateOfBirth | Date of birth | تاریخِ پیدائش | Sprint 1 (Dec 2026), AI draft: pending review |
 | src/lib/i18n/ur.ts savedProfiles.whatIsStored | What is stored: only the label, name, mother's name and birth date shown here, linked to your account. Nothing else from the calculation is saved. | کیا محفوظ ہوگا: صرف یہاں دکھایا گیا عنوان، نام، والدہ کا نام اور تاریخِ پیدائش، آپ کے اکاؤنٹ سے منسلک۔ حساب کی کوئی اور چیز محفوظ نہیں ہوتی۔ | Sprint 1 (Dec 2026), AI draft: pending review |
-| src/lib/i18n/ur.ts savedProfiles.consent | I agree to store this information in my Asrār account. I can delete it at any time. | میں اس معلومات کو اپنے اسرار اکاؤنٹ میں محفوظ کرنے پر رضامند ہوں۔ میں اسے کسی بھی وقت حذف کر سکتا/سکتی ہوں۔ | Sprint 1 (Dec 2026), AI draft: pending review |
+| src/lib/i18n/ur.ts savedProfiles.consent | I confirm I have permission to save this person's details in my Asrār account, and I can delete them at any time. | میں تصدیق کرتا/کرتی ہوں کہ مجھے اس فرد کی معلومات اپنے اسرار اکاؤنٹ میں محفوظ کرنے کی اجازت ہے، اور میں انہیں کسی بھی وقت حذف کر سکتا/سکتی ہوں۔ | Sprint 1: wording from Language Reviewer / Islamic Scholar fixes (Dec 2026) |
 | src/lib/i18n/ur.ts savedProfiles.save | Save | محفوظ کریں | Sprint 1 (Dec 2026), AI draft: pending review |
 | src/lib/i18n/ur.ts savedProfiles.saving | Saving… | محفوظ ہو رہا ہے… | Sprint 1 (Dec 2026), AI draft: pending review |
 | src/lib/i18n/ur.ts savedProfiles.saved | Saved to your account. | آپ کے اکاؤنٹ میں محفوظ ہو گیا۔ | Sprint 1 (Dec 2026), AI draft: pending review |
-| src/lib/i18n/ur.ts savedProfiles.limitReached | You have reached the free limit of 1 saved profile. Asrār Plus, coming soon, will allow up to 10. | آپ مفت حد یعنی ایک محفوظ پروفائل تک پہنچ گئے ہیں۔ «اسرار پلس» جلد آ رہا ہے، جس میں 10 تک پروفائل محفوظ ہو سکیں گے۔ | Sprint 1 (Dec 2026), AI draft: pending review |
+| src/lib/i18n/ur.ts savedProfiles.limitReached | You have reached the free limit of 1 saved profile. Asrār Plus, coming soon, will allow up to 10. | آپ مفت حد یعنی ایک محفوظ پروفائل تک پہنچ گئے ہیں۔ اسرار پلس جلد آ رہا ہے، جس میں 10 پروفائلز تک محفوظ کیے جا سکیں گے۔ | Sprint 1: wording from Language Reviewer / Islamic Scholar fixes (Dec 2026) |
 | src/lib/i18n/ur.ts savedProfiles.signInToSave | Sign in to save profiles. Your calculation stays on this device. | پروفائلز محفوظ کرنے کے لیے سائن ان کریں۔ آپ کا حساب اسی ڈیوائس پر رہتا ہے۔ | Sprint 1 (Dec 2026), AI draft: pending review |
 | src/lib/i18n/ur.ts savedProfiles.notConfigured | Saving profiles is not available right now. | پروفائلز محفوظ کرنا ابھی دستیاب نہیں۔ | Sprint 1 (Dec 2026), AI draft: pending review |
 | src/lib/i18n/ur.ts savedProfiles.empty | No saved profiles yet. | ابھی کوئی محفوظ پروفائل نہیں۔ | Sprint 1 (Dec 2026), AI draft: pending review |
@@ -89,7 +88,7 @@ Added after the native review; please check these.
 | src/lib/i18n/ur.ts savedProfiles.deleteConfirm | Delete this saved profile? | یہ محفوظ پروفائل حذف کریں؟ | Sprint 1 (Dec 2026), AI draft: pending review |
 | src/lib/i18n/ur.ts savedProfiles.deleteAll | Delete all | سب حذف کریں | Sprint 1 (Dec 2026), AI draft: pending review |
 | src/lib/i18n/ur.ts savedProfiles.deleteAllConfirm | Delete all saved profiles? This cannot be undone. | تمام محفوظ پروفائلز حذف کریں؟ یہ عمل واپس نہیں ہو سکتا۔ | Sprint 1 (Dec 2026), AI draft: pending review |
-| src/lib/i18n/ur.ts savedProfiles.exportJson | Export (JSON) | ایکسپورٹ (JSON) | Sprint 1 (Dec 2026), AI draft: pending review |
+| src/lib/i18n/ur.ts savedProfiles.exportJson | Export (JSON) | JSON میں ایکسپورٹ کریں | Sprint 1: wording from Language Reviewer / Islamic Scholar fixes (Dec 2026) |
 | src/lib/i18n/ur.ts savedProfiles.usage | {used} of {limit} used | {limit} میں سے {used} استعمال شدہ | Sprint 1 (Dec 2026), AI draft: pending review |
 | src/lib/i18n/ur.ts savedProfiles.error | Something went wrong. Please try again. | کچھ غلط ہو گیا۔ براہِ کرم دوبارہ کوشش کریں۔ | Sprint 1 (Dec 2026), AI draft: pending review |
 | src/lib/i18n/ur.ts savedProfiles.cancel | Cancel | منسوخ کریں | Sprint 1 (Dec 2026), AI draft: pending review |

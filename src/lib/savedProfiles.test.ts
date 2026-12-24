@@ -90,6 +90,7 @@ describe('migration 009 (static checks; behaviour was tested on Postgres 16, see
   it('users cannot write their own Plus flag', () => {
     expect(migration).not.toMatch(/ON public\.user_entitlements\s+FOR (INSERT|UPDATE|DELETE|ALL)/);
     expect(migration).toMatch(/REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public\.user_entitlements FROM authenticated/);
+    expect(migration).toMatch(/REVOKE TRUNCATE ON public\.saved_family_profiles FROM authenticated/);
     expect(migration).not.toMatch(/profiles\s+ADD COLUMN.*is_plus/i);
     expect(migration).toMatch(/REVOKE ALL ON FUNCTION public\.is_plus\(uuid\) FROM PUBLIC, anon, authenticated/);
   });
