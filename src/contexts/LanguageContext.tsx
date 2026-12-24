@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { translations, Language, TranslationKeys, isRtl } from '../lib/translations';
 import ArabicDomTranslator from '../components/i18n/ArabicDomTranslator';
-import { arAppPath, frPath, isArAppPath, isLocalizedPath, isUrPath, stripArPrefix, stripFrPrefix } from '../lib/i18nRoutes';
+import { arAppPath, frPath, hasFrMirror, isArAppPath, isUrPath, stripArPrefix, stripFrPrefix } from '../lib/i18nRoutes';
 
 /** Languages with full inline/legacy copy (components that branch on en/fr). */
 export type ContentLanguage = 'en' | 'fr';
@@ -55,7 +55,7 @@ function detectBrowserLanguage(): Language {
 function currentFrMirrorTarget(): string | null {
   if (typeof window === 'undefined') return null;
   const target = stripFrPrefix(window.location.pathname);
-  return target !== null && isLocalizedPath(target) ? target : null;
+  return target !== null && hasFrMirror(target) ? target : null;
 }
 
 /**
@@ -75,11 +75,11 @@ function syncUrlWithLanguage(lang: Language) {
   const { pathname, search, hash } = window.location;
   const fromFr = stripFrPrefix(pathname);
   const fromAr = stripArPrefix(pathname);
-  const enPath = (fromFr !== null && isLocalizedPath(fromFr) ? fromFr : null)
+  const enPath = (fromFr !== null && hasFrMirror(fromFr) ? fromFr : null)
     ?? (fromAr !== null && isArAppPath(fromAr) ? fromAr : null)
     ?? pathname;
-  if (!isLocalizedPath(enPath) && !isArAppPath(enPath)) return;
-  if (lang === 'fr' && !isLocalizedPath(enPath)) return;
+  if (!hasFrMirror(enPath) && !isArAppPath(enPath)) return;
+  if (lang === 'fr' && !hasFrMirror(enPath)) return;
   const target =
     lang === 'fr' ? frPath(enPath) : lang === 'ar' ? (isArAppPath(enPath) ? arAppPath(enPath) : enPath) : enPath;
   if (target !== pathname) {

@@ -8,6 +8,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { useLanguage } from '@/src/contexts/LanguageContext';
+import { LimitReachedMessage } from './LimitReachedMessage';
 import { RELATIONSHIPS, type Relationship, type SavedProfileInput } from '@/src/lib/savedProfiles';
 import type { useSavedProfiles } from '@/src/hooks/useSavedProfiles';
 import { trackEvent, toLang, type Tool } from '@/src/lib/analytics';
@@ -122,7 +123,7 @@ export function SaveProfileDialog({ open, onClose, saved, candidates = [], tool 
 
         {status === 'limit' ? (
           <div className="p-4 space-y-4">
-            <p className="text-sm text-amber-200 leading-relaxed">{s.limitReached}</p>
+            <LimitReachedMessage isPlus={saved.entitlements.isPlus} className="text-sm text-amber-200 leading-relaxed" linkClassName="text-white" />
             <button type="button" onClick={onClose} className="w-full min-h-[44px] rounded-xl bg-white/10 text-white font-semibold">
               {s.cancel}
             </button>

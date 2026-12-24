@@ -11,7 +11,7 @@
 
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { ROUTE_LANG_HEADER, frPath, isArAppPath, isIndexableArAppPath, isIndexableUrPath, isLocalizedPath, isUrPath, stripArPrefix, stripFrPrefix } from './src/lib/i18nRoutes';
+import { ROUTE_LANG_HEADER, frPath, hasFrMirror, isArAppPath, isFrNoindexPath, isIndexableArAppPath, isIndexableUrPath, isLocalizedPath, isUrPath, stripArPrefix, stripFrPrefix } from './src/lib/i18nRoutes';
 import { applyAbjadRegionDefaultCookie } from './src/lib/abjad-region';
 
 const SUPPORTED_LANGUAGES = ['en', 'fr', 'ar'] as const;
@@ -104,7 +104,7 @@ export function middleware(request: NextRequest) {
       if (!isIndexableArAppPath(arTarget)) response.headers.set('X-Robots-Tag', 'noindex, follow');
       language = detectLanguage(request);
     }
-  } else if (frTarget !== null && isLocalizedPath(frTarget)) {
+  } else if (frTarget !== null && hasFrMirror(frTarget)) {
     // /fr/... mirror. ?lang= on a /fr URL is redundant (fr) or a request for
     // the English page (en): redirect so each language has one clean URL.
     if (langParam === 'en' || langParam === 'fr') {
@@ -118,6 +118,8 @@ export function middleware(request: NextRequest) {
       url.pathname = frTarget;
       requestHeaders.set(ROUTE_LANG_HEADER, 'fr');
       response = NextResponse.rewrite(url, { request: { headers: requestHeaders } });
+      // Asrār Plus / Checkout / download pages: French, but never indexed.
+      if (isFrNoindexPath(frTarget)) response.headers.set('X-Robots-Tag', 'noindex, follow');
       // The URL decides this page's language; keep the visitor's own
       // preference cookie as it was (same detection as any other page).
       language = detectLanguage(request);

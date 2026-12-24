@@ -28,6 +28,8 @@ import {
 } from '../../constants/divineNameCompatibilityData';
 import { useTrackResult } from '@/src/lib/useAnalytics';
 import { ShareCardActions } from '../shareCard/ShareCardActions';
+import { DossierOffer } from '@/src/features/dossier/DossierOffer';
+import type { DossierInput } from '@/src/features/dossier/compute';
 import { mapCompatibilityCard } from '../shareCard/mappers';
 import type { CardContext, NameOption } from '../shareCard/mappers';
 import type { ShareCardData } from '../shareCard/types';
@@ -61,7 +63,7 @@ export function CompatibilityPanel({ onBack }: CompatibilityPanelProps) {
   const [showResults, setShowResults] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
-  const { abjad } = useAbjad();
+  const { abjad, system: abjadSystem } = useAbjad();
   const { language, uiLanguage } = useLanguage();
   // calculation_complete when a result screen appears (no names or results are sent).
   useTrackResult('compatibility', showResults);
@@ -420,6 +422,11 @@ export function CompatibilityPanel({ onBack }: CompatibilityPanelProps) {
               {/* Reflection card + save. Never a mother's name; first name only if the user turns it on (person 1 only). */}
               <ResultShareActions
                 build={(ctx, opts) => mapCompatibilityCard(soulConnectionResult, ctx, opts)}
+                dossier={{
+                  person1: { name: soulConnectionResult.person1.name, arabicName: soulConnectionResult.person1.arabicName },
+                  person2: { name: soulConnectionResult.person2.name, arabicName: soulConnectionResult.person2.arabicName },
+                  system: abjadSystem,
+                }}
                 candidates={[
                   { key: 'person1', person_name: soulConnectionResult.person1.name },
                   { key: 'person2', person_name: soulConnectionResult.person2.name },
@@ -504,16 +511,20 @@ const isoDate = (d: string | undefined) => (d && /^\d{4}-\d{2}-\d{2}$/.test(d) ?
 
 function ResultShareActions({
   build,
+  dossier,
   candidates,
 }: {
   /** Omitted for the birth-date comparison, which has no share card. */
   build?: (ctx: CardContext, opts: NameOption) => ShareCardData;
+  /** Name Comparison (Abjad) only: the Compatibility Deep PDF offer. Never on the birth-date result. */
+  dossier?: DossierInput;
   candidates: ProfileCandidate[];
 }) {
   return (
     <div className="flex flex-col sm:flex-row flex-wrap gap-2 sm:justify-center">
       {build && <ShareCardActions tool="compatibility" allowFirstName build={build} />}
       <SaveProfileButton tool="compatibility" candidates={candidates} />
+      {dossier && <DossierOffer input={dossier} />}
     </div>
   );
 }

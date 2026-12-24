@@ -37,6 +37,10 @@ export type Lang = (typeof LANGS)[number];
 export const SHARE_METHODS = ['native', 'copy_link', 'whatsapp', 'telegram', 'twitter', 'facebook', 'save_image'] as const;
 export type ShareMethod = (typeof SHARE_METHODS)[number];
 
+/** Paid products (Sprint 2). purchase_complete uses 'plus' for either Plus plan: the return page does not know which. */
+export const PRODUCTS = ['pdf_compat', 'plus_monthly', 'plus_annual'] as const;
+export const PURCHASES = ['pdf_compat', 'plus'] as const;
+
 export const STORES = ['google_play'] as const;
 export type Store = (typeof STORES)[number];
 
@@ -63,6 +67,12 @@ export const EVENT_SCHEMA = {
   share_card_created: { tool: TOOLS, lang: LANGS },
   /** A signed-in user saved a family profile (tool it was saved from + language only). */
   saved_profile_created: { tool: TOOLS, lang: LANGS },
+  /** The free dossier preview was opened (language only). */
+  pdf_preview_open: { lang: LANGS },
+  /** A buy / subscribe button sent the visitor to Stripe Checkout (product + language only). */
+  checkout_start: { product: PRODUCTS, lang: LANGS },
+  /** A paid order or subscription was confirmed on the return page (product + language only). */
+  purchase_complete: { product: PURCHASES, lang: LANGS },
 } as const satisfies Record<string, Record<string, readonly string[]>>;
 
 export type EventName = keyof typeof EVENT_SCHEMA;
