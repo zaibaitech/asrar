@@ -73,7 +73,7 @@ export const ur: DeepPartial<typeof en> = {
     remove: "ہٹائیں",
     optional: "اختیاری",
   },
-  // Sprint 1 (Dec 2026): new strings, hand-drafted, pending native Urdu review (docs/i18n/ur-review.md).
+  // Sprint 1 (Dec 2026): reviewed by the Language Reviewer (8 keys with reviewer / Islamic Scholar wording; docs/i18n/ur-review.md, "Sprint 1 strings").
   shareCard: {
     cardLabel: "غور و فکر کارڈ",
     sendWhatsApp: "واٹس ایپ پر بھیجیں",

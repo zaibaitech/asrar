@@ -58,7 +58,6 @@ describe('share card mappers: privacy', () => {
         mapBurjCard(burjResult(), ctxFor(lang), { showFirstName: true }),
         mapBurjCard(burjResult(), ctxFor(lang)),
         mapCompatibilityCard(soul, ctxFor(lang), { showFirstName: true }),
-        mapCompatibilityCard(astro as never, ctxFor(lang), { showFirstName: true }),
       ];
       for (const c of cards) {
         const text = cardText(c);
@@ -86,7 +85,6 @@ describe('share card mappers: privacy', () => {
       const r = burjResult();
       const cards = [
         mapBurjCard(r, ctxFor(lang), { showFirstName: true }),
-        mapCompatibilityCard(astro as never, ctxFor(lang), { showFirstName: true }),
       ];
       for (const c of cards) {
         const text = cardText(c);
@@ -134,7 +132,6 @@ describe('share card link / QR URL', () => {
       const cards = [
         mapBurjCard(burjResult(), ctxFor(lang), { showFirstName: true }),
         mapCompatibilityCard(soul, ctxFor(lang), { showFirstName: true }),
-        mapCompatibilityCard(astro as never, ctxFor(lang), { showFirstName: true }),
       ];
       for (const c of cards) {
         for (const bad of ['Aminata', 'Diallo', 'Khadijatou', 'Ousmane', DOB, '1990', 'aries', 'scorpio']) {
@@ -199,13 +196,27 @@ describe('share card direction and content', () => {
 });
 
 describe('scholar review (Dec 2026)', () => {
-  it('no sun-sign label on any compatibility card, and no sunSigns string in any locale', () => {
-    for (const lang of LANGS) {
-      expect((strings(lang) as Record<string, unknown>).sunSigns).toBeUndefined();
-      const c = mapCompatibilityCard(astro as never, ctxFor(lang));
-      expect(c.subline).toBeUndefined();
-      for (const bad of ['Sun signs', 'Signes solaires', 'برجا الشمس', 'شمسی برج']) expect(cardText(c)).not.toContain(bad);
-    }
+  it('no sunSigns string in any locale', () => {
+    for (const lang of LANGS) expect((strings(lang) as Record<string, unknown>).sunSigns).toBeUndefined();
+  });
+
+  it('the compatibility card is Name Comparison (Abjad) only: the mapper refuses a birth-date result', () => {
+    const src = readFileSync(join(__dirname, 'mappers.ts'), 'utf8');
+    expect(src).toMatch(/export function mapCompatibilityCard\(result: SoulCardInput,/);
+    expect(src).not.toMatch(/AstroCardInput|sunSign/);
+    // A birth-date result that slips through anyway never shows zodiac names.
+    const c = mapCompatibilityCard(astro as never, ctxFor('en'));
+    for (const bad of ['Aries', 'Scorpio', '♈', '♏', 'Sun signs']) expect(cardText(c)).not.toContain(bad);
+  });
+
+  it('the birth-date result shows only Save this profile, no share card button', () => {
+    const panel = readFileSync(join(__dirname, '../compatibility/CompatibilityPanel.tsx'), 'utf8');
+    const astroBlock = panel.slice(panel.indexOf('<AstrologicalCompatibilityView'), panel.indexOf(') : divineNameResult ?'));
+    expect(astroBlock).toContain('<ResultShareActions');
+    expect(astroBlock).not.toMatch(/build=|mapCompatibilityCard/);
+    const soulBlock = panel.slice(panel.indexOf('<SoulConnectionView'), panel.indexOf(') : astrologicalResult ?'));
+    expect(soulBlock).toMatch(/build=\{\(ctx, opts\) => mapCompatibilityCard\(soulConnectionResult/);
+    expect(panel).toMatch(/\{build && <ShareCardActions/);
   });
 
   it('Abjad-based wording for the compatibility number and the tool names', () => {

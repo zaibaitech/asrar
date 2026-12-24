@@ -17,7 +17,7 @@ import { rawTranslations } from '@/src/lib/translations';
 import type { ShareSource } from '@/src/lib/shareUrl';
 import { SOUL_CONNECTION_ARCHETYPES } from '@/src/constants/soulConnectionArchetypes';
 import type { IstikharaCalculationResult } from '@/src/features/istikhara/types';
-import type { SoulConnectionResult, AstrologicalCompatibility } from '@/src/types/compatibility';
+import type { SoulConnectionResult } from '@/src/types/compatibility';
 import type { DayRulerInfo } from '@/src/lib/planetary/types';
 import type { LunarMansion } from '@/src/lib/lunarMansions';
 import { shareCardUrl } from './links';
@@ -118,34 +118,23 @@ export function mapBurjCard(result: BurjCardInput, ctx: CardContext, opts: NameO
 export type SoulCardInput = Pick<SoulConnectionResult, 'mode' | 'soulNumber'> & {
   person1: Pick<SoulConnectionResult['person1'], 'name'>;
 };
-export type AstroCardInput = Pick<AstrologicalCompatibility, 'mode'> & {
-  person1: Pick<AstrologicalCompatibility['person1'], 'name' | 'sunSign'>;
-  person2: Pick<AstrologicalCompatibility['person2'], 'sunSign'>;
-};
-
-export function mapCompatibilityCard(result: SoulCardInput | AstroCardInput, ctx: CardContext, opts: NameOption = {}): ShareCardData {
+/**
+ * Name Comparison (Abjad) only. The birth-date (sun-sign) comparison has no
+ * card: Islamic Scholar review, Dec 2026 (Western sun-sign comparison is not
+ * part of the classical heritage), so this mapper does not accept it.
+ */
+export function mapCompatibilityCard(result: SoulCardInput, ctx: CardContext, opts: NameOption = {}): ShareCardData {
   const common = base('compatibility', ctx, ctx.strings.tools.compatibility);
   const firstName = opts.showFirstName ? firstNameOf(result.person1.name) : undefined;
-  if (result.mode === 'soul-connection') {
-    const n = result.soulNumber;
-    const arch = SOUL_CONNECTION_ARCHETYPES[n];
-    const title = arch ? localized(ctx, arch.title) : undefined;
-    return {
-      ...common,
-      headline: title ?? fill(ctx.strings.soulNumber, { n }),
-      subline: title ? fill(ctx.strings.soulNumber, { n }) : undefined,
-      reflection: arch ? localized(ctx, arch.oneLine) : undefined,
-      symbol: String(n),
-      firstName,
-    };
-  }
-  const i1 = zodiacIndex(result.person1.sunSign);
-  const i2 = zodiacIndex(result.person2.sunSign);
-  const sign = (i: number) => (i >= 0 ? ZODIAC[i][ctx.lang] : '');
+  const n = result.soulNumber;
+  const arch = SOUL_CONNECTION_ARCHETYPES[n];
+  const title = arch ? localized(ctx, arch.title) : undefined;
   return {
     ...common,
-    headline: `${sign(i1)} · ${sign(i2)}`,
-    symbol: `${i1 >= 0 ? ZODIAC_GLYPHS[i1] : ''}${i2 >= 0 ? ZODIAC_GLYPHS[i2] : ''}` || '✨',
+    headline: title ?? fill(ctx.strings.soulNumber, { n }),
+    subline: title ? fill(ctx.strings.soulNumber, { n }) : undefined,
+    reflection: arch ? localized(ctx, arch.oneLine) : undefined,
+    symbol: String(n),
     firstName,
   };
 }

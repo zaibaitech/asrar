@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from catalog_source import ENTRIES
 from catalog_ai_draft import AI_ENTRIES
 from catalog_ai_draft_ui import AI_UI_ENTRIES
-from review_log import ANSWERS, CORRECTIONS, PENDING_REVIEW
+from review_log import ANSWERS, CORRECTIONS, PENDING_REVIEW, SPRINT1_REVIEWED
 
 dump = json.loads(subprocess.check_output(['npx', 'tsx', 'scripts/i18n/ur/dump_ts.ts'], text=True))
 
@@ -126,6 +126,10 @@ for i, n in enumerate(NOTES, 1):
 md.append(f'\n### New strings for the Language Reviewer ({len(PENDING_REVIEW)} pending)\n')
 md.append('Added after the native review; please check these.\n')
 md.append(table(PENDING_REVIEW, ('Where', 'English', 'Urdu', 'Note')))
+md.append('\n')
+md.append('\n### Sprint 1 strings (reviewed, Dec 2026)\n')
+md.append('Reflection cards and saved family profiles: all reviewed by the Language Reviewer.\n')
+md.append(table(SPRINT1_REVIEWED, ('Where', 'English', 'Urdu', 'Status')))
 md.append('\n')
 md.append('\n### Reviewer answers (native review, Oct 2026)\n')
 md.append(table([(i, q, a, st) for i, (q, a, st) in enumerate(ANSWERS, 1)], ('#', 'Question', 'Reviewer answer', 'Status')))

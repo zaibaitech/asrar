@@ -436,8 +436,8 @@ export function CompatibilityPanel({ onBack }: CompatibilityPanelProps) {
                 language={astroLang}
               />
 
+              {/* Save only: no reflection card for the birth-date (sun-sign) comparison (Islamic Scholar, Dec 2026). */}
               <ResultShareActions
-                build={(ctx, opts) => mapCompatibilityCard(astrologicalResult, ctx, opts)}
                 candidates={[
                   { key: 'person1', person_name: astrologicalResult.person1.name, date_of_birth: isoDate(astrologicalResult.person1.dob) },
                   { key: 'person2', person_name: astrologicalResult.person2.name, date_of_birth: isoDate(astrologicalResult.person2.dob) },
@@ -506,12 +506,13 @@ function ResultShareActions({
   build,
   candidates,
 }: {
-  build: (ctx: CardContext, opts: NameOption) => ShareCardData;
+  /** Omitted for the birth-date comparison, which has no share card. */
+  build?: (ctx: CardContext, opts: NameOption) => ShareCardData;
   candidates: ProfileCandidate[];
 }) {
   return (
     <div className="flex flex-col sm:flex-row flex-wrap gap-2 sm:justify-center">
-      <ShareCardActions tool="compatibility" allowFirstName build={build} />
+      {build && <ShareCardActions tool="compatibility" allowFirstName build={build} />}
       <SaveProfileButton tool="compatibility" candidates={candidates} />
     </div>
   );
