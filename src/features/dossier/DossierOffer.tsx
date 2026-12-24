@@ -107,9 +107,9 @@ export function DossierOffer({ input, className = '' }: Props) {
               tabIndex={-1}
               dir={dir}
               lang={lang}
-              className="bg-slate-900 rounded-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto border-2 border-purple-500/30 shadow-2xl outline-none"
+              className="bg-slate-900 rounded-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto border border-purple-500/25 shadow-2xl outline-none"
             >
-              <div className="flex items-center justify-between gap-3 p-4 border-b border-white/10">
+              <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4 border-b border-white/10">
                 <h2 id="dossier-preview-title" className="text-lg font-bold text-white">
                   {s.previewTitle}
                 </h2>
@@ -123,11 +123,11 @@ export function DossierOffer({ input, className = '' }: Props) {
                 </button>
               </div>
 
-              <div className="p-4 space-y-4">
+              <div className="p-4 sm:p-6 space-y-4">
                 <p className="text-sm font-semibold text-purple-200">{s.title}</p>
                 <p className="text-xs text-amber-200 leading-relaxed">{s.sampleNote}</p>
 
-                <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2" aria-label={s.previewTitle}>
+                <div className="-mx-4 sm:-mx-6 flex gap-3 overflow-x-auto overscroll-x-contain snap-x snap-mandatory scroll-px-4 sm:scroll-px-6 px-4 sm:px-6 pb-2" aria-label={s.previewTitle}>
                   {pages === null ? (
                     <div className="w-full aspect-[1240/1754] max-h-[50vh] rounded-xl bg-slate-800 border border-white/10 flex items-center justify-center text-sm text-slate-300">
                       {s.preparing}
@@ -146,8 +146,8 @@ export function DossierOffer({ input, className = '' }: Props) {
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-bold text-white mb-2">{s.contentsTitle}</h3>
-                  <ul className="list-disc ps-5 space-y-1 text-sm text-slate-200 leading-relaxed">
+                  <h3 className="text-sm font-bold text-white mb-1.5">{s.contentsTitle}</h3>
+                  <ul className="list-disc ps-5 space-y-0.5 text-sm text-slate-200 leading-snug">
                     {Object.values(s.contents).map((c) => (
                       <li key={c}>{c}</li>
                     ))}

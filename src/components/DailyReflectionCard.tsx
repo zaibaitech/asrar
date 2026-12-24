@@ -46,9 +46,9 @@ export function DailyReflectionCard({ isCollapsed, onToggleCollapse }: { isColla
     <Link
       href="/ramadan"
       prefetch
-      className="block bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-950/40 dark:to-teal-950/30 rounded-xl border border-emerald-200 dark:border-emerald-700/50 overflow-hidden transition-all duration-300 hover:bg-emerald-100/40 dark:hover:bg-emerald-900/20 shadow-sm"
+      className="block rounded-2xl border border-emerald-200/70 dark:border-emerald-900/50 bg-gradient-to-r from-emerald-50/60 via-white to-teal-50/40 dark:from-emerald-950/30 dark:via-slate-900 dark:to-teal-950/20 overflow-hidden transition-all duration-300 hover:border-emerald-300/80 dark:hover:border-emerald-800/70 shadow-sm"
     >
-      <div className="px-4 py-3.5 sm:px-5 sm:py-4">
+      <div className="px-3.5 py-3 sm:px-5 sm:py-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
             <div className="relative flex-shrink-0">
@@ -78,7 +78,7 @@ export function DailyReflectionCard({ isCollapsed, onToggleCollapse }: { isColla
                     <>
                       {challengesTotal.toLocaleString()} {language === 'fr' ? 'total' : 'total'}
                       {totalTarget > 0 && progressPercent > 0 && (
-                        <span className="text-emerald-500 dark:text-emerald-300 ml-1.5">({progressPercent}%)</span>
+                        <span className="text-emerald-500 dark:text-emerald-300 ms-1.5">({progressPercent}%)</span>
                       )}
                     </>
                   )}

@@ -41,8 +41,8 @@ export function MobileMenu({
 
       {/* Slide-in Menu */}
       <div
-        className={`fixed right-0 top-0 h-screen w-80 max-w-[90vw] bg-white dark:bg-slate-800 shadow-2xl z-50 transform transition-transform duration-300 ease-out overflow-y-auto md:hidden ${
-          isOpen ? 'translate-x-0' : 'translate-x-full'
+        className={`fixed end-0 top-0 h-screen w-80 max-w-[90vw] bg-white dark:bg-slate-800 shadow-2xl z-50 transform transition-transform duration-300 ease-out overflow-y-auto md:hidden ${
+          isOpen ? 'translate-x-0' : 'translate-x-full rtl:-translate-x-full'
         }`}
       >
         {/* Menu Header */}
