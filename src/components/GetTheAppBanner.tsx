@@ -151,7 +151,7 @@ export function GetTheAppBanner({
           {!isInline && (
             <button
               onClick={handleDismiss}
-              className="flex-shrink-0 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+              className="tap-target flex-shrink-0 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
               aria-label={copy.dismiss}
             >
               <X className="w-4 h-4" />
@@ -189,7 +189,7 @@ export function GetTheAppBanner({
           href={playUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-shrink-0"
+          className="tap-target flex-shrink-0"
           aria-label={copy.playLabel}
           data-install-lang={lang}
           data-install-page={resolvedPage}
@@ -203,7 +203,7 @@ export function GetTheAppBanner({
         {!isInline && (
           <button
             onClick={handleDismiss}
-            className="flex-shrink-0 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+            className="tap-target flex-shrink-0 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
             aria-label={copy.dismiss}
           >
             <X className="w-4 h-4" />

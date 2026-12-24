@@ -86,7 +86,7 @@ export function RelationshipInputForm({ onCalculate, language = 'en', isLoading 
                   role="tab"
                   aria-selected={active}
                   onClick={() => setContext(ctx.id)}
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold font-technical transition-colors"
+                  className="tap-target flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold font-technical transition-colors"
                   style={active
                     ? { background: COMPAT_THEME.ctaGradient, color: '#fff' }
                     : { background: COMPAT_THEME.surface, border: `1px solid ${COMPAT_THEME.surfaceBorder}`, color: COMPAT_THEME.muted }}
@@ -230,7 +230,7 @@ function PersonCard({
           <button
             type="button"
             onClick={onToggleKeyboard}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
+            className="tap-target flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
             style={showKeyboard
               ? { background: COMPAT_THEME.indigo, color: '#fff' }
               : { background: COMPAT_THEME.cardBg, border: `1px solid ${COMPAT_THEME.surfaceBorder}`, color: COMPAT_THEME.muted }}

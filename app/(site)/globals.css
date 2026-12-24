@@ -354,3 +354,18 @@ body {
   font-weight: 600;
   white-space: nowrap;
 }
+
+/* Sprint 1 RTL/mobile audit: a 44×44 px minimum touch area for small controls without changing how they look.
+   The invisible ::after is centred on the control and never smaller than the control itself. */
+.tap-target {
+  position: relative;
+}
+.tap-target::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
