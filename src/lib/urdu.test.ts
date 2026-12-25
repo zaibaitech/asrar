@@ -6,8 +6,9 @@ import catalog from '../../public/i18n/ur-ui.json';
 
 describe('Urdu public routes and indexing allow-list', () => {
   it('maps the public Urdu pages', () => {
-    // 18 public pages + 4 noindex Asrār Plus / Checkout / dossier pages (Sprint 2).
-    expect(Object.keys(UR_PATHS)).toHaveLength(22);
+    // 18 public pages + 4 noindex Asrār Plus / Checkout / dossier pages (Sprint 2)
+    // + 4 noindex ʿIlm al-Ḥisāb toolkit pages (Plus Phase 1).
+    expect(Object.keys(UR_PATHS)).toHaveLength(26);
     expect(UR_PATHS['/abjad']).toBe('/ur/abjad');
     expect(isUrPath('/ur')).toBe(true);
     expect(isUrPath('/ur/abjad')).toBe(true);

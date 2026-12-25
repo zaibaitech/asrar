@@ -18,6 +18,9 @@ import {
   type ElementType,
 } from '../lib/textAnalysis';
 import { DHIKR_TIMING, DHIKR_PREPARATION, DHIKR_ETIQUETTE } from '../lib/calculatorContent';
+import { useLanguage } from '../../../contexts/LanguageContext';
+import { TraceSteps } from '../../ilmHisab/CalculationTrace';
+import { abjadTotalTrace } from '../../ilmHisab/calculators';
 import { InfoDisclosure, InfoIconButton } from './InfoDisclosure';
 import type { CalculationType } from './calculatorTypes';
 import { useCalculatorTranslations, type CalculatorLocale } from '../i18n';
@@ -67,6 +70,7 @@ export function CalculatorResult({
   const [openMetric, setOpenMetric] = useState<string | null>(null);
 
   const letterBreakdown = getLetterBreakdown(profile.normalizedText, getAbjadMap(profile.system));
+  const { uiLanguage, t: tApp } = useLanguage();
   const latin = findLatinForArabic(profile.normalizedText);
 
   const numbers: { key: string; label: string; value: number; kind: 'classical' | 'traditional'; formula: string }[] = [
@@ -122,11 +126,21 @@ export function CalculatorResult({
                 <span>= {lv.value}</span>
               </span>
             ))}
+            <span className="font-semibold text-slate-700 dark:text-slate-200" data-testid="abjad-total-line">
+              = {profile.kabir}
+            </span>
           </p>
         )}
         <div className="mt-1">
           <InfoDisclosure label={t('howCalculated')} icon="chevron">
-            {t('howCalculatedBody')}
+            <span className="block text-start">
+              <TraceSteps
+                trace={abjadTotalTrace(profile.normalizedText, getAbjadMap(profile.system), profile.kabir)}
+                lang={uiLanguage}
+                systemLabels={{ maghribi: tApp.abjadSystem.maghribi, mashriqi: tApp.abjadSystem.mashriqi }}
+              />
+            </span>
+            <span className="mt-2 block">{t('howCalculatedBody')}</span>
           </InfoDisclosure>
         </div>
       </div>

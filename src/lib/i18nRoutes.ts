@@ -55,7 +55,17 @@ export function isLocalizedPath(enPath: string): boolean {
  * Their /ar mirrors are on AR_MIRROR_EXTRA and their /ur pages on UR_PATHS
  * (not INDEXABLE_UR_PATHS), so every language is noindex.
  */
-export const FR_NOINDEX_PATHS: readonly string[] = ['/plus', '/plus/success', '/plus/cancel', '/plus/dossier'];
+export const FR_NOINDEX_PATHS: readonly string[] = [
+  '/plus',
+  '/plus/success',
+  '/plus/cancel',
+  '/plus/dossier',
+  // Asrār Plus — classical ʿIlm al-Ḥisāb toolkit (Phase 1), noindex at first.
+  '/plus/ilm-al-hisab',
+  '/plus/ilm-al-hisab/greatest-name',
+  '/plus/ilm-al-hisab/surah-for-need',
+  '/plus/ilm-al-hisab/ghalib-wal-maghlub',
+];
 
 export function isFrNoindexPath(enPath: string): boolean {
   return FR_NOINDEX_PATHS.includes(enPath);
@@ -177,6 +187,11 @@ export const AR_MIRROR_EXTRA: readonly string[] = [
   '/plus/success',
   '/plus/cancel',
   '/plus/dossier',
+  // Asrār Plus — classical ʿIlm al-Ḥisāb toolkit (Phase 1).
+  '/plus/ilm-al-hisab',
+  '/plus/ilm-al-hisab/greatest-name',
+  '/plus/ilm-al-hisab/surah-for-need',
+  '/plus/ilm-al-hisab/ghalib-wal-maghlub',
 ];
 
 /** /ar app mirrors that are indexable: the localized pages (not AR_MIRROR_EXTRA). */
@@ -231,6 +246,11 @@ export const UR_PATHS: Readonly<Record<string, string>> = {
   '/plus/success': '/ur/plus/success',
   '/plus/cancel': '/ur/plus/cancel',
   '/plus/dossier': '/ur/plus/dossier',
+  // Asrār Plus — classical ʿIlm al-Ḥisāb toolkit (Phase 1), noindex.
+  '/plus/ilm-al-hisab': '/ur/plus/ilm-al-hisab',
+  '/plus/ilm-al-hisab/greatest-name': '/ur/plus/ilm-al-hisab/greatest-name',
+  '/plus/ilm-al-hisab/surah-for-need': '/ur/plus/ilm-al-hisab/surah-for-need',
+  '/plus/ilm-al-hisab/ghalib-wal-maghlub': '/ur/plus/ilm-al-hisab/ghalib-wal-maghlub',
 };
 
 /** '/ur/abjad' -> '/abjad', '/ur' -> '/'; null if the path is not under /ur. */

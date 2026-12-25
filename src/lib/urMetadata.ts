@@ -229,6 +229,35 @@ export const UR_META: Readonly<Record<string, UrMeta>> = {
       ur: "ناموں کے کلاسیکی ابجدی موازنے اور غور و فکر کی اپنی دستاویز ڈاؤن لوڈ کریں۔ یہ آپ کی ڈیوائس پر بنتی ہے؛ نام کہیں نہیں بھیجے جاتے۔",
     },
   },
+  // Asrār Plus — classical ʿIlm al-Ḥisāb toolkit (Phase 1), noindex. UR: DRAFT, pending Language Reviewer PASS.
+  "/plus/ilm-al-hisab": {
+    title: { en: "Classical ʿIlm al-Ḥisāb toolkit (Asrār Plus)", ur: "کلاسیکی علمِ حساب کے اوزار (اسرار پلس)" },
+    description: {
+      en: "The Greatest Name, a Qur'an sūrah for a need and Ghālib wal-Maghlūb, with every step shown. For study and reflection — only Allah knows the unseen.",
+      ur: "اسمِ اعظم، حاجت کے لیے قرآن کی سورت اور غالب و مغلوب، ہر مرحلے کے ساتھ۔ مطالعے اور غور و فکر کے لیے — غیب کا علم صرف اللہ کو ہے۔",
+    },
+  },
+  "/plus/ilm-al-hisab/greatest-name": {
+    title: { en: "The Greatest Name (Ismullāhil Aʿẓam)", ur: "اسمِ اعظم" },
+    description: {
+      en: "One of the 99 Names from your name and your mother's name, with the traditional recitation count and every step shown.",
+      ur: "آپ کے نام اور والدہ کے نام سے اسمائے حسنیٰ میں سے ایک اسم، روایتی تعدادِ ذکر اور ہر مرحلے کے ساتھ۔",
+    },
+  },
+  "/plus/ilm-al-hisab/surah-for-need": {
+    title: { en: "Qur'an Sūrah for a Need (Qaḍāʾ al-Ḥājah)", ur: "حاجت کے لیے قرآن کی سورت" },
+    description: {
+      en: "A sūrah from your name, your mother's name, the Hijri day and your intention, with the whole sūrah text (Tanzil).",
+      ur: "آپ کے نام، والدہ کے نام، ہجری تاریخ اور نیت سے ایک سورت، پوری سورت کے متن (تنزیل) کے ساتھ۔",
+    },
+  },
+  "/plus/ilm-al-hisab/ghalib-wal-maghlub": {
+    title: { en: "Ghālib wal-Maghlūb (Victor & Vanquished)", ur: "غالب و مغلوب" },
+    description: {
+      en: "The classical reckoning of the prevailing side for a decision, a business matter, a contest or a dispute, with every step shown.",
+      ur: "کسی فیصلے، کاروبار، مقابلے یا تنازع میں غالب فریق کا کلاسیکی حساب، ہر مرحلے کے ساتھ۔",
+    },
+  },
 };
 
 /**

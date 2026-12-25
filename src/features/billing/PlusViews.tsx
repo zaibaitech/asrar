@@ -46,7 +46,7 @@ function useUiLang(): { lang: UiLang; dir: 'rtl' | 'ltr' } {
   return { lang, dir: lang === 'ar' || lang === 'ur' ? 'rtl' : 'ltr' };
 }
 
-function Shell({ title, children }: { title: string; children: React.ReactNode }) {
+export function Shell({ title, children }: { title: string; children: React.ReactNode }) {
   const { t } = useLanguage();
   const { lang, dir } = useUiLang();
   return (
@@ -74,8 +74,8 @@ function Shell({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-const card = 'rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 sm:p-6';
-const primaryBtn =
+export const card = 'rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 sm:p-6';
+export const primaryBtn =
   'inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 disabled:opacity-60 text-white font-semibold shadow-sm shadow-indigo-500/20 transition active:scale-[0.99] text-sm sm:text-base';
 const secondaryBtn =
   'inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold text-sm sm:text-base';
@@ -122,6 +122,7 @@ export function PlusPage() {
     [p.featureProfiles, p.profilesFree, p.profilesPlus],
     [p.featureWatermark, p.watermarkFree, p.watermarkPlus],
     [p.featurePdf, p.pdfFree, p.pdfPlus],
+    [p.featureHisab, p.hisabFree, p.hisabPlus],
   ];
   const dateFmt = useMemo(() => new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : lang === 'ur' ? 'ur-PK-u-nu-latn' : lang === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'medium' }), [lang]);
 
@@ -202,6 +203,18 @@ export function PlusPage() {
             </p>
           )}
         </div>
+
+        {/* Classical ʿIlm al-Ḥisāb toolkit (Phase 1) */}
+        <Link
+          href={plusHref(lang, '/ilm-al-hisab')}
+          className="flex items-center justify-between gap-3 rounded-2xl border border-purple-200/80 dark:border-purple-800/60 bg-white dark:bg-slate-900 p-5 shadow-sm hover:border-purple-300 dark:hover:border-purple-700 transition-colors"
+        >
+          <span className="min-w-0">
+            <span className="block font-bold tracking-tight text-slate-900 dark:text-white">{p.featureHisab}</span>
+            <span className="block text-sm text-slate-600 dark:text-slate-300">{p.hisabPlus}</span>
+          </span>
+          <span className="shrink-0 text-sm font-semibold text-purple-700 dark:text-purple-300">{p.hisabOpen}</span>
+        </Link>
 
         {/* Name Comparison Dossier (PDF) */}
         <div className={card}>

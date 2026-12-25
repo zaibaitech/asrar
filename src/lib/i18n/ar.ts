@@ -2806,7 +2806,7 @@ export const ar: DeepPartial<typeof en> = {
   // Sprint 2 (Dec 2026): Asrār Plus, checkout and the Name Comparison Dossier (PDF). Reviewed by the Language Reviewer and the Islamic Scholar, Dec 2026: plus.noSubscription, plus.yourDossiers, plus.autoRenewNote (new), dossier.title, dossier.noOrder, dossier.conventionNote, dossier.elementsNote and savedProfiles.limitReachedPlus have the reviewers' wording; the rest (including the changed savedProfiles.limitReached) passed unchanged.
   plus: {
     title: "أسرار بلس",
-    intro: "ادعم «أسرار» واحصل على بعض الإضافات. تبقى كل الحاسبات مجانية للجميع، ولا يغيّر «أسرار بلس» أي نتيجة.",
+    intro: "ادعم «أسرار» واحصل على بعض الإضافات. تبقى كل الحاسبات الحالية مجانية للجميع وتعطي النتيجة نفسها، ويضيف «أسرار بلس» أدوات علم الحساب الكلاسيكية.",
     free: "مجاني",
     plus: "أسرار بلس",
     featureProfiles: "الملفات العائلية المحفوظة",
@@ -2818,6 +2818,11 @@ export const ar: DeepPartial<typeof en> = {
     featurePdf: "ملف المقارنة المفصّل (PDF)",
     pdfFree: "السعر العادي",
     pdfPlus: "خصم 50٪",
+    // ʿIlm al-Ḥisāb toolkit row (Phase 1). AR/UR: DRAFT, pending Language Reviewer PASS.
+    featureHisab: "أدوات علم الحساب الكلاسيكية",
+    hisabFree: "معاينة بأسماء نموذجية، مع خطوات الحساب",
+    hisabPlus: "الاسم الأعظم، وسورة لقضاء الحاجة، والغالب والمغلوب بأسمائك",
+    hisabOpen: "افتح أدوات علم الحساب",
     monthly: "شهري",
     annual: "سنوي",
     perMonth: "{price} شهريًا",

@@ -3259,7 +3259,7 @@ WITH this knowledge, they understand: "We're both trying to feel safe×just in d
   // Sprint 2 (Dec 2026): Asrār Plus, checkout and the Name Comparison Dossier (PDF). Reviewed by the Islamic Scholar, Dec 2026.
   plus: {
     title: "Asrār Plus",
-    intro: "Support Asrār and unlock a few extras. Every calculator stays free for everyone, and Plus does not change any result.",
+    intro: "Support Asrār and unlock a few extras. Every existing calculator stays free for everyone and gives the same result; Plus adds the classical ʿIlm al-Ḥisāb toolkit.",
     free: "Free",
     plus: "Asrār Plus",
     featureProfiles: "Saved family profiles",
@@ -3271,6 +3271,11 @@ WITH this knowledge, they understand: "We're both trying to feel safe×just in d
     featurePdf: "Name Comparison Dossier (PDF)",
     pdfFree: "Standard price",
     pdfPlus: "50% off",
+    // ʿIlm al-Ḥisāb toolkit row (Phase 1).
+    featureHisab: "Classical ʿIlm al-Ḥisāb toolkit",
+    hisabFree: "Preview with sample names, and the step-by-step working",
+    hisabPlus: "Greatest Name, Sūrah for a Need and Ghālib wal-Maghlūb with your names",
+    hisabOpen: "Open the ʿIlm al-Ḥisāb toolkit",
     monthly: "Monthly",
     annual: "Yearly",
     perMonth: "{price} per month",

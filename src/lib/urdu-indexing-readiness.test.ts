@@ -19,8 +19,9 @@ const URDU = /[؀-ۿ]/;
 describe('technical readiness of every public Urdu route', () => {
   it('there is a public Urdu route for each mapped path, each with an Urdu title and description', () => {
     expect(ROUTES.length).toBe(Object.keys(UR_PATHS).length);
-    // 18 public pages + 4 noindex Asrār Plus / Checkout / dossier pages (Sprint 2).
-    expect(ROUTES.length).toBe(22);
+    // 18 public pages + 4 noindex Asrār Plus / Checkout / dossier pages (Sprint 2)
+    // + 4 noindex ʿIlm al-Ḥisāb toolkit pages (Plus Phase 1).
+    expect(ROUTES.length).toBe(26);
     expect(Object.keys(UR_META).sort()).toEqual([...ROUTES].sort());
     for (const p of ROUTES) { expect(UR_META[p].title.ur).toMatch(URDU); expect(UR_META[p].description.ur).toMatch(URDU); }
   });
