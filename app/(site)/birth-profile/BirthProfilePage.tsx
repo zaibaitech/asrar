@@ -13,7 +13,9 @@
 
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Sparkles, MapPin, Moon as MoonIcon, RotateCcw } from 'lucide-react';
+import { ArrowLeft, MapPin, Moon as MoonIcon, RotateCcw } from 'lucide-react';
+import { localizedHomeHref } from '@/src/lib/localizedHome';
+import AsrarLogo from '@/src/components/AsrarLogo';
 import { useLanguage } from '@/src/contexts/LanguageContext';
 import { getUserLocation } from '@/src/utils/location';
 import {
@@ -143,7 +145,7 @@ function signLabel(sign: keyof typeof ZODIAC_DATA, degree: number, lang: 'en' | 
 
 export function BirthProfilePage() {
   const router = useRouter();
-  const { language } = useLanguage();
+  const { language, uiLanguage } = useLanguage();
   const lang: 'en' | 'fr' = language === 'fr' ? 'fr' : 'en';
   const c = COPY[lang];
   const trackCalculation = useTrackCalculation('birth_profile');
@@ -210,17 +212,17 @@ export function BirthProfilePage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-violet-50 via-indigo-50 to-slate-50 dark:from-slate-900 dark:via-indigo-950/10 dark:to-slate-900">
-      <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg border-b border-indigo-200 dark:border-indigo-800/50">
+      <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm border-b border-slate-200/80 dark:border-slate-800/80">
         <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
           <button
-            onClick={() => router.push('/')}
-            className="flex items-center gap-2 px-3 py-2 -ml-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+            onClick={() => router.push(localizedHomeHref(uiLanguage))}
+            className="flex items-center gap-2 px-3 py-2 -ms-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-5 h-5 rtl:rotate-180" aria-hidden="true" />
             <span className="text-sm font-medium hidden sm:inline">{c.backToHome}</span>
           </button>
           <div className="flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-violet-500" />
+            <AsrarLogo size={28} variant="icon" element="aether" />
             <h1 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">{c.title}</h1>
             <span className="text-xs font-arabic text-slate-400 dark:text-slate-500 hidden sm:inline">ولادة</span>
           </div>
@@ -489,7 +491,7 @@ function BirthProfileResults({
                 key={planet}
                 type="button"
                 onClick={() => onSelectPlanet(planet)}
-                className="w-full flex items-center justify-between py-2.5 text-left"
+                className="w-full flex items-center justify-between py-2.5 text-start"
               >
                 <span className="flex items-center gap-2">
                   <span className="text-lg">{PLANET_INFO[planet].symbol}</span>

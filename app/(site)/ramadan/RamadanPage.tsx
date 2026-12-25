@@ -10,6 +10,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowLeft, Plus, Home, Share2, Copy, Check, Moon, Sun, Flame } from 'lucide-react';
+import { localizedHomeHref } from '@/src/lib/localizedHome';
+import AsrarLogo from '@/src/components/AsrarLogo';
 import { useLanguage } from '@/src/contexts/LanguageContext';
 import { getRamadanInfo, type RamadanInfo } from '@/src/lib/hijri';
 import { useRamadanChallenges, createIstighfarChallenge } from '@/src/features/ramadanChallenges/store';
@@ -63,7 +65,7 @@ const translations = {
 export function RamadanPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { language } = useLanguage();
+  const { language, uiLanguage } = useLanguage();
   const t = translations[language];
   
   const { state, addChallenge, removeChallenge, logCount, setTargets, getTotalProgress, getTotalTodayProgress } = useRamadanChallenges();
@@ -295,21 +297,21 @@ export function RamadanPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800">
       {/* ─── Header ─── */}
-      <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg border-b border-amber-200 dark:border-amber-800/50">
+      <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm border-b border-slate-200/80 dark:border-slate-800/80">
         <div className="max-w-2xl mx-auto px-4 py-3">
           <div className="flex items-center justify-between">
             {/* Back button */}
             <button
-              onClick={() => router.push('/')}
-              className="flex items-center gap-2 px-3 py-2 -ml-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+              onClick={() => router.push(localizedHomeHref(uiLanguage))}
+              className="flex items-center gap-2 px-3 py-2 -ms-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
             >
-              <ArrowLeft className="w-5 h-5" />
+              <ArrowLeft className="w-5 h-5 rtl:rotate-180" aria-hidden="true" />
               <span className="hidden sm:inline text-sm font-medium">{t.backHome}</span>
             </button>
 
             {/* Title */}
             <div className="flex items-center gap-2">
-              <span className="text-2xl">📿</span>
+              <AsrarLogo size={28} variant="icon" element="aether" />
               <div className="text-center">
                 <h1 className="text-lg font-bold text-emerald-900 dark:text-emerald-100">
                   {t.title}
@@ -328,7 +330,7 @@ export function RamadanPage() {
               )}
               language={language}
               variant="button"
-              className="-mr-3"
+              className="-me-3"
             />
           </div>
         </div>
@@ -475,9 +477,9 @@ export function RamadanPage() {
       </main>
 
       {/* ─── Floating Home Button ─── */}
-      <div className="fixed bottom-6 right-6 z-50">
+      <div className="fixed bottom-24 end-6 z-50">
         <button
-          onClick={() => router.push('/')}
+          onClick={() => router.push(localizedHomeHref(uiLanguage))}
           className="flex items-center justify-center w-14 h-14 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full shadow-lg hover:shadow-xl transition-all"
           title={t.backHome}
         >

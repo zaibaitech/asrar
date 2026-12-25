@@ -2,6 +2,7 @@
  * Shared layout for the About and Methodology information pages
  * (English, /fr rewrite, dedicated /ar and /ur route files).
  */
+import { BrandHomeLink } from '@/src/components/BrandHomeLink';
 import type { Metadata } from 'next';
 import { JsonLd } from '@/src/components/seo/SeoSections';
 import { FACEBOOK_PAGE_URL } from '@/src/components/seo/HomeJsonLd';
@@ -264,12 +265,7 @@ function InfoShell({
     >
       <header className="max-w-3xl mx-auto px-4 pt-3 pb-4 sm:pt-8 sm:pb-5 space-y-1.5 sm:space-y-2">
         <nav aria-label={breadcrumbLabel} className="text-xs">
-          <a
-            href={homeHref}
-            className="inline-flex items-center min-h-[24px] text-slate-500 dark:text-slate-400 hover:text-indigo-700 dark:hover:text-indigo-400 hover:underline"
-          >
-            {rtl ? `→ ${homeLabel}` : `← ${homeLabel}`}
-          </a>
+          <BrandHomeLink href={homeHref}>{rtl ? `→ ${homeLabel}` : `← ${homeLabel}`}</BrandHomeLink>
         </nav>
         <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100">{h1}</h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">{lead}</p>

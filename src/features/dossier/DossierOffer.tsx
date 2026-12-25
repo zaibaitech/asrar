@@ -87,7 +87,7 @@ export function DossierOffer({ input, className = '' }: Props) {
         ref={buttonRef}
         type="button"
         onClick={() => setOpen(true)}
-        className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 dark:bg-white/10 border border-purple-400/40 text-purple-900 dark:text-white font-semibold shadow-sm transition-colors text-sm sm:text-base ${className}`}
+        className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-white/10 dark:hover:bg-white/15 border border-purple-300/60 dark:border-purple-400/40 text-purple-900 dark:text-white font-semibold shadow-sm transition-colors text-sm sm:text-base ${className}`}
       >
         <BookOpen className="w-5 h-5 shrink-0" aria-hidden="true" />
         <span>{s.previewButton}</span>

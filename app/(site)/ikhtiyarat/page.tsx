@@ -1,3 +1,4 @@
+import { BrandHomeLink } from '@/src/components/BrandHomeLink';
 import type { Metadata } from 'next';
 import { RelatedTools } from '@/src/components/seo/RelatedTools';
 import { arabicMetadata } from '@/src/lib/arMetadata';
@@ -197,9 +198,9 @@ export default async function Page({
       {/* 1. Compact intro: one short H1 + a two-line lead, so the tool is in the first mobile viewport. */}
       <header className="max-w-2xl mx-auto px-4 pt-3 pb-4 sm:pt-8 sm:pb-5 space-y-1.5 sm:space-y-2">
         <nav aria-label="Breadcrumb" className="text-xs">
-          <a href={localizeHref('/', routeLang)} className="inline-flex items-center min-h-[24px] text-slate-500 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-400 hover:underline">
+          <BrandHomeLink href={localizeHref('/', routeLang)} className="text-slate-500 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-400">
             ← {c.breadcrumbHome}
-          </a>
+          </BrandHomeLink>
         </nav>
         <h1 className="text-[1.375rem] sm:text-3xl font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100">{c.h1}</h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-snug">{c.lead}</p>

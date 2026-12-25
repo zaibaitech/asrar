@@ -1,3 +1,4 @@
+import { BrandHomeLink } from '@/src/components/BrandHomeLink';
 import type { Metadata } from 'next';
 import { RelatedTools } from '@/src/components/seo/RelatedTools';
 import { arabicMetadata } from '@/src/lib/arMetadata';
@@ -159,6 +160,9 @@ export default async function Page({
     <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900">
       <main className="max-w-3xl mx-auto px-4 py-8 space-y-10">
         <header className="space-y-3">
+          <nav aria-label="Breadcrumb" className="text-sm text-slate-500 dark:text-slate-400">
+            <BrandHomeLink href={localizeHref('/', routeLang)} className="align-middle">Asrār</BrandHomeLink>
+          </nav>
           <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100">{c.h1}</h1>
           <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{c.intro1}</p>
           <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{c.intro2}</p>

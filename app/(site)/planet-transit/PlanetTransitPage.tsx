@@ -8,7 +8,9 @@
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Globe } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
+import { localizedHomeHref } from '@/src/lib/localizedHome';
+import AsrarLogo from '@/src/components/AsrarLogo';
 import { useLanguage } from '@/src/contexts/LanguageContext';
 import { PlanetTransitCard } from '@/src/components/planetary';
 
@@ -185,25 +187,25 @@ const ZODIAC_SYSTEMS = [
 
 export function PlanetTransitPage() {
   const router = useRouter();
-  const { language } = useLanguage();
+  const { language, uiLanguage } = useLanguage();
   const isEn = language === 'en';
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-violet-50 to-slate-50 dark:from-slate-900 dark:via-indigo-950/10 dark:to-slate-900">
       {/* ─── Header ─── */}
-      <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg border-b border-indigo-200 dark:border-indigo-800/50">
+      <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm border-b border-slate-200/80 dark:border-slate-800/80">
         <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
           <button
-            onClick={() => router.push('/')}
-            className="flex items-center gap-2 px-3 py-2 -ml-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+            onClick={() => router.push(localizedHomeHref(uiLanguage))}
+            className="flex items-center gap-2 px-3 py-2 -ms-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-5 h-5 rtl:rotate-180" aria-hidden="true" />
             <span className="text-sm font-medium hidden sm:inline">
-              {isEn ? 'Back to Home' : 'Retour à l\'accueil'}
+              {language === 'fr' ? 'Retour à l\'accueil' : 'Back to Home'}
             </span>
           </button>
           <div className="flex items-center gap-2">
-            <Globe className="w-5 h-5 text-indigo-500" />
+            <AsrarLogo size={28} variant="icon" element="aether" />
             <h1 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
               {isEn ? 'Planetary Transits' : 'Transits Planétaires'}
             </h1>
@@ -222,7 +224,7 @@ export function PlanetTransitPage() {
             <div>
               <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-1">
                 {isEn ? 'Real-Time Celestial Positions' : 'Positions Célestes en Temps Réel'}
-                <span className="ml-2 text-sm font-arabic font-normal text-slate-400 dark:text-slate-500">مواضع الكواكب</span>
+                <span className="ms-2 text-sm font-arabic font-normal text-slate-400 dark:text-slate-500">مواضع الكواكب</span>
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                 {isEn

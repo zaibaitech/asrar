@@ -1,3 +1,4 @@
+import { BrandHomeLink } from '@/src/components/BrandHomeLink';
 import type { Metadata } from 'next';
 import { RelatedTools } from '@/src/components/seo/RelatedTools';
 import { SADAQAH_BY_DAY } from '@/src/features/calculator/lib/sadaqahByDay';
@@ -157,7 +158,7 @@ export default async function Page({
     <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900">
       <main className="max-w-3xl mx-auto px-4 py-8 space-y-8">
         <nav aria-label="Breadcrumb" className="text-sm text-slate-500 dark:text-slate-400">
-          <a href={localizeHref('/', routeLang)} className="hover:underline">Asrār</a> › <a href={localizeHref('/sadaqa', routeLang)} className="hover:underline">Sadaqa</a>
+          <BrandHomeLink href={localizeHref('/', routeLang)} className="align-middle">Asrār</BrandHomeLink> › <a href={localizeHref('/sadaqa', routeLang)} className="hover:underline">Sadaqa</a>
         </nav>
         <header className="space-y-3">
           <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100">{c.h1}</h1>
