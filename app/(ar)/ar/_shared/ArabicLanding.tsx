@@ -9,6 +9,7 @@
  * wrapped in lang="ar" dir="rtl" and rendered with the Arabic UI (the language
  * context switches to 'ar' on /ar landing pages).
  */
+import { BrandHomeLink } from '@/src/components/BrandHomeLink';
 import type { Metadata } from 'next';
 import { localeAlternates } from '@/src/lib/i18nRoutes';
 import { ogImageUrl, OG_SIZE, type OgPageKey } from '@/src/lib/og/urls';
@@ -53,9 +54,7 @@ export function ArabicHeader({ h1, lead, note = AR_TOOL_UI_NOTE }: { h1: string;
   return (
     <header lang="ar" dir="rtl" className="font-arabic max-w-2xl mx-auto px-4 pt-3 pb-4 sm:pt-8 sm:pb-5 space-y-1.5 sm:space-y-2">
       <nav aria-label="مسار التنقل" className="text-xs">
-        <a href="/" className="inline-flex items-center min-h-[24px] text-slate-500 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-400 hover:underline">
-          → أسرار
-        </a>
+        <BrandHomeLink href="/ar">→ أسرار</BrandHomeLink>
       </nav>
       <h1 className="text-2xl sm:text-3xl font-bold leading-snug text-slate-900 dark:text-slate-100">{h1}</h1>
       <p className="text-[0.95rem] sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">{lead}</p>

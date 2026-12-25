@@ -7,6 +7,7 @@
  * links. RTL and the Urdu font come from app/ur/layout.tsx; the embedded tool
  * gets the Urdu UI (the language context switches to 'ur' on /ur pages).
  */
+import { BrandHomeLink } from '@/src/components/BrandHomeLink';
 import { FaqSection, JsonLd, faqJsonLd } from '@/src/components/seo/SeoSections';
 import { UR_COMMON, UR_TOOLS, type Faq, type UrToolKey } from '@/src/lib/i18n/urPages';
 
@@ -32,9 +33,7 @@ export function UrduHeader({ h1, lead, note = UR_COMMON.toolUiNote.ur }: { h1: s
   return (
     <header className="max-w-2xl mx-auto px-4 pt-3 pb-4 sm:pt-8 sm:pb-5 space-y-1.5 sm:space-y-2">
       <nav aria-label={UR_COMMON.breadcrumbLabel.ur} className="text-xs">
-        <a href="/ur" className="inline-flex items-center min-h-[24px] text-slate-500 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-400 hover:underline">
-          → {UR_COMMON.home.ur}
-        </a>
+        <BrandHomeLink href="/ur">→ {UR_COMMON.home.ur}</BrandHomeLink>
       </nav>
       <h1 className="text-2xl sm:text-3xl font-bold leading-loose text-slate-900 dark:text-slate-100">{h1}</h1>
       <p className="text-[0.95rem] sm:text-base text-slate-600 dark:text-slate-300 leading-loose">{lead}</p>

@@ -7,6 +7,7 @@ import { useLanguage } from '@/src/contexts/LanguageContext';
 import { Mail, Lock, UserPlus, LogIn, Eye, EyeOff, AlertCircle, CheckCircle, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import AsrarLogo from '@/src/components/AsrarLogo';
+import { localizedHomeHref } from '@/src/lib/localizedHome';
 import SupabaseConfigNotice, { authErrorMessage } from '@/src/components/auth/SupabaseConfigNotice';
 
 type AuthMode = 'signin' | 'signup' | 'reset';
@@ -14,7 +15,8 @@ type AuthMode = 'signin' | 'signup' | 'reset';
 export default function AuthPage() {
   const router = useRouter();
   const { signInWithEmail, signUpWithEmail, resetPassword, isConfigured } = useAuth();
-  const { t } = useLanguage();
+  const { t, uiLanguage } = useLanguage();
+  const homeHref = localizedHomeHref(uiLanguage);
   
   const [mode, setMode] = useState<AuthMode>('signup');
   const [email, setEmail] = useState('');
@@ -59,7 +61,7 @@ export default function AuthPage() {
         } else {
           setSuccess('Successfully signed in!');
           setTimeout(() => {
-            router.push('/');
+            router.push(homeHref);
           }, 1000);
         }
       }
@@ -76,10 +78,10 @@ export default function AuthPage() {
       <div className="w-full max-w-md my-auto">
         {/* Back to Home */}
         <Link
-          href="/"
+          href={homeHref}
           className="inline-flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white mb-8 transition-colors"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
           Back to Home
         </Link>
 
@@ -133,7 +135,7 @@ export default function AuthPage() {
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                <Mail className="absolute start-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
                 <input data-clarity-mask="true"
                   id="email"
                   type="email"
@@ -141,7 +143,7 @@ export default function AuthPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   placeholder="your@email.com"
-                  className="w-full pl-12 pr-4 py-3.5 border border-slate-300 dark:border-slate-600 rounded-xl bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                  className="w-full ps-12 pe-4 py-3.5 border border-slate-300 dark:border-slate-600 rounded-xl bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
                   autoComplete="email"
                 />
               </div>
@@ -154,7 +156,7 @@ export default function AuthPage() {
                   Password
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                  <Lock className="absolute start-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
                   <input data-clarity-mask="true"
                     id="password"
                     type={showPassword ? 'text' : 'password'}
@@ -162,13 +164,13 @@ export default function AuthPage() {
                     onChange={(e) => setPassword(e.target.value)}
                     required
                     placeholder="••••••••"
-                    className="w-full pl-12 pr-12 py-3.5 border border-slate-300 dark:border-slate-600 rounded-xl bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                    className="w-full ps-12 pe-12 py-3.5 border border-slate-300 dark:border-slate-600 rounded-xl bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
                     autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+                    className="absolute end-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
                     {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
@@ -256,7 +258,7 @@ export default function AuthPage() {
           <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700">
             <p className="text-xs text-center text-slate-500 dark:text-slate-400">
               Authentication is optional. You can{' '}
-              <Link href="/" className="text-indigo-600 dark:text-indigo-400 hover:underline">
+              <Link href={homeHref} className="text-indigo-600 dark:text-indigo-400 hover:underline">
                 use this app
               </Link>{' '}
               without an account.

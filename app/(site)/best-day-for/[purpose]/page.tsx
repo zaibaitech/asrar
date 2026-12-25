@@ -1,3 +1,4 @@
+import { BrandHomeLink } from '@/src/components/BrandHomeLink';
 import type { Metadata } from 'next';
 import { RelatedTools } from '@/src/components/seo/RelatedTools';
 import { arabicMetadata } from '@/src/lib/arMetadata';
@@ -117,7 +118,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
     <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900">
       <main className="max-w-3xl mx-auto px-4 py-8 space-y-8">
         <nav aria-label="Breadcrumb" className="text-sm text-slate-500 dark:text-slate-400">
-          <a href={localizeHref('/', routeLang)} className="hover:underline">Asrār</a> › <a href={localizeHref('/best-day-for', routeLang)} className="hover:underline">{ui.breadcrumb}</a>
+          <BrandHomeLink href={localizeHref('/', routeLang)} className="align-middle">Asrār</BrandHomeLink> › <a href={localizeHref('/best-day-for', routeLang)} className="hover:underline">{ui.breadcrumb}</a>
         </nav>
 
         <header className="space-y-3">

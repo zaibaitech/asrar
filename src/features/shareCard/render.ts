@@ -99,31 +99,100 @@ export function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w
   ctx.closePath();
 }
 
-const STAR = 'M 256 82 L 329.91 142.04 L 430 82 L 369.96 182.09 L 430 256 L 369.96 329.91 L 430 430 L 329.91 369.96 L 256 430 L 182.09 369.96 L 82 430 L 142.04 329.91 L 82 256 L 142.04 182.09 L 82 82 L 182.09 142.04 Z';
+/** The AsrarLogo octagram: 8 vertices alternating outer and inner radius. */
+function octagram(cx: number, cy: number, outer: number, inner: number): Path2D {
+  const path = new Path2D();
+  for (let i = 0; i < 8; i++) {
+    const angle = (i * Math.PI) / 4 - Math.PI / 2;
+    const r = i % 2 === 0 ? outer : inner;
+    const px = cx + r * Math.cos(angle);
+    const py = cy + r * Math.sin(angle);
+    if (i === 0) path.moveTo(px, py);
+    else path.lineTo(px, py);
+  }
+  path.closePath();
+  return path;
+}
 
+/**
+ * The Asrār mark exactly as the site draws it (`AsrarLogo`, colour,
+ * element "aether"): three gradient rings, the faint rotated square, the
+ * gradient star with its soft glow, the light "eye" and centre dot, and the
+ * ʿayn curve. Drawn in a size × size box at (x, y), with no tile behind it.
+ */
 export function drawStarMark(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {
+  const PRIMARY = '#4F46E5';
+  const SECONDARY = '#8B5CF6';
+  const TERTIARY = '#EC4899';
+  const GLOW = '#FDF4FF';
+  const c = size / 2;
+  const outerR = size * 0.35;
+  const innerR = outerR * 0.55;
+
   ctx.save();
   ctx.translate(x, y);
-  ctx.scale(size / 512, size / 512);
-  const g = ctx.createLinearGradient(0, 0, 512, 512);
-  g.addColorStop(0, '#4F46E5');
-  g.addColorStop(0.5, '#8B5CF6');
-  g.addColorStop(1, '#EC4899');
+  const g = ctx.createLinearGradient(0, 0, size, size);
+  g.addColorStop(0, PRIMARY);
+  g.addColorStop(0.5, SECONDARY);
+  g.addColorStop(1, TERTIARY);
+
+  // Three concentric rings.
+  for (const ring of [
+    { r: 1.4, alpha: 0.15, w: 2 },
+    { r: 1.25, alpha: 0.25, w: 1.5 },
+    { r: 1.1, alpha: 0.35, w: 1 },
+  ]) {
+    ctx.globalAlpha = ring.alpha;
+    ctx.strokeStyle = g;
+    ctx.lineWidth = ring.w;
+    ctx.beginPath();
+    ctx.arc(c, c, outerR * ring.r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  // Square rotated 45°.
+  ctx.save();
+  ctx.translate(c, c);
+  ctx.rotate(Math.PI / 4);
+  ctx.globalAlpha = 0.3;
+  ctx.strokeStyle = g;
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(-outerR * 0.75, -outerR * 0.75, outerR * 1.5, outerR * 1.5);
+  ctx.restore();
+
+  // Star: faint back layer, then the main star with a soft glow.
+  ctx.save();
+  ctx.shadowColor = 'rgba(139, 92, 246, 0.6)';
+  ctx.shadowBlur = 8;
   ctx.fillStyle = g;
-  roundRect(ctx, 0, 0, 512, 512, 96);
-  ctx.fill();
+  ctx.globalAlpha = 0.3;
+  ctx.fill(octagram(c, c, outerR * 1.05, innerR * 1.05));
+  ctx.globalAlpha = 1;
+  ctx.fill(octagram(c, c, outerR, innerR));
+  ctx.restore();
+
+  // The "eye" and its centre dot.
   ctx.globalAlpha = 0.9;
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fill(new Path2D(STAR));
-  ctx.fillStyle = '#FDF4FF';
+  ctx.fillStyle = GLOW;
   ctx.beginPath();
-  ctx.arc(256, 256, 55, 0, Math.PI * 2);
+  ctx.arc(c, c, innerR * 0.5, 0, Math.PI * 2);
   ctx.fill();
   ctx.globalAlpha = 1;
-  ctx.fillStyle = '#8B5CF6';
+  ctx.fillStyle = g;
   ctx.beginPath();
-  ctx.arc(256, 256, 16, 0, Math.PI * 2);
+  ctx.arc(c, c, innerR * 0.15, 0, Math.PI * 2);
   ctx.fill();
+
+  // ʿAyn-inspired curve.
+  ctx.globalAlpha = 0.4;
+  ctx.strokeStyle = g;
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(c - innerR * 0.3, c + innerR * 0.1);
+  ctx.quadraticCurveTo(c, c - innerR * 0.3, c + innerR * 0.3, c + innerR * 0.1);
+  ctx.stroke();
+
   ctx.restore();
 }
 

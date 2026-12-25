@@ -132,8 +132,8 @@ export function GetTheAppBanner({
       >
         <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
-          <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-indigo-800/60 border border-amber-400/20 flex items-center justify-center text-xl shadow-inner">
-            ✨
+          <div className="flex-shrink-0 w-10 h-10 overflow-hidden rounded-xl bg-indigo-800/60 border border-amber-400/20 flex items-center justify-center shadow-inner">
+            <img src="/icons/icon-192x192.png" alt="" aria-hidden="true" width={44} height={44} className="h-full w-full object-cover" />
           </div>
           <div className={`flex-1 min-w-0 ${isRtl ? 'font-arabic' : ''}`}>
             <p className="text-xs sm:text-sm font-bold text-amber-300 leading-tight">{copy.iosHeadline}</p>
@@ -178,8 +178,8 @@ export function GetTheAppBanner({
     >
       <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
       <div className="max-w-6xl mx-auto px-4 py-2.5 sm:px-5 sm:py-3 flex items-center gap-3">
-        <div className="flex-shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-indigo-800/60 border border-amber-400/20 flex items-center justify-center text-xl sm:text-2xl shadow-inner">
-          ✨
+        <div className="flex-shrink-0 w-10 h-10 sm:w-11 sm:h-11 overflow-hidden rounded-xl bg-indigo-800/60 border border-amber-400/20 flex items-center justify-center shadow-inner">
+          <img src="/icons/icon-192x192.png" alt="" aria-hidden="true" width={44} height={44} className="h-full w-full object-cover" />
         </div>
         <div className={`flex-1 min-w-0 ${isRtl ? 'font-arabic' : ''}`}>
           <p className="text-xs sm:text-sm font-bold text-amber-300 leading-tight">{copy.headline}</p>

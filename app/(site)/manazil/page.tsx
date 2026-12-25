@@ -1,3 +1,4 @@
+import { BrandHomeLink } from '@/src/components/BrandHomeLink';
 import type { Metadata } from 'next';
 import { RelatedTools } from '@/src/components/seo/RelatedTools';
 import { arabicMetadata } from '@/src/lib/arMetadata';
@@ -195,12 +196,7 @@ export default async function Page({
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-slate-50 dark:from-slate-900 dark:via-indigo-950/20 dark:to-slate-900">
       <header className="max-w-3xl mx-auto px-4 pt-3 pb-4 sm:pt-8 sm:pb-5 space-y-1.5 sm:space-y-2">
         <nav aria-label="Breadcrumb" className="text-xs">
-          <a
-            href={localizeHref('/', routeLang)}
-            className="inline-flex items-center min-h-[24px] text-slate-500 dark:text-slate-400 hover:text-indigo-700 dark:hover:text-indigo-400 hover:underline"
-          >
-            ← {c.breadcrumbHome}
-          </a>
+          <BrandHomeLink href={localizeHref('/', routeLang)}>← {c.breadcrumbHome}</BrandHomeLink>
         </nav>
         <h1 className="text-[1.375rem] sm:text-3xl font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100">
           {c.h1}

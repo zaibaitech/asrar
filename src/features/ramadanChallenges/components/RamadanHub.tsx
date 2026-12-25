@@ -14,6 +14,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
+import { useLanguage } from '@/src/contexts/LanguageContext';
 import { useSearchParams } from 'next/navigation';
 import { ChevronDown, ChevronUp, Plus, Compass } from 'lucide-react';
 import { getRamadanInfo, formatRamadanDay, type RamadanInfo } from '@/src/lib/hijri';
@@ -40,6 +41,7 @@ interface RamadanHubProps {
 // ─── Component ───────────────────────────────────────────────────────────────────
 
 export function RamadanHub({ language = 'en', defaultExpanded = false }: RamadanHubProps) {
+  const { uiLanguage } = useLanguage();
   const { state, addChallenge, removeChallenge, logCount, setTargets, getTotalProgress, getTotalTodayProgress } = useRamadanChallenges();
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
   const [showAddModal, setShowAddModal] = useState(false);
@@ -317,7 +319,13 @@ export function RamadanHub({ language = 'en', defaultExpanded = false }: Ramadan
             >
               <Compass className="w-5 h-5" />
               <span>
-                {language === 'fr' ? 'Explorer Asrar' : 'Explore Asrar'}
+                {/* In Arabic/Urdu the page translator swaps the exact English text
+                    'Explore Asrar' (its existing catalog key), so keep that there. */}
+                {language === 'fr'
+                  ? 'Explorer Asrār'
+                  : uiLanguage === 'ar' || uiLanguage === 'ur'
+                    ? 'Explore Asrar'
+                    : 'Explore Asrār'}
               </span>
             </button>
           </div>

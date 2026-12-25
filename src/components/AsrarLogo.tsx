@@ -114,8 +114,11 @@ export const AsrarLogo: React.FC<AsrarLogoProps> = ({
   const rings = generateRings(cx, cy, outerR);
   
   const colors = elementPalettes[element];
-  const gradientId = `asrar-gradient-${element}`;
-  const glowId = `asrar-glow-${element}`;
+  // Unique per instance: several logos on one page (one of them maybe in a
+  // display:none header) must not share gradient/filter ids.
+  const uid = React.useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const gradientId = `asrar-gradient-${element}-${uid}`;
+  const glowId = `asrar-glow-${element}-${uid}`;
   
   const getColor = (type: keyof typeof colors) => {
     if (mono) {

@@ -1,3 +1,4 @@
+import { BrandHomeLink } from '@/src/components/BrandHomeLink';
 import type { Metadata } from 'next';
 import { FaqSection, JsonLd, RelatedLinks, faqJsonLd, type FaqItem, type RelatedLink } from '@/src/components/seo/SeoSections';
 import { getCommonNames } from '@/src/lib/names/commonNames';
@@ -50,7 +51,7 @@ export default function Page() {
       <main className="max-w-3xl mx-auto px-4 py-6 space-y-6">
         <header className="space-y-2">
           <nav aria-label="Breadcrumb" className="text-sm text-slate-500 dark:text-slate-400">
-            <a href="/" className="hover:underline">Asrār</a> › Names
+            <BrandHomeLink href="/" className="align-middle">Asrār</BrandHomeLink> › Names
           </nav>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">Muslim Names: Abjad Value and Burj</h1>
           <p className="text-slate-700 dark:text-slate-300 leading-relaxed">

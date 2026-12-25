@@ -17,6 +17,7 @@ import { AuthModal } from '@/src/components/AuthModal';
 import { isSupabaseConfigured } from '@/src/lib/supabase';
 import { fetchEntitlements } from '@/src/lib/entitlements';
 import { trackEvent, toLang } from '@/src/lib/analytics';
+import LanguageToggle from '@/src/components/LanguageToggle';
 import AsrarLogo from '@/src/components/AsrarLogo';
 import { DossierOffer, useDossierStrings } from '@/src/features/dossier/DossierOffer';
 import { computeDossier, type AbjadSystemName, type DossierInput } from '@/src/features/dossier/compute';
@@ -56,6 +57,8 @@ function Shell({ title, children }: { title: string; children: React.ReactNode }
             <AsrarLogo size={40} variant="icon" element="aether" />
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{title}</h1>
           </div>
+          <div className="flex shrink-0 items-center gap-2">
+          <LanguageToggle />
           <Link
             href={lang === 'en' ? '/' : `/${lang}`}
             className="flex shrink-0 items-center gap-2 px-3 sm:px-4 py-2 min-h-[44px] min-w-[44px] justify-center rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"
@@ -63,6 +66,7 @@ function Shell({ title, children }: { title: string; children: React.ReactNode }
             <Home className="w-5 h-5" aria-hidden="true" />
             <span className="hidden sm:inline">{t.plus.home}</span>
           </Link>
+          </div>
         </div>
         {children}
       </div>
@@ -74,7 +78,7 @@ const card = 'rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-wh
 const primaryBtn =
   'inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 disabled:opacity-60 text-white font-semibold shadow-sm shadow-indigo-500/20 transition active:scale-[0.99] text-sm sm:text-base';
 const secondaryBtn =
-  'inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-100 hover:bg-gray-50 dark:hover:bg-gray-700 font-semibold text-sm sm:text-base';
+  'inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold text-sm sm:text-base';
 
 // ------------------------------------------------------------------ /plus
 export function PlusPage() {
@@ -190,7 +194,7 @@ export function PlusPage() {
               <p className="px-1 text-xs text-slate-500 dark:text-slate-400">{p.securePayment}</p>
             </div>
           ) : (
-            <p className="text-sm text-gray-600 dark:text-gray-300">{p.unavailable}</p>
+            <p className="text-sm text-slate-600 dark:text-slate-300">{p.unavailable}</p>
           )}
           {message && (
             <p role="alert" className="mt-3 text-sm text-amber-700 dark:text-amber-300">
@@ -204,7 +208,7 @@ export function PlusPage() {
           <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white mb-1">{t.dossier.shortName}</h2>
           <p className="text-sm font-medium text-slate-700 dark:text-slate-200 mb-1">{t.dossier.title}</p>
           <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300 mb-4">{p.pdfSectionBody}</p>
-          <DossierOffer className="!bg-indigo-50 dark:!bg-white/10" />
+          <DossierOffer />
           {prices && (
             <p className="mt-3 text-sm tabular-nums text-slate-700 dark:text-slate-200">
               {formatPrice(isPlus ? prices.pdf_compat_plus : prices.pdf_compat, lang)} · {isPlus ? t.dossier.plusPriceNote : t.dossier.plusDiscountHint}
@@ -212,18 +216,18 @@ export function PlusPage() {
           )}
           {orders.length > 0 && (
             <div className="mt-5">
-              <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-2">{p.yourDossiers}</h3>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-2">{p.yourDossiers}</h3>
               <ul className="space-y-2">
                 {orders.map((o) => (
                   <li key={o.id} className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200/60 dark:border-slate-700/60 bg-slate-50 dark:bg-slate-800/60">
-                    <span className="text-sm text-gray-700 dark:text-gray-200">{dateFmt.format(new Date(o.created_at))}</span>
+                    <span className="text-sm text-slate-700 dark:text-slate-200">{dateFmt.format(new Date(o.created_at))}</span>
                     {o.status === 'paid' ? (
                       <Link href={`${plusHref(lang, '/dossier')}?order=${o.id}`} className={secondaryBtn}>
                         <Download className="w-4 h-4" aria-hidden="true" />
                         {p.downloadAgain}
                       </Link>
                     ) : (
-                      <span className="text-xs text-gray-500">{t.dossier.refunded}</span>
+                      <span className="text-xs text-slate-500">{t.dossier.refunded}</span>
                     )}
                   </li>
                 ))}
@@ -276,7 +280,7 @@ export function PlusSuccessPage() {
   return (
     <Shell title={p.successTitle}>
       <div className={`${card} space-y-4`}>
-        <p role="status" className={state === 'active' ? 'font-semibold text-emerald-700 dark:text-emerald-300' : 'text-gray-700 dark:text-gray-200'}>
+        <p role="status" className={state === 'active' ? 'font-semibold text-emerald-700 dark:text-emerald-300' : 'text-slate-700 dark:text-slate-200'}>
           {state === 'active' ? p.successActive : state === 'pending' ? p.successPending : p.successChecking}
         </p>
         <Link href={plusHref(lang)} className={primaryBtn}>
@@ -294,7 +298,7 @@ export function PlusCancelPage() {
   return (
     <Shell title={t.plus.cancelTitle}>
       <div className={`${card} space-y-4`}>
-        <p className="text-gray-700 dark:text-gray-200">{t.plus.cancelBody}</p>
+        <p className="text-slate-700 dark:text-slate-200">{t.plus.cancelBody}</p>
         <Link href={plusHref(lang)} className={primaryBtn}>
           {t.plus.backToPlus}
         </Link>
@@ -407,7 +411,7 @@ export function DossierDownloadPage() {
 
         {state.kind === 'noOrder' && (
           <>
-            <p className="text-gray-700 dark:text-gray-200">{s.noOrder}</p>
+            <p className="text-slate-700 dark:text-slate-200">{s.noOrder}</p>
             <Link href={plusHref(lang)} className={primaryBtn}>
               {t.plus.backToPlus}
             </Link>
@@ -416,10 +420,10 @@ export function DossierDownloadPage() {
 
         {state.kind === 'needNames' && (
           <form onSubmit={submitNames} className="space-y-3">
-            <p className="text-gray-700 dark:text-gray-200">{s.enterNames}</p>
+            <p className="text-slate-700 dark:text-slate-200">{s.enterNames}</p>
             {(['a', 'b'] as const).map((k, i) => (
               <label key={k} className="block">
-                <span className="block text-sm font-semibold text-gray-800 dark:text-gray-100 mb-1">{i === 0 ? s.name1 : s.name2}</span>
+                <span className="block text-sm font-semibold text-slate-800 dark:text-slate-100 mb-1">{i === 0 ? s.name1 : s.name2}</span>
                 <input
                   dir="rtl"
                   lang="ar"
@@ -427,37 +431,37 @@ export function DossierDownloadPage() {
                   maxLength={80}
                   value={draft[k]}
                   onChange={(e) => setDraft({ ...draft, [k]: e.target.value })}
-                  className="w-full min-h-[44px] px-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white text-lg"
+                  className="w-full min-h-[44px] px-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-lg"
                   data-no-ar
                 />
               </label>
             ))}
             <label className="block">
-              <span className="block text-sm font-semibold text-gray-800 dark:text-gray-100 mb-1">{s.abjadOrder}</span>
+              <span className="block text-sm font-semibold text-slate-800 dark:text-slate-100 mb-1">{s.abjadOrder}</span>
               <select
                 value={draft.system}
                 onChange={(e) => setDraft({ ...draft, system: e.target.value as AbjadSystemName })}
-                className="w-full min-h-[44px] px-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
+                className="w-full min-h-[44px] px-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
               >
                 <option value="Maghribi">{s.maghribi}</option>
                 <option value="Mashriqi">{s.mashriqi}</option>
               </select>
             </label>
-            <p className="text-xs text-gray-500 dark:text-gray-400">{s.namesStayHere}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{s.namesStayHere}</p>
             <button type="submit" className={primaryBtn}>
               {s.download}
             </button>
           </form>
         )}
 
-        {state.kind === 'verifying' && <p role="status" className="text-gray-700 dark:text-gray-200">{s.verifying}</p>}
+        {state.kind === 'verifying' && <p role="status" className="text-slate-700 dark:text-slate-200">{s.verifying}</p>}
 
         {(state.kind === 'ready' || state.kind === 'preparing' || state.kind === 'done') && data && (
           <div className="space-y-4">
-            <p className="text-gray-900 dark:text-white font-semibold" data-no-ar dir="auto">
+            <p className="text-slate-900 dark:text-white font-semibold" data-no-ar dir="auto">
               {data.person1.arabic} · {data.person2.arabic}
             </p>
-            <label className="flex items-center gap-3 min-h-[44px] text-sm text-gray-800 dark:text-gray-100 cursor-pointer">
+            <label className="flex items-center gap-3 min-h-[44px] text-sm text-slate-800 dark:text-slate-100 cursor-pointer">
               <input type="checkbox" checked={includeNames} onChange={(e) => setIncludeNames(e.target.checked)} className="w-5 h-5 shrink-0 accent-purple-600" />
               <span>{s.includeNames}</span>
             </label>
@@ -466,7 +470,7 @@ export function DossierDownloadPage() {
               {state.kind === 'preparing' ? s.preparing : s.download}
             </button>
             {state.kind === 'done' && <p role="status" className="text-sm text-emerald-700 dark:text-emerald-300">{s.ready}</p>}
-            <p className="text-xs text-gray-500 dark:text-gray-400">{s.namesStayHere}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{s.namesStayHere}</p>
           </div>
         )}
 
