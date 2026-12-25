@@ -119,7 +119,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       // User has previously chosen a language - respect their choice
       setLanguage(saved);
       // Sync with cookie for server-side metadata
-      document.cookie = `asrar_lang=${saved};path=/;max-age=31536000;samesite=lax`;
+      document.cookie = `asrar_lang=${saved};path=/;max-age=31536000;samesite=lax${window.location.protocol === 'https:' ? ';secure' : ''}`;
     } else {
       // First time visitor - auto-detect from browser
       const detected = detectBrowserLanguage();
@@ -133,7 +133,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     // Save user's manual preference
     localStorage.setItem('preferred-language', lang);
     // Sync with cookie for server-side metadata (OG tags)
-    document.cookie = `asrar_lang=${lang};path=/;max-age=31536000;samesite=lax`;
+    document.cookie = `asrar_lang=${lang};path=/;max-age=31536000;samesite=lax${window.location.protocol === 'https:' ? ';secure' : ''}`;
     // Toggle on a page with a French mirror: move to the matching URL.
     syncUrlWithLanguage(lang);
   };

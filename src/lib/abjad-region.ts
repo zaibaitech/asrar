@@ -104,7 +104,7 @@ const PREF_COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 1 year
 
 type CookieReader = { get(name: string): { value: string } | undefined };
 type CookieWriter = {
-  set(name: string, value: string, options: { path: string; maxAge: number; sameSite: 'lax' }): void;
+  set(name: string, value: string, options: { path: string; maxAge: number; sameSite: 'lax'; secure?: boolean }): void;
 };
 
 /**
@@ -124,13 +124,15 @@ export function applyAbjadRegionDefaultCookie(
     path: '/',
     maxAge: REGION_COOKIE_MAX_AGE,
     sameSite: 'lax',
+    // Secure everywhere except local http dev. Not HttpOnly: the client reads this default.
+    secure: process.env.NODE_ENV === 'production',
   });
 }
 
 export function writeAbjadPrefCookie(system: AbjadSystemTitle): void {
   try {
     if (typeof document === 'undefined') return;
-    document.cookie = `${ABJAD_PREF_COOKIE}=${systemTitleToKey(system)};path=/;max-age=${PREF_COOKIE_MAX_AGE};samesite=lax`;
+    document.cookie = `${ABJAD_PREF_COOKIE}=${systemTitleToKey(system)};path=/;max-age=${PREF_COOKIE_MAX_AGE};samesite=lax${location.protocol === 'https:' ? ';secure' : ''}`;
   } catch {
     // private mode: the in-memory choice still applies
   }
