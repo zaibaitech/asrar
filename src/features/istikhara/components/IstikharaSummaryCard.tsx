@@ -3,6 +3,9 @@
 import React, { useEffect, useState } from "react";
 import { useLanguage } from "../../../contexts/LanguageContext";
 import { AbjadSystemUsedNote } from "../../../components/AbjadSystemUsedNote";
+import { useAbjad } from "../../../contexts/AbjadContext";
+import { CalculationTrace } from "../../ilmHisab/CalculationTrace";
+import { burjTrace } from "../../ilmHisab/calculators";
 import { translations } from "../../../lib/translations";
 import { getCurrentLunarMansion, type CurrentMansion } from "../../../lib/lunarMansions";
 import type { IstikharaCalculationResult } from "../types";
@@ -60,6 +63,7 @@ interface IstikhSummaryCardProps {
  * - Personality traits summary
  */
 export function IstikharaSummaryCard({ result }: IstikhSummaryCardProps) {
+  const { abjad } = useAbjad();
   const { language } = useLanguage();
   const profile = result.burujProfile;
   const elementKey = profile.element.toLowerCase() as "fire" | "earth" | "air" | "water";
@@ -540,8 +544,15 @@ export function IstikharaSummaryCard({ result }: IstikhSummaryCardProps) {
           </div>
 
           {result.calculationMethod !== 'birth-date' && result.combinedTotal > 0 && (
-            <div className="text-center -mt-2">
+            <div className="text-center -mt-2 space-y-2">
               <AbjadSystemUsedNote variant="onDark" />
+              {result.personName && result.motherName ? (
+                <div className="mx-auto max-w-md text-start">
+                  <CalculationTrace
+                    trace={burjTrace(result.personName, result.motherName, result.personTotal, result.motherTotal, abjad)}
+                  />
+                </div>
+              ) : null}
             </div>
           )}
 

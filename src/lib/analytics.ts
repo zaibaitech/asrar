@@ -28,6 +28,10 @@ export const TOOLS = [
   'divine_names',
   'dhikr',
   'ramadan',
+  // Asrār Plus — classical ʿIlm al-Ḥisāb toolkit (Phase 1).
+  'greatest_name',
+  'surah_for_need',
+  'ghalib_wal_maghlub',
 ] as const;
 export type Tool = (typeof TOOLS)[number];
 

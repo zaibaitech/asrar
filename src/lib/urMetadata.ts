@@ -229,6 +229,35 @@ export const UR_META: Readonly<Record<string, UrMeta>> = {
       ur: "ناموں کے کلاسیکی ابجدی موازنے اور غور و فکر کی اپنی دستاویز ڈاؤن لوڈ کریں۔ یہ آپ کی ڈیوائس پر بنتی ہے؛ نام کہیں نہیں بھیجے جاتے۔",
     },
   },
+  // Asrār Plus — classical ʿIlm al-Ḥisāb study toolkit (Phase 1), noindex.
+  "/plus/ilm-al-hisab": {
+    title: { en: "Classical ʿIlm al-Ḥisāb study toolkit (Asrār Plus)", ur: "کلاسیکی علمِ حساب کے مطالعے کے اوزار (اسرار پلس)" },
+    description: {
+      en: "Traditional 99 Names pairing, Qur'an sūrah pairing and Ghālib wal-Maghlūb, with every step shown. For historical study and reflection — only Allah knows the unseen.",
+      ur: "اسمائے حسنیٰ کا روایتی ابجدی جوڑ، قرآن کی سورت کا روایتی جوڑ اور غالب و مغلوب، ہر مرحلے کے ساتھ۔ تاریخی مطالعے اور غور و فکر کے لیے — غیب کا علم صرف اللہ کو ہے۔",
+    },
+  },
+  "/plus/ilm-al-hisab/greatest-name": {
+    title: { en: "Traditional \"Ismullāhil Aʿẓam\" Calculation (Abjad)", ur: "روایتی «اسمِ اعظم» حساب (ابجد)" },
+    description: {
+      en: "Pairs one of the 99 Names with your name and your mother's name using a classical abjad method, with every step shown. Cultural study and personal dhikr suggestion, not from the Sunnah.",
+      ur: "روایتی ابجدی طریقے سے آپ کے اور والدہ کے نام کے مطابق اسمائے حسنیٰ میں سے ایک نام، ہر مرحلے کے ساتھ۔ مطالعے اور ذاتی ذکر کی تجویز، سنت سے ثابت نہیں۔",
+    },
+  },
+  "/plus/ilm-al-hisab/surah-for-need": {
+    title: { en: "Qur'an Sūrah Pairing (Traditional Abjad)", ur: "قرآن کی سورت کا روایتی ابجدی جوڑ" },
+    description: {
+      en: "Selects a sūrah using a classical abjad formula (name, mother's name, Hijri day and intention) and shows the whole sūrah text (Tanzil). A traditional exercise, not a Sunnah prescription.",
+      ur: "روایتی ابجدی طریقے (نام، والدہ کا نام، ہجری دن اور نیت) سے ایک سورت، پوری سورت کے متن (تنزیل) کے ساتھ۔ روایتی طریقہ، سنت سے ثابت تخصیص نہیں۔",
+    },
+  },
+  "/plus/ilm-al-hisab/ghalib-wal-maghlub": {
+    title: { en: "Ghālib wal-Maghlūb (historical study)", ur: "غالب و مغلوب (تاریخی مطالعہ)" },
+    description: {
+      en: "A historical abjad-remainder exercise from classical manuscripts, shown for study only, with every step shown. Not for predicting outcomes or making decisions.",
+      ur: "کلاسیکی مخطوطات کا تاریخی ابجدی باقی کا تمرینی حساب، صرف مطالعے کے لیے، ہر مرحلے کے ساتھ۔ نتائج کی پیش گوئی یا فیصلوں کے لیے نہیں۔",
+    },
+  },
 };
 
 /**
