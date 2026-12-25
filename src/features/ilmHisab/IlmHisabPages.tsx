@@ -135,7 +135,9 @@ function ToolPage({
         <BackToToolkit lang={ctx.lang} s={ctx.s} />
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm font-semibold text-purple-700 dark:text-purple-300">{t.subtitle}</p>
+            {t.subtitle ? (
+              <p className="text-sm font-semibold text-purple-700 dark:text-purple-300">{t.subtitle}</p>
+            ) : null}
             <PlusBadge s={ctx.s} />
           </div>
           <p className="leading-relaxed text-slate-700 dark:text-slate-300">{t.description}</p>
@@ -191,7 +193,9 @@ export function IlmHisabHubPage() {
                     <span className="font-bold text-slate-900 dark:text-white">{s[key].title}</span>
                     <PlusBadge s={s} />
                   </span>
-                  <span className="block text-sm font-medium text-purple-700 dark:text-purple-300">{s[key].subtitle}</span>
+                  {s[key].subtitle ? (
+                    <span className="block text-sm font-medium text-purple-700 dark:text-purple-300">{s[key].subtitle}</span>
+                  ) : null}
                   <span className="block text-sm leading-relaxed text-slate-600 dark:text-slate-300">{s[key].description}</span>
                 </span>
               </Link>

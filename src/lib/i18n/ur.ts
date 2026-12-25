@@ -148,7 +148,7 @@ export const ur: DeepPartial<typeof en> = {
   // Sprint 2 (Dec 2026): Asrār Plus, checkout and the Name Comparison Dossier (PDF). Reviewed by the Language Reviewer and the Islamic Scholar, Dec 2026 (docs/i18n/ur-review.md, Sprint 2 strings): plus.autoRenewNote (new), dossier.noOrder, dossier.plusPriceNote, dossier.conventionNote, dossier.elementsNote and savedProfiles.limitReachedPlus have the reviewers' wording; the rest passed unchanged.
   plus: {
     title: "اسرار پلس",
-    intro: "اسرار کی مدد کریں اور چند اضافی سہولتیں حاصل کریں۔ تمام موجودہ کیلکولیٹر سب کے لیے مفت رہتے ہیں اور نتیجہ وہی رہتا ہے؛ پلس کلاسیکی علمِ حساب کے اوزار شامل کرتا ہے۔",
+    intro: "اسرار کی مدد کریں اور چند اضافی سہولتیں حاصل کریں۔ تمام موجودہ کیلکولیٹر سب کے لیے مفت رہتے ہیں اور نتیجہ وہی رہتا ہے؛ پلس کلاسیکی علمِ حساب کے مطالعے کے اوزار شامل کرتا ہے۔",
     free: "مفت",
     plus: "اسرار پلس",
     featureProfiles: "محفوظ خاندانی پروفائلز",
@@ -161,10 +161,10 @@ export const ur: DeepPartial<typeof en> = {
     pdfFree: "عام قیمت",
     pdfPlus: "50٪ رعایت",
     // ʿIlm al-Ḥisāb toolkit row (Phase 1). AR/UR: DRAFT, pending Language Reviewer PASS.
-    featureHisab: "کلاسیکی علمِ حساب کے اوزار",
+    featureHisab: "کلاسیکی علمِ حساب کے مطالعے کے اوزار",
     hisabFree: "نمونے کے ناموں کے ساتھ جھلک، اور مرحلہ وار حساب",
-    hisabPlus: "اسمِ اعظم، حاجت کے لیے سورت اور غالب و مغلوب آپ کے ناموں کے ساتھ",
-    hisabOpen: "علمِ حساب کے اوزار کھولیں",
+    hisabPlus: "اسمائے حسنیٰ کا روایتی ابجدی جوڑ، قرآن کی سورت کا روایتی جوڑ اور غالب و مغلوب آپ کے ناموں کے ساتھ",
+    hisabOpen: "علمِ حساب کے مطالعے کے اوزار کھولیں",
     monthly: "ماہانہ",
     annual: "سالانہ",
     perMonth: "{price} ماہانہ",

@@ -1,8 +1,8 @@
 /**
  * Strings for the classical ʿIlm al-Ḥisāb toolkit (Asrār Plus, Phase 1).
  *
- * EN is the source. FR is a draft. AR and UR are DRAFTS PENDING Language
- * Reviewer PASS (listed in the PR) — do not mark them reviewed here.
+ * EN is the source. FR is a draft. AR and UR follow the Language Reviewer
+ * and Islamic Scholar wording for this toolkit.
  * Never use عنصري / عنصرية / عناصري. Ghālib wording only (prevailing / prevailed-over), never a survival verdict.
  */
 import type { MatterType, TraceLabel, TraceNote } from './calculators';
@@ -67,14 +67,15 @@ export interface HisabStrings {
 }
 
 const EN: HisabStrings = {
-  toolkit: 'Classical ʿIlm al-Ḥisāb toolkit',
+  toolkit: 'Classical ʿIlm al-Ḥisāb study toolkit',
   hubIntro:
     'Three classical calculations from the ʿIlm al-Ḥisāb tradition, worked out with Asrār’s own Abjad totals and the letter table you chose (Mashriqi or Maghribi). Each result shows every step.',
-  disclaimer: 'Traditional numerical science for study and reflection — only Allah knows the unseen.',
+  disclaimer:
+    'Classical numerical tradition for historical study and reflection only — not prediction or a religious ruling. Only Allah knows the unseen.',
   leadIn: 'According to the traditional calculation…',
   plusBadge: 'Asrār Plus',
   open: 'Open',
-  backToToolkit: 'ʿIlm al-Ḥisāb toolkit',
+  backToToolkit: 'ʿIlm al-Ḥisāb study toolkit',
   yourName: 'Your name (Arabic)',
   motherName: 'Your mother’s name (Arabic)',
   calculate: 'Calculate',
@@ -112,17 +113,19 @@ const EN: HisabStrings = {
     burjRange: 'Reduced to the 12 burūj: a total that is an exact multiple gives 12 (Pisces).',
   },
   greatest: {
-    title: 'The Greatest Name',
+    title: 'Traditional "Ismullāhil Aʿẓam" Calculation (Abjad)',
     subtitle: 'Ismullāhil Aʿẓam',
-    description: 'Finds one of the 99 Names from your name and your mother’s name, with the traditional recitation count.',
+    description:
+      'Pairs one of the 99 Names with your name and your mother’s name using a classical abjad method, along with its traditional count. This is a cultural study and personal dhikr suggestion — neither the pairing nor the count is from the Sunnah, and all of Allah’s Names may be called upon in any number.',
     position: 'Name {n} of 99',
     recitation: 'Recitation count',
     recitationNote: 'The Abjad value of the Name × 55.',
   },
   surah: {
-    title: 'Qur’an Sūrah for a Need',
+    title: 'Qur’an Sūrah Pairing (Traditional Abjad)',
     subtitle: 'Qaḍāʾ al-Ḥājah',
-    description: 'Finds a sūrah from your name, your mother’s name, the Hijri day and your intention, and shows the whole sūrah.',
+    description:
+      'Selects a sūrah using a classical abjad formula (name, mother’s name, Hijri day, and intention) and displays the complete sūrah for recitation. This selection is a traditional exercise, not a Sunnah prescription or a guarantee; all of the Qur’an is blessed, and needs are fulfilled by Allah alone through sincere duʿāʾ and effort.',
     prayerDate: 'Date of the prayer',
     intention: 'Your intention (Arabic)',
     intentionPlaceholder: 'e.g. الزواج',
@@ -136,34 +139,36 @@ const EN: HisabStrings = {
   },
   ghalib: {
     title: 'Ghālib wal-Maghlūb',
-    subtitle: 'Victor & Vanquished',
-    description: 'The classical reckoning of the prevailing and the prevailed-over side, for a decision, a business matter, a contest or a dispute.',
+    subtitle: 'Classical table terms (historical study)',
+    description:
+      'A historical abjad-remainder exercise found in classical manuscripts, shown for study only — never use it to predict outcomes or make decisions. For real decisions, rely on istikhāra, sound counsel (mashwara), and due diligence.',
     matter: 'The matter (Arabic)',
     matterPlaceholder: 'e.g. العمل',
     matterType: 'Type of matter',
     types: { decision: 'Decision', business: 'Business', contest: 'Contest or sport', dispute: 'Dispute' },
     afterMaghrib: 'It is after Maghrib (the Islamic day has begun)',
-    sideGhalib: 'Ghālib — the prevailing side (favourable in the tradition)',
-    sideMaghlub: 'Maghlūb — the prevailed-over side (unfavourable in the tradition)',
+    sideGhalib: 'Ghālib — classical table term (historical study only, not a prediction)',
+    sideMaghlub: 'Maghlūb — classical table term (historical study only, not a prediction)',
     resultNumber: 'Result {n} of 30',
     headingFor: {
-      decision: 'For a decision',
-      business: 'For a business matter',
-      contest: 'For a contest or sport',
-      dispute: 'For a dispute',
+      decision: 'Decision',
+      business: 'Business',
+      contest: 'Contest or sport',
+      dispute: 'Dispute',
     },
   },
 };
 
 const FR: HisabStrings = {
-  toolkit: 'Outils classiques de ʿIlm al-Ḥisāb',
+  toolkit: 'Outils d’étude classiques de ʿIlm al-Ḥisāb',
   hubIntro:
     'Trois calculs classiques de la tradition de ʿIlm al-Ḥisāb, faits avec les totaux Abjad d’Asrār et la table de lettres que vous avez choisie (mashriqi ou maghribi). Chaque résultat montre toutes les étapes.',
-  disclaimer: 'Science numérique traditionnelle, pour l’étude et la réflexion — seul Allah connaît l’invisible.',
+  disclaimer:
+    'Tradition numérique classique, pour l’étude historique et la réflexion uniquement — ni prédiction ni avis religieux. Seul Allah connaît l’invisible.',
   leadIn: 'Selon le calcul traditionnel…',
   plusBadge: 'Asrār Plus',
   open: 'Ouvrir',
-  backToToolkit: 'Outils de ʿIlm al-Ḥisāb',
+  backToToolkit: 'Outils d’étude de ʿIlm al-Ḥisāb',
   yourName: 'Votre prénom (en arabe)',
   motherName: 'Le prénom de votre mère (en arabe)',
   calculate: 'Calculer',
@@ -201,17 +206,19 @@ const FR: HisabStrings = {
     burjRange: 'Ramené aux 12 burūj : un total multiple exact donne 12 (Poissons).',
   },
   greatest: {
-    title: 'Le Nom suprême',
+    title: 'Calcul traditionnel « Ismullāhil Aʿẓam » (Abjad)',
     subtitle: 'Ismullāhil Aʿẓam',
-    description: 'Trouve l’un des 99 Noms à partir de votre prénom et de celui de votre mère, avec le nombre de récitations traditionnel.',
+    description:
+      'Associe l’un des 99 Noms à votre prénom et à celui de votre mère selon une méthode abjad classique, avec son nombre traditionnel. Il s’agit d’une étude culturelle et d’une suggestion de dhikr personnel — ni cette association ni ce nombre ne proviennent de la Sunna, et tous les Noms d’Allah peuvent être invoqués sans nombre fixé.',
     position: 'Nom {n} sur 99',
     recitation: 'Nombre de récitations',
     recitationNote: 'La valeur Abjad du Nom × 55.',
   },
   surah: {
-    title: 'Sourate du Coran pour un besoin',
+    title: 'Association de sourate du Coran (abjad traditionnel)',
     subtitle: 'Qaḍāʾ al-Ḥājah',
-    description: 'Trouve une sourate à partir de votre prénom, de celui de votre mère, du jour hégirien et de votre intention, et affiche la sourate entière.',
+    description:
+      'Sélectionne une sourate selon une formule abjad classique (prénom, prénom de la mère, jour hégirien et intention) et affiche la sourate entière pour la récitation. Ce choix est un exercice traditionnel, ni une prescription de la Sunna ni une garantie ; tout le Coran est béni, et les besoins sont exaucés par Allah seul par l’invocation sincère et l’effort.',
     prayerDate: 'Date de la prière',
     intention: 'Votre intention (en arabe)',
     intentionPlaceholder: 'ex. الزواج',
@@ -225,35 +232,35 @@ const FR: HisabStrings = {
   },
   ghalib: {
     title: 'Ghālib wal-Maghlūb',
-    subtitle: 'Le vainqueur et le vaincu',
-    description: 'Le calcul classique du côté qui l’emporte et du côté qui cède, pour une décision, une affaire, une compétition ou un différend.',
+    subtitle: 'Termes du tableau classique (étude historique)',
+    description:
+      'Un exercice historique de reste abjad issu des manuscrits classiques, présenté uniquement pour l’étude — ne l’utilisez jamais pour prédire un résultat ni prendre une décision. Pour vos décisions réelles, appuyez-vous sur l’istikhāra, le bon conseil (mashwara) et la diligence.',
     matter: 'L’affaire (en arabe)',
     matterPlaceholder: 'ex. العمل',
     matterType: 'Type d’affaire',
     types: { decision: 'Décision', business: 'Affaires', contest: 'Compétition ou sport', dispute: 'Différend' },
     afterMaghrib: 'C’est après le Maghrib (le jour islamique a commencé)',
-    sideGhalib: 'Ghālib — le côté qui l’emporte (favorable dans la tradition)',
-    sideMaghlub: 'Maghlūb — le côté qui cède (défavorable dans la tradition)',
+    sideGhalib: 'Ghālib — terme du tableau classique (étude historique uniquement, pas une prédiction)',
+    sideMaghlub: 'Maghlūb — terme du tableau classique (étude historique uniquement, pas une prédiction)',
     resultNumber: 'Résultat {n} sur 30',
     headingFor: {
-      decision: 'Pour une décision',
-      business: 'Pour une affaire',
-      contest: 'Pour une compétition ou un sport',
-      dispute: 'Pour un différend',
+      decision: 'Décision',
+      business: 'Affaires',
+      contest: 'Compétition ou sport',
+      dispute: 'Différend',
     },
   },
 };
 
-// AR: DRAFT — pending Language Reviewer PASS.
 const AR: HisabStrings = {
-  toolkit: 'أدوات علم الحساب الكلاسيكية',
+  toolkit: 'أدوات دراسة علم الحساب الكلاسيكية',
   hubIntro:
     'ثلاثة حسابات كلاسيكية من تراث علم الحساب، تُحسب بمجاميع الأبجد في «أسرار» وبجدول الحروف الذي اخترته (المشرقي أو المغربي). وتُعرض كل خطوة مع كل نتيجة.',
-  disclaimer: 'علم عددي تقليدي للدراسة والتأمّل — ولا يعلم الغيب إلا الله.',
+  disclaimer: 'موروث عددي تقليدي للدراسة والتأمّل فقط — ليس تنبّؤًا ولا حكمًا شرعيًا، ولا يعلم الغيب إلا الله.',
   leadIn: 'بحسب الحساب التقليدي…',
   plusBadge: 'أسرار بلس',
   open: 'افتح',
-  backToToolkit: 'أدوات علم الحساب',
+  backToToolkit: 'أدوات دراسة علم الحساب',
   yourName: 'اسمك (بالعربية)',
   motherName: 'اسم والدتك (بالعربية)',
   calculate: 'احسب',
@@ -265,7 +272,7 @@ const AR: HisabStrings = {
   checking: 'جارٍ التحقق من اشتراكك…',
   howCalculated: 'كيف حُسبت هذه النتيجة',
   showWorking: 'إظهار التفاصيل',
-  totalBeforeReduction: 'المجموع قبل الطرح',
+  totalBeforeReduction: 'المجموع قبل الردّ',
   reduceLine: '{total} يُرَدّ إلى 1–{n} ← {result}',
   multiplyLine: '{a} × {b} = {result}',
   hijriDayValue: 'اليوم الهجري {day}',
@@ -291,23 +298,25 @@ const AR: HisabStrings = {
     burjRange: 'يُرَدّ إلى البروج الـ12: المجموع الذي يقبل القسمة تمامًا يعطي 12 (الحوت).',
   },
   greatest: {
-    title: 'الاسم الأعظم',
-    subtitle: 'Ismullāhil Aʿẓam',
-    description: 'يستخرج اسمًا من الأسماء الحسنى الـ99 من اسمك واسم والدتك، مع عدد الذكر التقليدي.',
+    title: 'حساب تراثي «اسم الله الأعظم» (أبجد)',
+    subtitle: '',
+    description:
+      'يربط أحد أسماء الله الحسنى باسمك واسم والدتك وفق طريقة أبجدية تراثية مع العدد المذكور فيها. هذا للدراسة والتأمّل واقتراح للذكر الشخصي؛ فهذا الربط والعدد ليسا من السُّنّة، ويجوز الدعاء بأسماء الله جميعها بأي عدد.',
     position: 'الاسم {n} من 99',
     recitation: 'عدد الذكر',
     recitationNote: 'القيمة الأبجدية للاسم × 55.',
   },
   surah: {
-    title: 'سورة من القرآن لقضاء الحاجة',
+    title: 'اقتران سورة من القرآن (أبجد تراثي)',
     subtitle: 'قضاء الحاجة',
-    description: 'يستخرج سورة من اسمك واسم والدتك واليوم الهجري ونيّتك، ويعرض السورة كاملة.',
+    description:
+      'يختار سورةً وفق حساب أبجدي تراثي (الاسم واسم الأم واليوم الهجري والنيّة) ويعرض السورة كاملةً للتلاوة. هذا الاختيار تمرين تراثي لا تخصيصًا شرعيًا ولا ضمانًا؛ فالقرآن كلّه بركة، وقضاء الحاجات بيد الله وحده بالدعاء الصادق والأخذ بالأسباب.',
     prayerDate: 'تاريخ الصلاة',
     intention: 'نيّتك (بالعربية)',
     intentionPlaceholder: 'مثلًا: الزواج',
     chipsLabel: 'نيّات شائعة',
     result: 'السورة {n}: {name}',
-    ayat: '{n} آية',
+    ayat: 'عدد الآيات: {n}',
     loading: 'جارٍ تحميل السورة…',
     loadError: 'تعذّر تحميل نص السورة. يُرجى المحاولة مرة أخرى.',
     attribution: 'نص القرآن: مشروع تنزيل (tanzil.net)، CC BY 3.0',
@@ -315,47 +324,48 @@ const AR: HisabStrings = {
   },
   ghalib: {
     title: 'الغالب والمغلوب',
-    subtitle: 'Ghālib wal-Maghlūb',
-    description: 'الحساب الكلاسيكي للجهة الغالبة والجهة المغلوبة، في قرار أو تجارة أو منافسة أو خصومة.',
+    subtitle: '',
+    description:
+      'تمرين تاريخي لحساب الباقي الأبجدي ورد في المخطوطات التراثية، يُعرض للدراسة فقط — ولا يُستعمل أبدًا للتنبّؤ بالنتائج أو اتخاذ القرارات. وفي القرارات الحقيقية يُعتمد على الاستخارة والمشورة والأخذ بالأسباب.',
     matter: 'الأمر (بالعربية)',
     matterPlaceholder: 'مثلًا: العمل',
     matterType: 'نوع الأمر',
     types: { decision: 'قرار', business: 'تجارة', contest: 'منافسة أو رياضة', dispute: 'خصومة' },
     afterMaghrib: 'الوقت بعد المغرب (بدأ اليوم الإسلامي)',
-    sideGhalib: 'غالب — الجهة الغالبة (محمودة في التراث)',
-    sideMaghlub: 'مغلوب — الجهة المغلوبة (غير محمودة في التراث)',
+    sideGhalib: 'غالب — مصطلح الجدول التراثي (للدراسة التاريخية فقط، وليس تنبّؤًا)',
+    sideMaghlub: 'مغلوب — مصطلح الجدول التراثي (للدراسة التاريخية فقط، وليس تنبّؤًا)',
     resultNumber: 'النتيجة {n} من 30',
     headingFor: {
-      decision: 'في قرار',
-      business: 'في أمر تجاري',
-      contest: 'في منافسة أو رياضة',
-      dispute: 'في خصومة',
+      decision: 'قرار',
+      business: 'أمر تجاري',
+      contest: 'منافسة أو رياضة',
+      dispute: 'خصومة',
     },
   },
 };
 
-// UR: DRAFT — pending Language Reviewer PASS.
 const UR: HisabStrings = {
-  toolkit: 'کلاسیکی علمِ حساب کے اوزار',
+  toolkit: 'کلاسیکی علمِ حساب کے مطالعے کے اوزار',
   hubIntro:
     'علمِ حساب کی روایت سے تین کلاسیکی حساب، اسرار کے اپنے ابجدی مجموعوں اور آپ کے منتخب کردہ حروف کے جدول (مشرقی یا مغربی) کے ساتھ۔ ہر نتیجے کے ساتھ ہر مرحلہ دکھایا جاتا ہے۔',
-  disclaimer: 'روایتی عددی علم، مطالعے اور غور و فکر کے لیے — غیب کا علم صرف اللہ کو ہے۔',
+  disclaimer:
+    'روایتی عددی طریقہ، صرف مطالعے اور غور و فکر کے لیے — یہ پیش گوئی یا شرعی حکم نہیں، غیب کا علم صرف اللہ کو ہے۔',
   leadIn: 'روایتی حساب کے مطابق…',
   plusBadge: 'اسرار پلس',
   open: 'کھولیں',
-  backToToolkit: 'علمِ حساب کے اوزار',
+  backToToolkit: 'علمِ حساب کے مطالعے کے اوزار',
   yourName: 'آپ کا نام (عربی میں)',
   motherName: 'آپ کی والدہ کا نام (عربی میں)',
   calculate: 'حساب کریں',
   sample: 'نمونہ',
-  sampleNote: 'نمونے کے ناموں محمد اور فاطمة کے ساتھ جھلک۔',
+  sampleNote: 'نمونے کے ناموں محمد اور فاطمہ کے ساتھ جھلک۔',
   lockedTitle: 'اسرار پلس کا حصہ',
   lockedBody: 'اسرار پلس کے ساتھ آپ یہ حساب اپنے ناموں سے کر سکتے ہیں۔ مرحلہ وار حساب سب کے لیے مفت رہتا ہے۔',
   unlock: 'اسرار پلس دیکھیں',
   checking: 'آپ کا پلان دیکھا جا رہا ہے…',
   howCalculated: 'یہ نتیجہ کیسے نکالا گیا',
   showWorking: 'تفصیل دکھائیں',
-  totalBeforeReduction: 'تفریق سے پہلے کا مجموعہ',
+  totalBeforeReduction: 'تخفیف سے پہلے کا مجموعہ',
   reduceLine: '{total} کو 1–{n} تک لایا گیا ← {result}',
   multiplyLine: '{a} × {b} = {result}',
   hijriDayValue: 'ہجری تاریخ {day}',
@@ -381,17 +391,19 @@ const UR: HisabStrings = {
     burjRange: '12 بروج تک لایا گیا: جو مجموعہ پورا تقسیم ہو وہ 12 (حوت) دیتا ہے۔',
   },
   greatest: {
-    title: 'اسمِ اعظم',
-    subtitle: 'Ismullāhil Aʿẓam',
-    description: 'آپ کے نام اور آپ کی والدہ کے نام سے اسمائے حسنیٰ میں سے ایک اسم، روایتی تعدادِ ذکر کے ساتھ۔',
+    title: 'روایتی «اسمِ اعظم» حساب (ابجد)',
+    subtitle: '',
+    description:
+      'روایتی ابجدی طریقے سے آپ کے اور والدہ کے نام کے مطابق اسمائے حسنیٰ میں سے ایک نام اور روایتی تعداد دکھاتا ہے۔ یہ صرف مطالعے اور ذاتی ذکر کی تجویز ہے؛ نہ یہ نسبت سنت سے ثابت ہے اور نہ یہ تعداد، اللہ کے تمام نام کسی بھی تعداد میں پڑھے جا سکتے ہیں۔',
     position: '99 میں سے اسم نمبر {n}',
     recitation: 'تعدادِ ذکر',
     recitationNote: 'اسم کی ابجدی قیمت × 55۔',
   },
   surah: {
-    title: 'حاجت کے لیے قرآن کی سورت',
-    subtitle: 'قضاء الحاجة',
-    description: 'آپ کے نام، والدہ کے نام، ہجری تاریخ اور آپ کی نیت سے ایک سورت، اور پوری سورت کا متن۔',
+    title: 'قرآن کی سورت کا روایتی ابجدی جوڑ',
+    subtitle: 'قضائے حاجت',
+    description:
+      'روایتی ابجدی طریقے (نام، والدہ کا نام، ہجری دن اور نیت) سے ایک سورت منتخب کرتا ہے اور تلاوت کے لیے مکمل سورت دکھاتا ہے۔ یہ انتخاب صرف روایتی طریقہ ہے، سنت سے ثابت تخصیص یا ضمانت نہیں؛ پورا قرآن بابرکت ہے اور حاجات صرف اللہ کے حکم سے، سچی دعا اور تدبیر سے پوری ہوتی ہیں۔',
     prayerDate: 'نماز کی تاریخ',
     intention: 'آپ کی نیت (عربی میں)',
     intentionPlaceholder: 'مثلاً: الزواج',
@@ -405,21 +417,22 @@ const UR: HisabStrings = {
   },
   ghalib: {
     title: 'غالب و مغلوب',
-    subtitle: 'Ghālib wal-Maghlūb',
-    description: 'غالب اور مغلوب فریق کا کلاسیکی حساب، کسی فیصلے، کاروبار، مقابلے یا تنازع کے لیے۔',
+    subtitle: '',
+    description:
+      'کلاسیکی مخطوطات میں ملنے والا ایک تاریخی ابجدی باقی کا تمرینی حساب، جو صرف مطالعے کے لیے دکھایا گیا ہے — اسے کبھی نتائج کی پیش گوئی یا فیصلوں کے لیے استعمال نہ کریں۔ حقیقی فیصلوں کے لیے استخارہ، مشورے اور تدبیر پر بھروسہ کریں۔',
     matter: 'معاملہ (عربی میں)',
     matterPlaceholder: 'مثلاً: العمل',
     matterType: 'معاملے کی قسم',
     types: { decision: 'فیصلہ', business: 'کاروبار', contest: 'مقابلہ یا کھیل', dispute: 'تنازع' },
     afterMaghrib: 'مغرب کے بعد کا وقت ہے (اسلامی دن شروع ہو چکا ہے)',
-    sideGhalib: 'غالب — غالب آنے والا فریق (روایت میں موافق)',
-    sideMaghlub: 'مغلوب — مغلوب ہونے والا فریق (روایت میں ناموافق)',
+    sideGhalib: 'غالب — روایتی جدول کی اصطلاح (صرف تاریخی مطالعے کے لیے، پیش گوئی نہیں)',
+    sideMaghlub: 'مغلوب — روایتی جدول کی اصطلاح (صرف تاریخی مطالعے کے لیے، پیش گوئی نہیں)',
     resultNumber: '30 میں سے نتیجہ {n}',
     headingFor: {
-      decision: 'کسی فیصلے کے لیے',
-      business: 'کسی کاروباری معاملے کے لیے',
-      contest: 'کسی مقابلے یا کھیل کے لیے',
-      dispute: 'کسی تنازع کے لیے',
+      decision: 'فیصلہ',
+      business: 'کاروبار',
+      contest: 'مقابلہ یا کھیل',
+      dispute: 'تنازع',
     },
   },
 };

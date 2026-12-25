@@ -3246,7 +3246,7 @@ AVEC cette connaissance, ils comprennent : "Nous essayons tous les deux de nous 
   // Sprint 2 (Dec 2026): Asrār Plus, paiement et le Dossier de comparaison des noms (PDF). Relu par l'Islamic Scholar, déc. 2026.
   plus: {
     title: "Asrār Plus",
-    intro: "Soutenez Asrār et débloquez quelques extras. Tous les calculateurs existants restent gratuits pour tous et donnent le même résultat ; Plus ajoute les outils classiques de ʿIlm al-Ḥisāb.",
+    intro: "Soutenez Asrār et débloquez quelques extras. Tous les calculateurs existants restent gratuits pour tous et donnent le même résultat ; Plus ajoute les outils d’étude classiques de ʿIlm al-Ḥisāb.",
     free: "Gratuit",
     plus: "Asrār Plus",
     featureProfiles: "Profils familiaux enregistrés",
@@ -3259,10 +3259,10 @@ AVEC cette connaissance, ils comprennent : "Nous essayons tous les deux de nous 
     pdfFree: "Prix standard",
     pdfPlus: "50 % de réduction",
     // ʿIlm al-Ḥisāb toolkit row (Phase 1).
-    featureHisab: "Outils classiques de ʿIlm al-Ḥisāb",
+    featureHisab: "Outils d’étude classiques de ʿIlm al-Ḥisāb",
     hisabFree: "Aperçu avec des prénoms d’exemple, et le calcul pas à pas",
-    hisabPlus: "Le Nom suprême, la Sourate pour un besoin et Ghālib wal-Maghlūb avec vos prénoms",
-    hisabOpen: "Ouvrir les outils de ʿIlm al-Ḥisāb",
+    hisabPlus: "Association traditionnelle des 99 Noms, association de sourate du Coran et Ghālib wal-Maghlūb avec vos prénoms",
+    hisabOpen: "Ouvrir les outils d’étude de ʿIlm al-Ḥisāb",
     monthly: "Mensuel",
     annual: "Annuel",
     perMonth: "{price} par mois",

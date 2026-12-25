@@ -74,12 +74,19 @@ describe('i18n', () => {
       return acc;
     }, {});
 
-  it('every key exists in EN/FR/AR/UR and is non-empty', () => {
+  it('every key exists in EN/FR/AR/UR; AR/UR Latin subtitles may be empty', () => {
     const en = Object.keys(flatten(HISAB_STRINGS.en)).sort();
+    const optionalEmpty = new Set(['greatest.subtitle', 'ghalib.subtitle']);
     for (const l of langs) {
       const f = flatten(HISAB_STRINGS[l]);
       expect(Object.keys(f).sort(), l).toEqual(en);
-      for (const [k, v] of Object.entries(f)) expect(v.trim(), `${l}.${k}`).not.toBe('');
+      for (const [k, v] of Object.entries(f)) {
+        if ((l === 'ar' || l === 'ur') && optionalEmpty.has(k)) {
+          expect(v, `${l}.${k}`).toBe('');
+          continue;
+        }
+        expect(v.trim(), `${l}.${k}`).not.toBe('');
+      }
     }
     for (const l of langs) {
       const p = (rawTranslations[l] as { plus: Record<string, string> }).plus;
@@ -87,15 +94,53 @@ describe('i18n', () => {
     }
   });
 
-  it('the /plus intro says existing calculators stay free and Plus adds the toolkit', () => {
+  it('the /plus intro says existing calculators stay free and Plus adds the study toolkit', () => {
     expect(rawTranslations.en.plus.intro).toMatch(/existing calculator stays free/);
-    expect(rawTranslations.en.plus.intro).toMatch(/ʿIlm al-Ḥisāb toolkit/);
+    expect(rawTranslations.en.plus.intro).toMatch(/ʿIlm al-Ḥisāb study toolkit/);
     expect(rawTranslations.en.plus.intro).not.toMatch(/does not change any result/);
+    expect(rawTranslations.en.plus.featureHisab).toBe('Classical ʿIlm al-Ḥisāb study toolkit');
+    expect(rawTranslations.fr.plus.featureHisab).toMatch(/étude classiques de ʿIlm al-Ḥisāb/);
+    expect(rawTranslations.ar.plus.featureHisab).toBe('أدوات دراسة علم الحساب الكلاسيكية');
+    expect(rawTranslations.ur.plus.featureHisab).toBe('کلاسیکی علمِ حساب کے مطالعے کے اوزار');
   });
 
   it('the disclaimer is the approved wording', () => {
-    expect(HISAB_STRINGS.en.disclaimer).toBe('Traditional numerical science for study and reflection — only Allah knows the unseen.');
-    expect(HISAB_STRINGS.ar.disclaimer).toContain('ولا يعلم الغيب إلا الله');
+    expect(HISAB_STRINGS.en.disclaimer).toBe(
+      'Classical numerical tradition for historical study and reflection only — not prediction or a religious ruling. Only Allah knows the unseen.'
+    );
+    expect(HISAB_STRINGS.fr.disclaimer).toBe(
+      'Tradition numérique classique, pour l’étude historique et la réflexion uniquement — ni prédiction ni avis religieux. Seul Allah connaît l’invisible.'
+    );
+    expect(HISAB_STRINGS.ar.disclaimer).toBe(
+      'موروث عددي تقليدي للدراسة والتأمّل فقط — ليس تنبّؤًا ولا حكمًا شرعيًا، ولا يعلم الغيب إلا الله.'
+    );
+    expect(HISAB_STRINGS.ur.disclaimer).toBe(
+      'روایتی عددی طریقہ، صرف مطالعے اور غور و فکر کے لیے — یہ پیش گوئی یا شرعی حکم نہیں، غیب کا علم صرف اللہ کو ہے۔'
+    );
+  });
+
+  it('Language Reviewer and Islamic Scholar wording is in place', () => {
+    expect(HISAB_STRINGS.ar.surah.ayat).toBe('عدد الآيات: {n}');
+    expect(HISAB_STRINGS.ur.sampleNote).toBe('نمونے کے ناموں محمد اور فاطمہ کے ساتھ جھلک۔');
+    expect(HISAB_STRINGS.ur.totalBeforeReduction).toBe('تخفیف سے پہلے کا مجموعہ');
+    expect(HISAB_STRINGS.ar.totalBeforeReduction).toBe('المجموع قبل الردّ');
+    expect(HISAB_STRINGS.ur.surah.subtitle).toBe('قضائے حاجت');
+    expect(HISAB_STRINGS.en.greatest.title).toBe('Traditional "Ismullāhil Aʿẓam" Calculation (Abjad)');
+    expect(HISAB_STRINGS.en.surah.title).toBe('Qur’an Sūrah Pairing (Traditional Abjad)');
+    expect(HISAB_STRINGS.en.ghalib.sideGhalib).toBe(
+      'Ghālib — classical table term (historical study only, not a prediction)'
+    );
+    expect(HISAB_STRINGS.en.ghalib.sideMaghlub).toBe(
+      'Maghlūb — classical table term (historical study only, not a prediction)'
+    );
+    const visible = langs.flatMap((l) => Object.values(flatten(HISAB_STRINGS[l]))).join('\n');
+    expect(visible).not.toMatch(/favourable|unfavourable|favorable|défavorable|محمودة|غير محمودة|روایت میں موافق|روایت میں ناموافق/);
+    expect(visible).not.toMatch(/for a decision|pour une décision|في قرار|کسی فیصلے کے لیے/);
+    expect(HISAB_STRINGS.ar.greatest.subtitle).toBe('');
+    expect(HISAB_STRINGS.ur.ghalib.subtitle).toBe('');
+    expect(`${HISAB_STRINGS.ar.greatest.subtitle}${HISAB_STRINGS.ar.ghalib.subtitle}${HISAB_STRINGS.ur.greatest.subtitle}${HISAB_STRINGS.ur.ghalib.subtitle}`).not.toMatch(
+      /Ismullāhil|Ghālib wal-Maghlūb/
+    );
   });
 
   it('no عنصري in Arabic; no Life/Death verdict wording anywhere a user can see', () => {
