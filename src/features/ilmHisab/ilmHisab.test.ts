@@ -99,9 +99,9 @@ describe('i18n', () => {
     expect(rawTranslations.en.plus.intro).toMatch(/ʿIlm al-Ḥisāb study toolkit/);
     expect(rawTranslations.en.plus.intro).not.toMatch(/does not change any result/);
     expect(rawTranslations.en.plus.featureHisab).toBe('Classical ʿIlm al-Ḥisāb study toolkit');
-    expect(rawTranslations.fr.plus.featureHisab).toMatch(/étude classiques de ʿIlm al-Ḥisāb/);
-    expect(rawTranslations.ar.plus.featureHisab).toBe('أدوات دراسة علم الحساب الكلاسيكية');
-    expect(rawTranslations.ur.plus.featureHisab).toBe('کلاسیکی علمِ حساب کے مطالعے کے اوزار');
+    expect((rawTranslations.fr as { plus: Record<string, string> }).plus.featureHisab).toMatch(/étude classiques de ʿIlm al-Ḥisāb/);
+    expect((rawTranslations.ar as { plus: Record<string, string> }).plus.featureHisab).toBe('أدوات دراسة علم الحساب الكلاسيكية');
+    expect((rawTranslations.ur as { plus: Record<string, string> }).plus.featureHisab).toBe('کلاسیکی علمِ حساب کے مطالعے کے اوزار');
   });
 
   it('the disclaimer is the approved wording', () => {
