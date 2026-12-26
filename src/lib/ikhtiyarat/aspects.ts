@@ -119,6 +119,37 @@ export function isMoonVoidOfCourse(date: Date): boolean {
   return true;
 }
 
+/** Cazimi: within 16 arc-minutes of the Sun's centre (al-Qabisi III.7). */
+export const CAZIMI_ORB_DEG = 16 / 60;
+
+/**
+ * True angular distance (degrees) between two bodies from their ecliptic
+ * longitude AND latitude. Cazimi is a distance in the sky, not a longitude
+ * difference: Mercury 10' from the Sun in longitude but 1 degree north of it
+ * is not in the heart of the Sun. Returns null if either latitude is unknown.
+ */
+export function getAngularDistance(a: PlanetPosition, b: PlanetPosition): number | null {
+  if (a.latitude === undefined || b.latitude === undefined) return null;
+  const rad = Math.PI / 180;
+  const dLon = (a.longitude - b.longitude) * rad;
+  const la = a.latitude * rad;
+  const lb = b.latitude * rad;
+  const cos = Math.sin(la) * Math.sin(lb) + Math.cos(la) * Math.cos(lb) * Math.cos(dLon);
+  return Math.acos(Math.max(-1, Math.min(1, cos))) / rad;
+}
+
+/** True when a non-luminary planet is within 16' of the Sun (unknown latitude: false). */
+export function isCazimi(planet: PlanetPosition, sun: PlanetPosition): boolean {
+  if (planet.planet === 'Sun' || planet.planet === 'Moon') return false;
+  const d = getAngularDistance(planet, sun);
+  return d !== null && d <= CAZIMI_ORB_DEG;
+}
+
+/** Combust (<= 8.5 deg) unless cazimi, which is the classical exception. */
+export function isCombustNotCazimi(planet: PlanetPosition, sun: PlanetPosition): boolean {
+  return getSeparation(planet, sun) <= 8.5 && !isCazimi(planet, sun);
+}
+
 /** Convenience: unsigned separation between two planets right now. */
 export function getSeparation(a: PlanetPosition, b: PlanetPosition): number {
   return Math.abs(angleDiff(a.longitude, b.longitude));
