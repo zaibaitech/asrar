@@ -3,6 +3,8 @@
  * 
  * Handles:
  * 1. Language detection from URL params, cookies, or Accept-Language header
+ *    (en / fr / ar / ur, honouring q-weights). Detection never issues a
+ *    redirect: crawlers receive the URL they requested with 200.
  * 2. Sets language cookie for server-side rendering of correct OG tags
  * 3. French mirror routes: /fr/<path> is rewritten to the English route file
  *    with ROUTE_LANG_HEADER=fr (FR copy, /fr canonical, hreflang), and
@@ -13,11 +15,14 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { ROUTE_LANG_HEADER, frPath, hasFrMirror, isArAppPath, isFrNoindexPath, isIndexableArAppPath, isIndexableUrPath, isLocalizedPath, isUrPath, stripArPrefix, stripFrPrefix } from './src/lib/i18nRoutes';
 import { applyAbjadRegionDefaultCookie } from './src/lib/abjad-region';
+import {
+  LANGUAGE_COOKIE,
+  SUPPORTED_LANGUAGES,
+  resolveRequestLanguage,
+  type DetectedLanguage,
+} from './src/lib/detectLanguage';
 
-const SUPPORTED_LANGUAGES = ['en', 'fr', 'ar'] as const;
-type Language = typeof SUPPORTED_LANGUAGES[number];
-const DEFAULT_LANGUAGE: Language = 'en';
-const LANGUAGE_COOKIE = 'asrar_lang';
+type Language = DetectedLanguage;
 
 /** Old manifest shortcut ids -> the routes the shortcuts now point to directly. */
 const LEGACY_SHORTCUTS: Record<string, string> = {
@@ -26,29 +31,15 @@ const LEGACY_SHORTCUTS: Record<string, string> = {
 };
 
 /**
- * Detect language from request
+ * Detect language from request: ?lang=, then saved cookie, then Accept-Language.
+ * Never used to redirect; locale-prefixed URLs keep the language of the path.
  */
 function detectLanguage(request: NextRequest): Language {
-  // 1. Check URL param: ?lang=fr
-  const urlLang = request.nextUrl.searchParams.get('lang');
-  if (urlLang && SUPPORTED_LANGUAGES.includes(urlLang as Language)) {
-    return urlLang as Language;
-  }
-
-  // 2. Check existing cookie
-  const cookieLang = request.cookies.get(LANGUAGE_COOKIE)?.value;
-  if (cookieLang && SUPPORTED_LANGUAGES.includes(cookieLang as Language)) {
-    return cookieLang as Language;
-  }
-
-  // 3. Check Accept-Language header
-  const acceptLanguage = request.headers.get('accept-language') || '';
-  if (acceptLanguage.toLowerCase().startsWith('fr')) {
-    return 'fr';
-  }
-
-  // 4. Default to English
-  return DEFAULT_LANGUAGE;
+  return resolveRequestLanguage({
+    urlLang: request.nextUrl.searchParams.get('lang'),
+    cookieLang: request.cookies.get(LANGUAGE_COOKIE)?.value,
+    acceptLanguage: request.headers.get('accept-language'),
+  });
 }
 
 export function middleware(request: NextRequest) {

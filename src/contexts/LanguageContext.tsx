@@ -3,7 +3,14 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { translations, Language, TranslationKeys, isRtl } from '../lib/translations';
 import ArabicDomTranslator from '../components/i18n/ArabicDomTranslator';
-import { arAppPath, frPath, hasFrMirror, isArAppPath, isUrPath, stripArPrefix, stripFrPrefix } from '../lib/i18nRoutes';
+import { equivalentLocalePath, hasFrMirror, isArAppPath, isUrPath, stripArPrefix, stripFrPrefix } from '../lib/i18nRoutes';
+import {
+  LANGUAGE_COOKIE,
+  LANGUAGE_STORAGE_KEY,
+  isSupportedLanguage,
+  readLanguageCookie,
+  resolveClientLanguage,
+} from '../lib/detectLanguage';
 
 /** Languages with full inline/legacy copy (components that branch on en/fr). */
 export type ContentLanguage = 'en' | 'fr';
@@ -21,32 +28,7 @@ interface LanguageContextType {
   dir: 'ltr' | 'rtl';
 }
 
-const SUPPORTED: readonly Language[] = ['en', 'fr', 'ar', 'ur'];
-
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
-
-/**
- * Detect browser language and return 'en' or 'fr'
- * French-speaking countries/regions supported:
- * - France, Belgium, Switzerland, Canada (Quebec)
- * - Senegal, Ivory Coast, Cameroon, Mali, Burkina Faso
- * - Niger, Chad, Guinea, Benin, Togo, Rwanda, Burundi
- * - Haiti, Madagascar, Monaco, Luxembourg, and more
- */
-function detectBrowserLanguage(): Language {
-  if (typeof window === 'undefined') return 'en';
-
-  // Get browser language (e.g., 'fr-FR', 'fr-SN', 'en-US', 'ar-MA')
-  const browserLang = navigator.language || (navigator as any).userLanguage || 'en';
-  
-  // Check if it starts with 'fr' (covers fr-FR, fr-SN, fr-CA, etc.)
-  if (browserLang.toLowerCase().startsWith('fr')) {
-    return 'fr';
-  }
-
-  // Default to English for all other languages
-  return 'en';
-}
 
 /**
  * The /fr/... mirror routes are French by URL. Returns the English path for a
@@ -73,16 +55,11 @@ function currentArMirrorTarget(): string | null {
 function syncUrlWithLanguage(lang: Language) {
   if (typeof window === 'undefined') return;
   const { pathname, search, hash } = window.location;
-  const fromFr = stripFrPrefix(pathname);
-  const fromAr = stripArPrefix(pathname);
-  const enPath = (fromFr !== null && hasFrMirror(fromFr) ? fromFr : null)
-    ?? (fromAr !== null && isArAppPath(fromAr) ? fromAr : null)
-    ?? pathname;
-  if (!hasFrMirror(enPath) && !isArAppPath(enPath)) return;
-  if (lang === 'fr' && !hasFrMirror(enPath)) return;
-  const target =
-    lang === 'fr' ? frPath(enPath) : lang === 'ar' ? (isArAppPath(enPath) ? arAppPath(enPath) : enPath) : enPath;
-  if (target !== pathname) {
+  // Only move to a locale URL that actually exists; otherwise keep the current path
+  // so auto-detect / the toggle never replaceState onto a 404 (e.g. /ur on a page
+  // with no Urdu route). First-load auto-detect does not call this.
+  const target = equivalentLocalePath(pathname, lang);
+  if (target && target !== pathname) {
     window.history.replaceState(window.history.state, '', `${target}${search}${hash}`);
   }
 }
@@ -112,28 +89,33 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    // Check if user has manually selected a language before
-    const saved = localStorage.getItem('preferred-language') as Language | null;
-    
-    if (saved && SUPPORTED.includes(saved)) {
-      // User has previously chosen a language - respect their choice
-      setLanguage(saved);
-      // Sync with cookie for server-side metadata
-      document.cookie = `asrar_lang=${saved};path=/;max-age=31536000;samesite=lax`;
-    } else {
-      // First time visitor - auto-detect from browser
-      const detected = detectBrowserLanguage();
-      setLanguage(detected);
-      // Don't save to localStorage yet - only save when user manually changes
+    const savedRaw = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    const saved = isSupportedLanguage(savedRaw) ? savedRaw : null;
+    const cookieLang = readLanguageCookie(document.cookie);
+    const fallback = navigator.language || (navigator as Navigator & { userLanguage?: string }).userLanguage || 'en';
+    const resolved = resolveClientLanguage({
+      pathname: window.location.pathname,
+      search: window.location.search,
+      saved,
+      cookieLang,
+      navigatorLanguages: navigator.languages,
+      navigatorLanguage: fallback,
+    });
+    setLanguage(resolved);
+    if (saved) {
+      // User has previously chosen a language - keep cookie in sync for metadata
+      document.cookie = `${LANGUAGE_COOKIE}=${saved};path=/;max-age=31536000;samesite=lax`;
     }
+    // First-time visitors: do not write localStorage (only a manual toggle does)
+    // and do not change the URL. Detection only updates UI language / dir.
   }, []);
 
   const handleSetLanguage = (lang: Language) => {
     setLanguage(lang);
     // Save user's manual preference
-    localStorage.setItem('preferred-language', lang);
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
     // Sync with cookie for server-side metadata (OG tags)
-    document.cookie = `asrar_lang=${lang};path=/;max-age=31536000;samesite=lax`;
+    document.cookie = `${LANGUAGE_COOKIE}=${lang};path=/;max-age=31536000;samesite=lax`;
     // Toggle on a page with a French mirror: move to the matching URL.
     syncUrlWithLanguage(lang);
   };
